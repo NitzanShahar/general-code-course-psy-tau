@@ -1,6 +1,6 @@
 {
- "_הסבר": "עמוד 'רשימת פקודות' (אתר המתרגלים בלבד): הפקודות שנלמדו בשבועות 1–6, לפי חבילות, בלי הסברים. lists = שתי הרשימות (r ו-py); בכל אחת groups, וכל group הוא חבילה (pkg), שורת הטעינה שלה (load, לא חובה) והפקודות (cmds). בעת הוספת שבוע מוסיפים פקודות ל-groups ומעדכנים את upto.",
- "upto": 6,
+ "_הסבר": "עמוד 'רשימת פקודות' (אתר המתרגלים בלבד): הפקודות שנלמדו בשבועות 1–7, לפי חבילות, בלי הסברים. lists = שתי הרשימות (r ו-py); בכל אחת groups, וכל group הוא חבילה (pkg), שורת הטעינה שלה (load, לא חובה) והפקודות (cmds). בעת הוספת שבוע מוסיפים פקודות ל-groups ומעדכנים את upto.",
+ "upto": 7,
  "lists": {
   "r": [
    {
@@ -28,6 +28,7 @@
      "na.omit()",
      "sum()",
      "mean()",
+     "sqrt()",
      "min()",
      "max()",
      "range()",
@@ -124,7 +125,21 @@
      "xlim()",
      "ylim()",
      "theme()",
+     "geom_col()",
+     "geom_errorbar()",
+     "labs()",
+     "annotate()",
+     "ggsave()",
      "+"
+    ]
+   },
+   {
+    "pkg": "patchwork",
+    "load": "library(patchwork)",
+    "cmds": [
+     "+",
+     "/",
+     "plot_annotation()"
     ]
    },
    {
@@ -243,8 +258,17 @@
      "plt.title()",
      "plt.xlim()",
      "plt.ylim()",
+     "plt.text()",
      "plt.show()",
-     "ax.set_xlabel()"
+     "ax.set_xlabel()",
+     "plt.subplots()",
+     "fig.suptitle()",
+     "fig.tight_layout()",
+     "fig.savefig()",
+     "ax.set_title()",
+     "ax.set_ylabel()",
+     "ax.set_ylim()",
+     "ax.text()"
     ]
    },
    {
@@ -262,7 +286,9 @@
     "pkg": "seaborn",
     "load": "import seaborn as sns",
     "cmds": [
-     "sns.regplot()"
+     "sns.regplot()",
+     "sns.barplot()",
+     "sns.boxplot()"
     ]
    }
   ]
