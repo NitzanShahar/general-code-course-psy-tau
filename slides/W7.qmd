@@ -1,30 +1,154 @@
 ---
-title: "מ-Colab למחשב: סביבת עבודה ו-Git"
+title: "הצגה גרפית מתקדמת"
 course-week: "שבוע 7"
 ---
 
-## סביבת עבודה ו-Git
+## הצגה גרפית
 
 ::: {.nbox}
 <p class="nh">שבוע 7 · חומר הלימוד</p>
 
-השבוע עוברים מ-Colab למחשב שלנו: נתקין את RStudio ואת VS Code, נכיר את תיקיית העבודה ונתיבים בקוד, נריץ פייתון ב-VS Code, ונלמד איך מפיקים מהקוד קובץ PDF מסודר להגשה.
+השבוע נתמקד בהצגה גרפית: גרף טוב הוא לפעמים התוצאה החשובה ביותר במאמר.
 
-נחזור גם ללוגיקה של תכנות: פסאודו-קוד, החלטות וחזרות במילים, והודעות שגיאה ב-R ובפייתון.
+נצייר גרף מסכם של ממוצעים עם טעויות תקן, נציג את ההתפלגות בכל קבוצה, נוסיף לגרף טקסט וחץ שמדגישים את המסר, נשלב כמה גרפים בתרשים אחד, ונשמור אותו כקובץ PNG וכקובץ PDF. ב-R נעבוד עם ggplot2 ו-patchwork, ובפייתון עם seaborn ו-matplotlib.
 
-על המחשב אפשר לעבוד עם הרבה קבצים: בעזרת לולאת for והפונקציות שלמדנו בשבוע שעבר נטען ונאחד את הקבצים של כל הנבדקים מתיקייה אחת.
+בשתי השפות יש חמש יחידות מקבילות, באותו סדר: גרף מסכם · התפלגות לפי קבוצות · הערות על הגרף · כמה גרפים בתרשים אחד · שמירת הגרף לקובץ.
 
-במקביל מתחיל החוט של ניהול קוד: נכיר את Git ו-GitHub, נעבוד איתם מהטרמינל ומ-RStudio, ובמטלה נעלה את הקוד לראשונה למאגר ב-GitHub.
+גם השבוע ממשיכים לעבוד ב-Google Colab. את המעבר למחשב שלנו (RStudio ו-VS Code) ואת Git נעשה בשבוע הבא.
 :::
 
-## תיקיית העבודה ונתיבים
+## גרף מסכם
 
 ::: {.tb .duo-tb}
 ::: {.tbox}
-<p class="th">מ-Colab למחשב א</p>
-<p>מה זה IDE · התקנת RStudio ו-VS Code</p>
-<p>תיקיית העבודה ונתיבים בקוד</p>
-<p>פתיחת פרויקט כאמצעי לשלוט על תיקיית העבודה</p>
+<p class="th">יחידה 1</p>
+<p>ממוצע לכל קבוצה, עם טעות התקן</p>
+<p>R: מחשבים עם summarise, ומציירים עם geom_col ו-geom_errorbar</p>
+<p>פייתון: sns.barplot מחשבת בעצמה</p>
+<p>צבעים ו-theme</p>
+:::
+
+::: {.board}
+::: {.duo}
+::: {.r}
+<p class="lang">R · dplyr + ggplot2</p>
+
+```r
+#### SUMMARY PLOT ####
+
+# 1. Mean and SE of each cell
+df_summary = df |>
+  group_by(group, gender) |>
+  summarise(
+    mean_score = mean(score),
+    se_score = sd(score) / sqrt(n()))
+
+# 2. Bars and error bars
+p1 = ggplot(df_summary, aes(x = group,
+       y = mean_score, fill = gender)) +
+  geom_col(position = position_dodge(0.9)) +
+  geom_errorbar(
+    aes(ymin = mean_score - se_score,
+        ymax = mean_score + se_score),
+    position = position_dodge(0.9),
+    width = 0.2)
+```
+:::
+
+::: {.py}
+<p class="lang">Python · seaborn</p>
+
+```python
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+#### SUMMARY PLOT ####
+
+# Means per group; errorbar='se'
+# draws the standard error
+sns.barplot(data=df, x='group',
+            y='score', hue='gender',
+            errorbar='se',
+            palette=['#2b6597', '#9a6a00'])
+plt.title('Mean score (SE)')
+plt.xlabel('Group')
+plt.ylabel('Score')
+plt.show()
+```
+:::
+:::
+<p class="bnote">הנתונים ביחידות: df עם group (control / treatment), gender ו-score · צבעים ב-R: <span class="ltr">scale_fill_manual()</span> ו-<span class="ltr">theme_minimal()</span></p>
+:::
+:::
+
+## התפלגות לפי קבוצות
+
+::: {.tb .duo-tb}
+::: {.tbox}
+<p class="th">יחידה 2</p>
+<p>ממוצע לבד מסתיר את צורת הנתונים</p>
+<p>box plot ו-violin plot</p>
+<p>התצפיות עצמן כנקודות</p>
+<p>שכבה מעל שכבה</p>
+:::
+
+::: {.board}
+::: {.duo}
+::: {.r}
+<p class="lang">R · ggplot2</p>
+
+```r
+#### DISTRIBUTION ####
+
+p2 = ggplot(df, aes(x = group,
+       y = score, fill = gender)) +
+  # 1. The shape of the distribution
+  geom_violin(
+    position = position_dodge(0.9)) +
+  # 2. The observations themselves
+  geom_point(alpha = 0.3,
+    position = position_jitterdodge(
+      jitter.width = 0.1,
+      dodge.width = 0.9)) +
+  labs(title = 'Score distribution',
+       x = 'Group', y = 'Score')
+p2
+```
+:::
+
+::: {.py}
+<p class="lang">Python · seaborn</p>
+
+```python
+#### DISTRIBUTION ####
+
+# 1. The shape of the distribution
+sns.violinplot(data=df, x='group',
+               y='score', hue='gender',
+               cut=0)
+# 2. The observations, same plot
+sns.stripplot(data=df, x='group',
+              y='score', hue='gender',
+              dodge=True, alpha=0.3,
+              palette=['black', 'black'],
+              legend=False)
+plt.title('Score distribution')
+plt.show()
+```
+:::
+:::
+<p class="bnote">כל שכבה מצוירת מעל הקודמת: ב-R עם +, ובפייתון כשהפקודות באותו תא, לפני <span class="ltr">plt.show()</span></p>
+:::
+:::
+
+## הערות על הגרף
+
+::: {.tb .duo-tb}
+::: {.tbox}
+<p class="th">יחידה 3</p>
+<p>קודם מחליטים מה המסר</p>
+<p>טקסט, וחץ שמצביע על עמודה</p>
+<p>המיקום על ציר קטגוריאלי</p>
 :::
 
 ::: {.board}
@@ -33,17 +157,18 @@ course-week: "שבוע 7"
 <p class="lang">R</p>
 
 ```r
-#### WORKING DIRECTORY ####
+#### ANNOTATIONS ####
 
-# 1. Where am I?
-getwd()
-
-# 2. Relative paths
-df = read.csv('data.csv')
-df = read.csv('data/data.csv')
-
-# 3. Saved next to the script
-write.csv(df, 'data_copy.csv', row.names = FALSE)
+# Categories sit at x = 1, 2, ...
+p1 = p1 +
+  annotate('text', x = 1.5, y = 70,
+           label = 'Highest scores') +
+  annotate('segment',
+           x = 1.7, xend = 2.15,
+           y = 68, yend = 64,
+           arrow = arrow(
+             length = unit(0.2, 'cm')))
+p1
 ```
 :::
 
@@ -51,225 +176,98 @@ write.csv(df, 'data_copy.csv', row.names = FALSE)
 <p class="lang">Python</p>
 
 ```python
-import os
-import pandas as pd
+#### ANNOTATIONS ####
 
-#### WORKING DIRECTORY ####
-
-# 1. Where am I?
-os.getcwd()
-
-# 2. Relative paths
-df = pd.read_csv('data.csv')
-df = pd.read_csv('data/data.csv')
-
-# 3. Saved next to the script
-df.to_csv('data_copy.csv', index=False)
+sns.barplot(data=df, x='group',
+            y='score', hue='gender',
+            errorbar='se')
+plt.ylim(0, 80)  # room for the text
+# Categories sit at x = 0, 1, ...
+plt.annotate('Highest scores',
+             xy=(1.2, 66),     # arrow
+             xytext=(0.3, 72), # text
+             arrowprops=dict(arrowstyle='->'))
+plt.show()
 ```
 :::
 :::
-
-<p class="bnote">תיקיית העבודה היא ה-<span class="ltr">pwd</span> של הקוד · ב-RStudio: Project · ב-VS Code: Open Folder</p>
+<p class="bnote">בגלל הצבע לפי מגדר, כל עמודה זזה מעט שמאלה או ימינה מהמרכז של הקטגוריה</p>
 :::
 :::
 
-## VS Code, ומהקוד ל-PDF
-
-::: {.tb}
-::: {.tbox}
-<p class="th">מ-Colab למחשב ב</p>
-<p>פייתון ב-VS Code</p>
-<p>מחברת מול סקריפט</p>
-<p>מהקוד ל-PDF להגשה</p>
-:::
-
-::: {.board}
-<p class="lang">מהקוד ל-PDF · תמיד מריצים הכול מחדש קודם</p>
-
-<table class="df he" style="font-size:.5em;margin-top:.8em">
-<tr><th>סביבה</th><th>קודם: מריצים הכול מחדש</th><th>אחר כך: מפיקים</th></tr>
-<tr><td>RStudio</td><td>Session › Restart R</td><td>File › Compile Report (Ctrl+Shift+K)</td></tr>
-<tr><td>Colab</td><td>Restart session and run all</td><td>File › Print › Save as PDF</td></tr>
-<tr><td>VS Code</td><td>Restart › Run All</td><td dir="ltr">… › Export › HTML › Print (PDF)</td></tr>
-</table>
-
-<p class="bnote" style="margin-top:1.2em">סקריפט (<span class="ltr">.py</span>) = קובץ שרץ מההתחלה עד הסוף · מחברת (<span class="ltr">.ipynb</span>) = תאים, והפלט נשמר ליד הקוד</p>
-<p class="bnote">ה-PDF מוכיח שהקוד רץ מתחילתו ועד סופו בלי שגיאות — בדקו שהכותרות, הקוד, הפלט והגרפים כולם שם</p>
-:::
-:::
-
-## לולאה על קבצים
+## תרשים אחד ושמירה
 
 ::: {.tb .duo-tb}
 ::: {.tbox}
-<p class="th">לולאה על קבצים</p>
-<p>ניהול שמות קבצים בתיקיית עבודה</p>
-<p>מבנה נתונים מתיקייה עם קובצי csv</p>
-<p>זיהוי ערכים ייחודיים בעמודה</p>
-<p class="th" style="margin-top:.5em">לוגיקת תכנות</p>
-<p>פירוק בעיה ופסאודו-קוד</p>
-<p>החלטות וחזרות במילים</p>
-<p>שגיאות הן חלק מהעבודה</p>
+<p class="th">יחידות 4–5</p>
+<p>כמה פאנלים בתרשים אחד</p>
+<p>כותרת ראשית לתרשים כולו</p>
+<p>PNG למצגת, PDF למאמר</p>
+<p>הורדת הקבצים מ-Colab</p>
 :::
 
 ::: {.board}
 ::: {.duo}
 ::: {.r}
-<p class="lang">R</p>
+<p class="lang">R · patchwork</p>
 
 ```r
-#### LOAD ALL SUBJECTS ####
+library(patchwork)
 
-folder = 'stroop_data'
-files = list.files(folder, pattern = '.csv')
+#### PANELS & SAVE ####
 
-df = data.frame()
-for (file in files) {
-  path = file.path(folder, file)
-  df_subject = read.csv(path)
-  df = rbind(df, df_subject)
-}
+# 1. Side by side (+), or
+#    one above the other (/)
+figure = p1 + p2 +
+  plot_annotation(
+    title = 'Score by group',
+    tag_levels = 'A')
 
-length(unique(df$subject))
+# 2. Save
+ggsave('my_figure.png', figure,
+       width = 10, height = 5, dpi = 300)
+ggsave('my_figure.pdf', figure,
+       width = 10, height = 5)
 ```
 :::
 
 ::: {.py}
-<p class="lang">Python</p>
+<p class="lang">Python · matplotlib</p>
 
 ```python
-import os
-import pandas as pd
+#### PANELS & SAVE ####
 
-#### LOAD ALL SUBJECTS ####
+# 1. One figure, two panels (axes)
+fig, axes = plt.subplots(1, 2,
+                         figsize=(10, 5))
+sns.barplot(data=df, x='group',
+            y='score', hue='gender',
+            errorbar='se', ax=axes[0])
+sns.violinplot(data=df, x='group',
+               y='score', hue='gender',
+               cut=0, ax=axes[1])
+fig.suptitle('Score by group')
 
-folder = 'stroop_data'
-files = os.listdir(folder)
-
-df_list = []
-for file in files:
-    if file.endswith('.csv'):
-        path = os.path.join(folder, file)
-        df_subject = pd.read_csv(path)
-        df_list.append(df_subject)
-df = pd.concat(df_list)
-
-df['subject'].nunique()
+# 2. Save, before plt.show()
+fig.savefig('my_figure.png', dpi=300)
+fig.savefig('my_figure.pdf')
 ```
 :::
 :::
-
-<p class="bnote">הלולאה וה-if משבוע שעבר, הפעם על שמות הקבצים בתיקייה · התיקייה נמצאת בתוך תיקיית העבודה</p>
-:::
-:::
-:::
-
-## ניהול קוד: למה Git?
-
-::: {.cards}
-::: {.card .code}
-<h3>האתגרים</h3>
-
-- <span class="ltr">analysis_final_v2_REALLY_final.R</span>
-- לחזור לגרסה שעבדה לפני שבוע
-- לדעת מי שינה מה, ולמה
-- לעבוד כמה אנשים על אותו קוד
-:::
-
-::: {.card .py}
-<h3>הפתרון: ניהול גרסאות</h3>
-
-- **Git** — תוכנה ששומרת את ההיסטוריה של התיקייה
-- **GitHub** — אתר שמחזיק עותק של ההיסטוריה בענן
-- כל שמירה (commit) היא „נקודת שמירה״ עם הסבר קצר
-:::
-:::
-
-::: {.cards style="margin-top:.9em"}
-::: {.card}
-<h3>מושגים בסיסיים</h3>
-
-<span class="ltr">repository · commit · push / pull</span><br><span class="ltr">README · .gitignore</span>
-:::
-
-::: {.card}
-<h3>מושגים מתקדמים</h3>
-
-<span class="ltr">branch · merge · pull request</span> — כשעובדים כמה אנשים על אותו פרויקט
-:::
-:::
-
-## מאגר ב-GitHub
-
-::: {.tb}
-::: {.tbox}
-<p class="th">ניהול קוד א: Git ו-GitHub</p>
-<p>רקע כללי</p>
-<p>פקודות בסיסיות ב-GitHub</p>
-<p>קובץ README</p>
-<p>GitHub Desktop (מומלץ להתחלה)</p>
-:::
-
-::: {.board}
-<p class="lang">README.md</p>
-
-```markdown
-# yesodot-hw
-Assignments for the course
-"Foundations of programming in empirical science".
-```
-
-<p class="lang">git log --oneline · ההיסטוריה של המאגר</p>
-
-```text
-a3f9c21  Add outlier function
-7be0d14  Load all stroop files
-1c42e88  First version of week 7
-```
-
-<p class="bnote">עורכים ← commit (שמירה מקומית עם הודעה) ← push (שליחה ל-GitHub)</p>
-:::
-:::
-
-## ניהול קוד ב: Git בטרמינל
-
-::: {.tb}
-::: {.tbox}
-<p class="th">ניהול קוד ב</p>
-<p>GitHub דרך הטרמינל</p>
-<p>GitHub ב-RStudio (לשונית Git)</p>
-<p>הודעת commit שמתארת את השינוי</p>
-:::
-
-::: {.board}
-<p class="lang">bash</p>
-
-```bash
-#### FIRST TIME ####
-git clone https://github.com/<user>/yesodot-hw.git
-cd yesodot-hw
-
-#### EVERY CHANGE ####
-git status                        # what changed?
-git add stroop.R
-git commit -m "Add outlier function"
-git push                          # send to GitHub
-
-git log --oneline                 # the history
-```
+<p class="bnote">ב-Colab הקבצים נשמרים בחלון הקבצים: מרעננים, ומורידים כל קובץ דרך שלוש הנקודות (Download)</p>
 :::
 :::
 
 ## מטלה שבועית
 
 ::: {.hwbox}
-**המטלה השבועית (שבוע 7)** — קובץ הנתונים: stroop_data.zip (באתר הקורס).
+**המטלה השבועית (שבוע 7)** — ב-Colab, בכל אחת משתי המחברות. קובץ הנתונים: titanic.csv (באתר הקורס).
 
-**חלק א:** לולאת for שטוענת ומאחדת את קבצי כל הנבדקים; מספר הנבדקים והתנאים; כמות ואחוז זמני התגובה החסרים; היסטוגרמות לתנאי תואם ולא תואם.
+**חלק א – שני גרפים:** `Pclass` כמשתנה קטגוריאלי; גרף עמודות של שיעור ההישרדות לפי מחלקה ומגדר, עם טעות התקן וצבעים לבחירתכם; violin plot של הגיל לפי מחלקה ומגדר, עם הנוסעים כנקודות (רק מי שהגיל שלו ידוע); טקסט עם חץ שמצביע על הנשים במחלקה הראשונה.
 
-**חלק ב:** פונקציה שמסמנת זמני תגובה חריגים (מעל ממוצע + 2 ס״ת), ולולאה שמפעילה אותה על כל נבדק בנפרד ומוסיפה עמודה למבנה הנתונים. **חלק ג:** ספירת החריגים לכל נבדק, והיסטוגרמות חוזרות אחרי הניקוי.
+**חלק ב – תרשים אחד ושמירה:** שני הגרפים בתרשים אחד, זה לצד זה, עם כותרת ראשית; שמירה כ-`titanic_panels.png` (300 dpi) וכ-`titanic_panels.pdf`.
 
-**חלק ד – ניהול גרסאות:** מאגר ציבורי `yesodot-hw` עם README; הסקריפט ב-commit ראשון, ושיפור קטן ב-commit שני; ב-PDF: הקישור למאגר וצילום של `git log --oneline`.
+**הגשה:** שני טפסים נפרדים, אחד ל-R ואחד לפייתון. הכפתורים נמצאים בדף השבוע באתר.
 
 <p class="due">להגשה עד יום ראשון, 6.12.2026, בשעה 12:00</p>
 :::
