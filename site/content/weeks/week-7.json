@@ -1,6 +1,6 @@
 {
  "_הסבר": "תוכן שבוע 7. units: הספר הפנימי (r / py / code), מספר הפרק באותו ספר, והיחידות מתוכו (בשמן המדויק בספר). videos: סרטונים (book = הספר שאליו שייך הסרטון). hw.lines: שורות המטלה (\"1. \" ממוספר, \"- \" תבליט, שני רווחים לכל רמה). hw.files: קובצי נתונים (מזהי Notion, ראו files.json, או נתיב בריפו). solution: פתרון ב-sh (טרמינל), r ו-py — מוצג רק באתר המתרגלים.",
- "intro": "השבוע נתמקד בהצגה גרפית: גרף טוב הוא לפעמים התוצאה החשובה ביותר במאמר.\n\nנצייר גרף מסכם של ממוצעים עם טעויות תקן, נציג את ההתפלגות בכל קבוצה (box plot, violin plot והתצפיות עצמן), נוסיף לגרף טקסט וחץ שמדגישים את המסר, נשלב כמה גרפים בתרשים אחד עם כמה פאנלים, ונשמור אותו כקובץ PNG וכקובץ PDF. ב-R נעבוד עם ggplot2 ו-patchwork, ובפייתון עם seaborn ו-matplotlib. בשתי השפות יש חמש יחידות מקבילות, באותו סדר.\n\nגם השבוע ממשיכים לעבוד ב-Google Colab, במחברת R ובמחברת פייתון. את המעבר למחשב שלנו (RStudio ו-VS Code) ואת Git נעשה בשבוע הבא.",
+ "intro": "השבוע נתמקד בהצגה גרפית: גרף טוב הוא לפעמים התוצאה החשובה ביותר במאמר.\n\nנמשיך מהגרפים שכבר ציירנו (היסטוגרמה, boxplot ותרשים פיזור) ונוסיף ארבעה דברים: גרף מסכם של ממוצע עם טעות תקן, צבע לפי קבוצה, טקסט על הגרף, ושני גרפים בתרשים אחד שנשמר לקובץ PNG ו-PDF. בשתי השפות יש ארבע יחידות קצרות ומקבילות, באותו סדר.\n\nגם השבוע ממשיכים לעבוד ב-Google Colab, במחברת R ובמחברת פייתון. את המעבר למחשב שלנו (RStudio ו-VS Code) ואת Git נעשה בשבוע הבא.",
  "deck": {
   "title": "מצגת שבוע 7",
   "note": "8 שקפים · נפתחת בדפדפן",
@@ -12,22 +12,20 @@
    "book": "r",
    "ch": 6,
    "secs": [
-    "גרף מסכם: ממוצעים וטעויות תקן",
-    "התפלגות לפי קבוצות",
-    "הערות על הגרף (annotations)",
-    "כמה גרפים בתרשים אחד",
-    "שמירת הגרף לקובץ"
+    "גרף מסכם: ממוצע וטעות תקן",
+    "צבע לפי קבוצה",
+    "טקסט על הגרף",
+    "שני גרפים בתרשים אחד, ושמירה"
    ]
   },
   {
    "book": "py",
    "ch": 5,
    "secs": [
-    "גרף מסכם: ממוצעים וטעויות תקן",
-    "התפלגות לפי קבוצות",
-    "הערות על הגרף (annotations)",
-    "כמה גרפים בתרשים אחד",
-    "שמירת הגרף לקובץ"
+    "גרף מסכם: ממוצע וטעות תקן",
+    "צבע לפי קבוצה",
+    "טקסט על הגרף",
+    "שני גרפים בתרשים אחד, ושמירה"
    ]
   }
  ],
@@ -39,17 +37,14 @@
    "לפני שמתחילים: הורידו את `titanic.csv` (הקישור בראש המטלה), והעלו אותו לחלון הקבצים בכל אחת משתי המחברות. בקובץ יש שורה לכל נוסע, ובין העמודות: `Survived` (1 = שרד, 0 = לא שרד), `Pclass` (מחלקה 1, 2 או 3), `Sex` ו-`Age`.",
    "חלק א - שני גרפים",
    "1. טענו את `titanic.csv` לטבלת נתונים בשם `df`, והפכו את `Pclass` למשתנה קטגוריאלי.",
-   "1. גרף מסכם: ציירו גרף עמודות של שיעור ההישרדות (הממוצע של `Survived`) לפי `Pclass` בציר ה-x ולפי `Sex` בצבע, עם טעות התקן.",
-   "  - ב-R חשבו קודם טבלה בשם `df_summary`, עם הממוצע וטעות התקן לכל צירוף של `Pclass` ו-`Sex`.",
-   "  - כותרת הגרף: `Survival by class and sex`. ציר ה-x: `Class`. ציר ה-y: `Survival rate (mean, SE)`.",
-   "  - בחרו בעצמכם את הצבעים של שני המגדרים (לא צבעי ברירת המחדל).",
-   "1. התפלגות: ציירו violin plot של `Age` לפי `Pclass` ולפי `Sex`, והוסיפו עליו את הנוסעים עצמם כנקודות.",
-   "  - השתמשו רק בנוסעים שהגיל שלהם ידוע (טבלה בשם `df_age`).",
-   "  - כותרת הגרף: `Age by class and sex`. ציר ה-x: `Class`. ציר ה-y: `Age`.",
-   "1. הוסיפו לגרף ההישרדות טקסט עם חץ שמצביע על העמודה של הנשים במחלקה הראשונה: `97% of women in 1st class survived`.",
+   "1. ציירו גרף עמודות של שיעור ההישרדות (הממוצע של `Survived`) לפי `Pclass`, עם טעות התקן.",
+   "  - ב-R חשבו קודם טבלה בשם `df_summary`, עם הממוצע וטעות התקן לכל מחלקה.",
+   "  - כותרת הגרף: `Survival by class`. ציר ה-x: `Class`. ציר ה-y: `Survival rate (mean, SE)`.",
+   "1. ציירו boxplot של `Age` לפי `Pclass`, בצבע לפי `Sex`. כותרת הגרף: `Age by class and sex`. ציר ה-x: `Class`. ציר ה-y: `Age`.",
+   "1. כתבו על גרף ההישרדות, מעל העמודה של המחלקה הראשונה, את הטקסט `63% survived`.",
    "חלק ב - תרשים אחד ושמירה",
-   "1. שלבו את שני הגרפים לתרשים אחד עם שני פאנלים, זה לצד זה, עם הכותרת הראשית `Titanic: survival and age`.",
-   "1. שמרו את התרשים בשני קבצים: `titanic_panels.png` (ברזולוציה של 300 dpi) ו-`titanic_panels.pdf`. הורידו אותם מ-Colab ופתחו אותם, כדי לבדוק שהתרשים שלם."
+   "1. הציבו את שני הגרפים זה לצד זה בתרשים אחד, עם הכותרת הראשית `Titanic: survival and age`.",
+   "1. שמרו את התרשים בשני קבצים: `titanic_panels.png` (ברזולוציה של 300 dpi) ו-`titanic_panels.pdf`."
   ],
   "files": [
    "2c9dccfe-d059-8085-b7f5-db6a1ef2c0b7"
@@ -60,12 +55,12 @@
  "solution": {
   "r": [
    {
-    "code": "# Foundations of programming for empirical science\n# Week 7\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nlibrary(dplyr)\nlibrary(ggplot2)\nlibrary(patchwork)\n\n\n#### TWO PLOTS ####\n\n# 1. Load the data; class as a categorical variable\ndf = read.csv(\"titanic.csv\")\ndf$Pclass = factor(df$Pclass)\n\n# 2. Summary plot: survival rate by class and sex, with standard errors\ndf_summary = df |>\n  group_by(Pclass, Sex) |>\n  summarise(mean_surv = mean(Survived),\n            se_surv   = sd(Survived) / sqrt(n()))\n\np1 = ggplot(df_summary, aes(x = Pclass, y = mean_surv, fill = Sex)) +\n  geom_col(position = position_dodge(0.9)) +\n  geom_errorbar(aes(ymin = mean_surv - se_surv, ymax = mean_surv + se_surv),\n                position = position_dodge(0.9), width = 0.2) +\n  scale_fill_manual(values = c(\"#9a6a00\", \"#2b6597\")) +\n  labs(title = \"Survival by class and sex\", x = \"Class\", y = \"Survival rate (mean, SE)\") +\n  theme_minimal()\n\n# 3. Distribution: age by class and sex, only passengers with a known age\ndf_age = df |>\n  filter(!is.na(Age))\n\np2 = ggplot(df_age, aes(x = Pclass, y = Age, fill = Sex)) +\n  geom_violin(position = position_dodge(0.9)) +\n  geom_point(position = position_jitterdodge(jitter.width = 0.1, dodge.width = 0.9),\n             alpha = 0.3) +\n  scale_fill_manual(values = c(\"#9a6a00\", \"#2b6597\")) +\n  labs(title = \"Age by class and sex\", x = \"Class\", y = \"Age\") +\n  theme_minimal()\n\n# 4. Annotation: text with an arrow that points at women in 1st class\np1 = p1 +\n  annotate(\"text\", x = 2, y = 1.12, label = \"97% of women in 1st class survived\") +\n  annotate(\"segment\", x = 1.4, xend = 0.85, y = 1.08, yend = 1.0,\n           arrow = arrow(length = unit(0.2, \"cm\")))\n\n\n#### ONE FIGURE AND SAVE ####\n\n# 1. Two panels side by side, with a main title\nfigure = p1 + p2 + plot_annotation(title = \"Titanic: survival and age\")\nfigure\n\n# 2. Save as PNG and as PDF\nggsave(\"titanic_panels.png\", plot = figure, width = 12, height = 5, dpi = 300)\nggsave(\"titanic_panels.pdf\", plot = figure, width = 12, height = 5)\n"
+    "code": "# Foundations of programming for empirical science\n# Week 7\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nlibrary(dplyr)\nlibrary(ggplot2)\nlibrary(patchwork)\n\n\n#### TWO PLOTS ####\n\n# 1. Load the data; class as a categorical variable\ndf = read.csv(\"titanic.csv\")\ndf$Pclass = factor(df$Pclass)\n\n# 2. Summary plot: survival rate by class, with standard errors\ndf_summary = df |>\n  group_by(Pclass) |>\n  summarise(mean_surv = mean(Survived),\n            se_surv   = sd(Survived) / sqrt(n()))\n\np1 = ggplot(df_summary, aes(x = Pclass, y = mean_surv)) +\n  geom_col() +\n  geom_errorbar(aes(ymin = mean_surv - se_surv, ymax = mean_surv + se_surv),\n                width = 0.2) +\n  labs(title = \"Survival by class\", x = \"Class\", y = \"Survival rate (mean, SE)\")\n\n# 3. Age by class, colored by sex\n# (passengers with a missing age are left out of the plot, with a warning)\np2 = ggplot(df, aes(x = Pclass, y = Age, fill = Sex)) +\n  geom_boxplot() +\n  labs(title = \"Age by class and sex\", x = \"Class\", y = \"Age\")\n\n# 4. Text above the first-class bar\np1 = p1 + annotate(\"text\", x = 1, y = 0.7, label = \"63% survived\")\n\n\n#### ONE FIGURE AND SAVE ####\n\n# 1. Two plots side by side, with a main title\nfigure = p1 + p2 + plot_annotation(title = \"Titanic: survival and age\")\nfigure\n\n# 2. Save as PNG and as PDF\nggsave(\"titanic_panels.png\", plot = figure, width = 10, height = 4, dpi = 300)\nggsave(\"titanic_panels.pdf\", plot = figure, width = 10, height = 4)\n"
    }
   ],
   "py": [
    {
-    "code": "# Foundations of programming for empirical science\n# Week 7\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n\n#### TWO PLOTS ####\n\n# 1. Load the data; class as a categorical variable\ndf = pd.read_csv(\"titanic.csv\")\ndf[\"Pclass\"] = df[\"Pclass\"].astype(\"category\")\n\n# The figure: two panels side by side (axes[0] and axes[1])\nfig, axes = plt.subplots(1, 2, figsize=(12, 5))\ncolors = [\"#2b6597\", \"#9a6a00\"]\n\n# 2. Summary plot: survival rate by class and sex, with standard errors\nsns.barplot(data=df, x=\"Pclass\", y=\"Survived\", hue=\"Sex\", errorbar=\"se\",\n            palette=colors, ax=axes[0])\naxes[0].set_title(\"Survival by class and sex\")\naxes[0].set_xlabel(\"Class\")\naxes[0].set_ylabel(\"Survival rate (mean, SE)\")\naxes[0].set_ylim(0, 1.2)\n\n# 3. Distribution: age by class and sex, only passengers with a known age\ndf_age = df.dropna(subset=[\"Age\"])\nsns.violinplot(data=df_age, x=\"Pclass\", y=\"Age\", hue=\"Sex\", palette=colors, cut=0, ax=axes[1])\nsns.stripplot(data=df_age, x=\"Pclass\", y=\"Age\", hue=\"Sex\", dodge=True,\n              palette=[\"black\", \"black\"], alpha=0.3, legend=False, ax=axes[1])\naxes[1].set_title(\"Age by class and sex\")\naxes[1].set_xlabel(\"Class\")\naxes[1].set_ylabel(\"Age\")\n\n# 4. Annotation: text with an arrow that points at women in 1st class\naxes[0].annotate(\"97% of women in 1st class survived\",\n                 xy=(0.2, 1.0), xytext=(0.4, 1.1),\n                 arrowprops=dict(arrowstyle=\"->\"))\n\n\n#### ONE FIGURE AND SAVE ####\n\n# 1. Main title for the whole figure\nfig.suptitle(\"Titanic: survival and age\")\nfig.tight_layout()\n\n# 2. Save as PNG and as PDF\nfig.savefig(\"titanic_panels.png\", dpi=300)\nfig.savefig(\"titanic_panels.pdf\")\nplt.show()\n"
+    "code": "# Foundations of programming for empirical science\n# Week 7\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n\n#### TWO PLOTS ####\n\n# 1. Load the data; class as a categorical variable\ndf = pd.read_csv(\"titanic.csv\")\ndf[\"Pclass\"] = df[\"Pclass\"].astype(\"category\")\n\n# The figure: two plots side by side (axes[0] and axes[1])\nfig, axes = plt.subplots(1, 2, figsize=(10, 4))\n\n# 2. Summary plot: survival rate by class, with standard errors\nsns.barplot(data=df, x=\"Pclass\", y=\"Survived\", errorbar=\"se\", ax=axes[0])\naxes[0].set_title(\"Survival by class\")\naxes[0].set_xlabel(\"Class\")\naxes[0].set_ylabel(\"Survival rate (mean, SE)\")\n\n# 3. Age by class, colored by sex\nsns.boxplot(data=df, x=\"Pclass\", y=\"Age\", hue=\"Sex\", ax=axes[1])\naxes[1].set_title(\"Age by class and sex\")\naxes[1].set_xlabel(\"Class\")\naxes[1].set_ylabel(\"Age\")\n\n# 4. Text above the first-class bar (the first category is at x = 0)\naxes[0].set_ylim(0, 0.8)\naxes[0].text(0, 0.7, \"63% survived\", ha=\"center\")\n\n\n#### ONE FIGURE AND SAVE ####\n\n# 1. Main title for the whole figure\nfig.suptitle(\"Titanic: survival and age\")\nfig.tight_layout()\n\n# 2. Save as PNG and as PDF\nfig.savefig(\"titanic_panels.png\", dpi=300)\nfig.savefig(\"titanic_panels.pdf\")\nplt.show()\n"
    }
   ]
  }

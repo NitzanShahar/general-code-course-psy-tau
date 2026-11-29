@@ -10,11 +10,9 @@ course-week: "שבוע 7"
 
 השבוע נתמקד בהצגה גרפית: גרף טוב הוא לפעמים התוצאה החשובה ביותר במאמר.
 
-נצייר גרף מסכם של ממוצעים עם טעויות תקן, נציג את ההתפלגות בכל קבוצה, נוסיף לגרף טקסט וחץ שמדגישים את המסר, נשלב כמה גרפים בתרשים אחד, ונשמור אותו כקובץ PNG וכקובץ PDF. ב-R נעבוד עם ggplot2 ו-patchwork, ובפייתון עם seaborn ו-matplotlib.
+נמשיך מהגרפים שכבר ציירנו (היסטוגרמה, boxplot ותרשים פיזור) ונוסיף ארבעה דברים: גרף מסכם של ממוצע עם טעות תקן, צבע לפי קבוצה, טקסט על הגרף, ושני גרפים בתרשים אחד שנשמר לקובץ PNG ו-PDF.
 
-בשתי השפות יש חמש יחידות מקבילות, באותו סדר: גרף מסכם · התפלגות לפי קבוצות · הערות על הגרף · כמה גרפים בתרשים אחד · שמירת הגרף לקובץ.
-
-גם השבוע ממשיכים לעבוד ב-Google Colab. את המעבר למחשב שלנו (RStudio ו-VS Code) ואת Git נעשה בשבוע הבא.
+בשתי השפות יש ארבע יחידות קצרות ומקבילות, באותו סדר. גם השבוע ממשיכים לעבוד ב-Google Colab. את המעבר למחשב שלנו (RStudio ו-VS Code) ואת Git נעשה בשבוע הבא.
 :::
 
 ## גרף מסכם
@@ -23,9 +21,8 @@ course-week: "שבוע 7"
 ::: {.tbox}
 <p class="th">יחידה 1</p>
 <p>ממוצע לכל קבוצה, עם טעות התקן</p>
-<p>R: מחשבים עם summarise, ומציירים עם geom_col ו-geom_errorbar</p>
+<p>R: מחשבים עם summarise, ומציירים עמודה וקו</p>
 <p>פייתון: sns.barplot מחשבת בעצמה</p>
-<p>צבעים ו-theme</p>
 :::
 
 ::: {.board}
@@ -36,21 +33,20 @@ course-week: "שבוע 7"
 ```r
 #### SUMMARY PLOT ####
 
-# 1. Mean and SE of each cell
+# 1. Mean and SE of each group
 df_summary = df |>
-  group_by(group, gender) |>
+  group_by(group) |>
   summarise(
     mean_score = mean(score),
     se_score = sd(score) / sqrt(n()))
 
-# 2. Bars and error bars
-p1 = ggplot(df_summary, aes(x = group,
-       y = mean_score, fill = gender)) +
-  geom_col(position = position_dodge(0.9)) +
+# 2. A bar and an error bar
+ggplot(df_summary,
+       aes(x = group, y = mean_score)) +
+  geom_col() +
   geom_errorbar(
     aes(ymin = mean_score - se_score,
         ymax = mean_score + se_score),
-    position = position_dodge(0.9),
     width = 0.2)
 ```
 :::
@@ -64,32 +60,28 @@ import matplotlib.pyplot as plt
 
 #### SUMMARY PLOT ####
 
-# Means per group; errorbar='se'
-# draws the standard error
+# Mean per group, with the SE
 sns.barplot(data=df, x='group',
-            y='score', hue='gender',
-            errorbar='se',
-            palette=['#2b6597', '#9a6a00'])
-plt.title('Mean score (SE)')
+            y='score', errorbar='se')
+plt.title('Score by group')
 plt.xlabel('Group')
-plt.ylabel('Score')
+plt.ylabel('Mean score (SE)')
 plt.show()
 ```
 :::
 :::
-<p class="bnote">הנתונים ביחידות: df עם group (control / treatment), gender ו-score · צבעים ב-R: <span class="ltr">scale_fill_manual()</span> ו-<span class="ltr">theme_minimal()</span></p>
+<p class="bnote">הנתונים ביחידות: df עם group (control / treatment), gender ו-score · טעות תקן = סטיית התקן חלקי השורש של n</p>
 :::
 :::
 
-## התפלגות לפי קבוצות
+## צבע לפי קבוצה
 
 ::: {.tb .duo-tb}
 ::: {.tbox}
 <p class="th">יחידה 2</p>
-<p>ממוצע לבד מסתיר את צורת הנתונים</p>
-<p>box plot ו-violin plot</p>
-<p>התצפיות עצמן כנקודות</p>
-<p>שכבה מעל שכבה</p>
+<p>ה-boxplot משבוע 4</p>
+<p>משתנה שלישי בצבע</p>
+<p>המקרא נוסף לבד</p>
 :::
 
 ::: {.board}
@@ -98,21 +90,13 @@ plt.show()
 <p class="lang">R · ggplot2</p>
 
 ```r
-#### DISTRIBUTION ####
+#### COLOR BY GROUP ####
 
-p2 = ggplot(df, aes(x = group,
-       y = score, fill = gender)) +
-  # 1. The shape of the distribution
-  geom_violin(
-    position = position_dodge(0.9)) +
-  # 2. The observations themselves
-  geom_point(alpha = 0.3,
-    position = position_jitterdodge(
-      jitter.width = 0.1,
-      dodge.width = 0.9)) +
-  labs(title = 'Score distribution',
+ggplot(df, aes(x = group, y = score,
+               fill = gender)) +
+  geom_boxplot() +
+  labs(title = 'Score by group and gender',
        x = 'Group', y = 'Score')
-p2
 ```
 :::
 
@@ -120,34 +104,26 @@ p2
 <p class="lang">Python · seaborn</p>
 
 ```python
-#### DISTRIBUTION ####
+#### COLOR BY GROUP ####
 
-# 1. The shape of the distribution
-sns.violinplot(data=df, x='group',
-               y='score', hue='gender',
-               cut=0)
-# 2. The observations, same plot
-sns.stripplot(data=df, x='group',
-              y='score', hue='gender',
-              dodge=True, alpha=0.3,
-              palette=['black', 'black'],
-              legend=False)
-plt.title('Score distribution')
+sns.boxplot(data=df, x='group',
+            y='score', hue='gender')
+plt.title('Score by group and gender')
 plt.show()
 ```
 :::
 :::
-<p class="bnote">כל שכבה מצוירת מעל הקודמת: ב-R עם +, ובפייתון כשהפקודות באותו תא, לפני <span class="ltr">plt.show()</span></p>
+<p class="bnote">ב-R הצבע הוא <span class="ltr">fill</span> בתוך <span class="ltr">aes()</span>, ובפייתון <span class="ltr">hue</span></p>
 :::
 :::
 
-## הערות על הגרף
+## טקסט על הגרף
 
 ::: {.tb .duo-tb}
 ::: {.tbox}
 <p class="th">יחידה 3</p>
 <p>קודם מחליטים מה המסר</p>
-<p>טקסט, וחץ שמצביע על עמודה</p>
+<p>טקסט בנקודה x, y</p>
 <p>המיקום על ציר קטגוריאלי</p>
 :::
 
@@ -157,18 +133,16 @@ plt.show()
 <p class="lang">R</p>
 
 ```r
-#### ANNOTATIONS ####
+#### TEXT ####
+
+# A plot can be kept in a variable
+p1 = ggplot(df_summary,
+       aes(x = group, y = mean_score)) +
+  geom_col()
 
 # Categories sit at x = 1, 2, ...
-p1 = p1 +
-  annotate('text', x = 1.5, y = 70,
-           label = 'Highest scores') +
-  annotate('segment',
-           x = 1.7, xend = 2.15,
-           y = 68, yend = 64,
-           arrow = arrow(
-             length = unit(0.2, 'cm')))
-p1
+p1 + annotate('text', x = 2, y = 66,
+              label = 'Highest mean')
 ```
 :::
 
@@ -176,31 +150,28 @@ p1
 <p class="lang">Python</p>
 
 ```python
-#### ANNOTATIONS ####
+#### TEXT ####
 
 sns.barplot(data=df, x='group',
-            y='score', hue='gender',
-            errorbar='se')
-plt.ylim(0, 80)  # room for the text
+            y='score', errorbar='se')
+plt.ylim(0, 75)  # room for the text
+
 # Categories sit at x = 0, 1, ...
-plt.annotate('Highest scores',
-             xy=(1.2, 66),     # arrow
-             xytext=(0.3, 72), # text
-             arrowprops=dict(arrowstyle='->'))
+plt.text(1, 66, 'Highest mean',
+         ha='center')
 plt.show()
 ```
 :::
 :::
-<p class="bnote">בגלל הצבע לפי מגדר, כל עמודה זזה מעט שמאלה או ימינה מהמרכז של הקטגוריה</p>
 :::
 :::
 
-## תרשים אחד ושמירה
+## שני גרפים בתרשים אחד, ושמירה
 
 ::: {.tb .duo-tb}
 ::: {.tbox}
-<p class="th">יחידות 4–5</p>
-<p>כמה פאנלים בתרשים אחד</p>
+<p class="th">יחידה 4</p>
+<p>שני גרפים זה לצד זה</p>
 <p>כותרת ראשית לתרשים כולו</p>
 <p>PNG למצגת, PDF למאמר</p>
 <p>הורדת הקבצים מ-Colab</p>
@@ -214,20 +185,18 @@ plt.show()
 ```r
 library(patchwork)
 
-#### PANELS & SAVE ####
+#### TWO PLOTS & SAVE ####
 
-# 1. Side by side (+), or
-#    one above the other (/)
+# 1. Side by side (+), main title
 figure = p1 + p2 +
   plot_annotation(
-    title = 'Score by group',
-    tag_levels = 'A')
+    title = 'My first figure')
 
 # 2. Save
 ggsave('my_figure.png', figure,
-       width = 10, height = 5, dpi = 300)
+       width = 10, height = 4, dpi = 300)
 ggsave('my_figure.pdf', figure,
-       width = 10, height = 5)
+       width = 10, height = 4)
 ```
 :::
 
@@ -235,18 +204,17 @@ ggsave('my_figure.pdf', figure,
 <p class="lang">Python · matplotlib</p>
 
 ```python
-#### PANELS & SAVE ####
+#### TWO PLOTS & SAVE ####
 
-# 1. One figure, two panels (axes)
+# 1. One figure, two panels
 fig, axes = plt.subplots(1, 2,
-                         figsize=(10, 5))
+                         figsize=(10, 4))
 sns.barplot(data=df, x='group',
+            y='score', ax=axes[0])
+sns.boxplot(data=df, x='group',
             y='score', hue='gender',
-            errorbar='se', ax=axes[0])
-sns.violinplot(data=df, x='group',
-               y='score', hue='gender',
-               cut=0, ax=axes[1])
-fig.suptitle('Score by group')
+            ax=axes[1])
+fig.suptitle('My first figure')
 
 # 2. Save, before plt.show()
 fig.savefig('my_figure.png', dpi=300)
@@ -263,9 +231,9 @@ fig.savefig('my_figure.pdf')
 ::: {.hwbox}
 **המטלה השבועית (שבוע 7)** — ב-Colab, בכל אחת משתי המחברות. קובץ הנתונים: titanic.csv (באתר הקורס).
 
-**חלק א – שני גרפים:** `Pclass` כמשתנה קטגוריאלי; גרף עמודות של שיעור ההישרדות לפי מחלקה ומגדר, עם טעות התקן וצבעים לבחירתכם; violin plot של הגיל לפי מחלקה ומגדר, עם הנוסעים כנקודות (רק מי שהגיל שלו ידוע); טקסט עם חץ שמצביע על הנשים במחלקה הראשונה.
+**חלק א – שני גרפים:** `Pclass` כמשתנה קטגוריאלי; גרף עמודות של שיעור ההישרדות לפי מחלקה, עם טעות התקן; boxplot של הגיל לפי מחלקה, בצבע לפי מגדר; הטקסט `63% survived` מעל המחלקה הראשונה.
 
-**חלק ב – תרשים אחד ושמירה:** שני הגרפים בתרשים אחד, זה לצד זה, עם כותרת ראשית; שמירה כ-`titanic_panels.png` (300 dpi) וכ-`titanic_panels.pdf`.
+**חלק ב – תרשים אחד ושמירה:** שני הגרפים זה לצד זה, עם כותרת ראשית; שמירה כ-`titanic_panels.png` (300 dpi) וכ-`titanic_panels.pdf`.
 
 **הגשה:** שני טפסים נפרדים, אחד ל-R ואחד לפייתון. הכפתורים נמצאים בדף השבוע באתר.
 
