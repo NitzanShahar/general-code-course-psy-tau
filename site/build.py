@@ -379,7 +379,7 @@ document.querySelectorAll('.tlogf').forEach(function(f){
 
 # ---------- week pages ----------
 
-def rail_weeks(avail, sel):
+def rail_weeks(avail, sel, staff=True):
     items = []
     for w in CFG["weeks"]:
         cls = "wk"
@@ -388,7 +388,7 @@ def rail_weeks(avail, sel):
         if w["n"] == CFG.get("current"):
             cls += " cur"
         now = '<span class="now">השבוע</span>' if w["n"] == CFG.get("current") else ""
-        name = hx(w["title"]) if w["title"] else '<span class="empty">—</span>'
+        name = hx(w["title"]) if w["title"] and (staff or w["n"] in avail) else '<span class="empty">—</span>'
         inner = f'<span class="c">{w["n"]}</span><span>{name}<small class="wd">{short_date(w.get("date", ""))}</small>{now}</span>'
         if w["n"] in avail:
             items.append(f'<a href="week-{w["n"]}.html" class="{cls}">{inner}</a>')
@@ -442,7 +442,7 @@ def submit_buttons(urls):
 def week_page(w, c, avail, book, depth, staff):
     n = w["n"]
     DEPTH[0] = depth
-    weeks = rail_weeks(avail, n)
+    weeks = rail_weeks(avail, n, staff)
     rail = f'<aside class="rail card"><h3>שבועות הקורס</h3>{weeks}</aside>'
     mob = (f'<details class="mweeks card"><summary><span class="c" style="background:var(--ink);color:#fff;border-color:var(--ink)">{n}</span>'
            f'<span><b>שבוע {n}</b> · {hx(w["title"])}</span><span class="more">כל השבועות ▾</span></summary><div class="list">{weeks}</div></details>')
@@ -678,7 +678,7 @@ BOOK_JS = COPY_JS + """
 
 # ---------- course admin ----------
 
-def admin_page(prefix, avail, depth):
+def admin_page(prefix, avail, depth, staff=True):
     """The admin page (content/admin.json): staff, meetings, submission, grading, documents — as on the R course site."""
     a = json.loads((SRC / "content" / "admin.json").read_text(encoding="utf-8"))
     # the guide to the site and any recorded meeting, side by side, in the site's player
@@ -699,7 +699,7 @@ def admin_page(prefix, avail, depth):
     links = "".join(f'<a href="{esc(l["url"])}" class="row" target="_blank" rel="noopener"><span class="ic">{ICON["book"]}</span>'
                     f'<span><span class="rt">{esc(l["title"])}</span><span class="rs">{esc(l.get("note", ""))}</span></span></a>'
                     for l in a.get("links", []) if re.match(r"https?://", l["url"]) or (ROOT / prefix / l["url"]).exists())
-    weeks = rail_weeks(avail, None)
+    weeks = rail_weeks(avail, None, staff)
     rail = f'<aside class="rail card"><h3>שבועות הקורס</h3>{weeks}</aside>'
     mob = (f'<details class="mweeks card"><summary><span class="ic">{ICON["book"]}</span><span><b>מנהלות הקורס</b></span>'
            f'<span class="more">כל השבועות ▾</span></summary><div class="list">{weeks}</div></details>')
@@ -787,7 +787,7 @@ def build_site(prefix, staff, avail, weeks, book):
     if True:
         body = header(depth, staff, "commands") + commands_page() + footer(depth, staff)
         write(f"{prefix}commands.html", page(f"רשימת פקודות · {CFG['title']}", body, depth, staff, GATE_JS))
-    body = header(depth, staff, "admin") + admin_page(prefix, avail, depth) + footer(depth, staff)
+    body = header(depth, staff, "admin") + admin_page(prefix, avail, depth, staff) + footer(depth, staff)
     write(f"{prefix}admin.html", page(f"מנהלות הקורס · {CFG['title']}", body, depth, staff, GATE_JS))
     write(f"{prefix}play.html", player_page(depth, staff))
 
