@@ -297,76 +297,8 @@
    ]
   },
   {
-   "chapter": "1d0dccfe-d059-81c8-b063-e823436c06dc",
-   "note": "R · רגרסיה שכיחותנית (שבוע 8, ב-Colab): ארבע יחידות קצרות, מקבילות לפייתון — קריאת summary, שני מנבאים, מנבא דיכוטומי (factor), גרף עם geom_smooth",
-   "secs": [
-    "הבדל בין שתי קבוצות בלתי תלויות",
-    "המערך הפאקטורילי",
-    "קשר בין שני רציפים",
-    {
-     "h": "רגרסיה ליניארית: קריאת התוצאות",
-     "items": [
-      {
-       "kind": "prompt",
-       "text": "אני לומד/ת R ועובד/ת במחברת R ב-Google Colab. בשיעור זה ארצה ללמוד להתאים רגרסיה ליניארית ולקרוא את כל התוצאות שלה.\n1. הזכר לי, בשלוש שורות בלבד, שבשבוע 5 התאמנו רגרסיה עם lm, וקיבלנו עם coef רק את החותך ואת השיפוע. הסבר שהשיפוע אומר בכמה המשתנה המנובא (y) עולה כשהמנבא (x) עולה ביחידה אחת.\n1. הדפס את הקוד הבא, שמייצר נתונים של 100 נבדקים: שעות שינה (sleep), רמת לחץ (stress), קבוצה (control או treatment) ומצב רוח (mood). בקש ממני להריץ אותו ולהסתכל על השורות הראשונות עם head(df):\nlibrary(dplyr)\nlibrary(ggplot2)\n\nset.seed(1)\ndf = data.frame(\n  sleep  = rnorm(100, mean = 7, sd = 1),\n  stress = rnorm(100, mean = 50, sd = 10),\n  group  = rep(c(\"control\", \"treatment\"), each = 50)\n)\ndf$mood = 20 + 4 * df$sleep - 0.3 * df$stress +\n  ifelse(df$group == \"treatment\", 5, 0) + rnorm(100, mean = 0, sd = 5)\nעצור וחכה.\n1. הדפס את הקוד הבא, ובקש ממני להריץ אותו:\nmodel = lm(mood ~ sleep, data = df)\nsummary(model)\nהסבר את החלקים החשובים בפלט, אחד אחד: בטבלה Coefficients יש שורה לחותך ((Intercept)) ושורה למנבא sleep; בעמודה Estimate נמצאים החותך והשיפוע; בעמודה Pr(>|t|) נמצא ה-p-value, והמקדם מובהק אם הוא קטן מ-0.05; ו-Multiple R-squared אומר איזה חלק מהשונות של mood המודל מסביר (מספר בין 0 ל-1). עצור וחכה.\n1. כתוב: \"כעת אבקש שתכתוב קוד שמתאים מודל בשם model_stress, שבו stress מנבא את mood, ומדפיס את התוצאות עם summary. אחר כך כתוב במשפט אחד מהו השיפוע, והאם הוא מובהק\". בדוק את הקוד ואת התשובה שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
-      },
-      {
-       "kind": "ref",
-       "text": "https://www.datacamp.com/tutorial/linear-regression-R"
-      }
-     ]
-    },
-    {
-     "h": "רגרסיה עם שני מנבאים",
-     "items": [
-      {
-       "kind": "prompt",
-       "text": "אני לומד/ת R ועובד/ת במחברת R ב-Google Colab. בשיעור זה ארצה ללמוד רגרסיה עם שני מנבאים.\n1. הסבר במילים, בשלוש שורות בלבד, שאפשר לנבא את y בעזרת כמה מנבאים יחד, ושכל מקדם אומר בכמה y משתנה כשהמנבא שלו עולה ביחידה אחת, והמנבא האחר נשאר קבוע.\n1. הדפס את הקוד הבא, שמייצר נתונים של 100 נבדקים: שעות שינה (sleep), רמת לחץ (stress), קבוצה (control או treatment) ומצב רוח (mood). בקש ממני להריץ אותו ולהסתכל על השורות הראשונות עם head(df):\nlibrary(dplyr)\nlibrary(ggplot2)\n\nset.seed(1)\ndf = data.frame(\n  sleep  = rnorm(100, mean = 7, sd = 1),\n  stress = rnorm(100, mean = 50, sd = 10),\n  group  = rep(c(\"control\", \"treatment\"), each = 50)\n)\ndf$mood = 20 + 4 * df$sleep - 0.3 * df$stress +\n  ifelse(df$group == \"treatment\", 5, 0) + rnorm(100, mean = 0, sd = 5)\nעצור וחכה.\n1. הסבר שמוסיפים מנבא לנוסחה עם הסימן +, למשל lm(y ~ x1 + x2, data = df). כתוב: \"כעת אבקש שתכתוב קוד שמתאים מודל בשם model2, שבו sleep ו-stress מנבאים יחד את mood, ומדפיס את התוצאות עם summary\". בדוק את הקוד שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. בקש ממני לענות מתוך הפלט על שתי שאלות: מהו המקדם של stress, והאם הוא מובהק; ואיך השתנה Multiple R-squared לעומת המודל שבו רק sleep מנבא את mood (אפשר להריץ גם אותו). הסבר שמנבא נוסף שקשור ל-y מגדיל את החלק של השונות שהמודל מסביר.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
-      },
-      {
-       "kind": "ref",
-       "text": "https://www.statology.org/multiple-linear-regression-r/"
-      }
-     ]
-    },
-    {
-     "h": "מנבא דיכוטומי ברגרסיה",
-     "items": [
-      {
-       "kind": "prompt",
-       "text": "אני לומד/ת R ועובד/ת במחברת R ב-Google Colab. בשיעור זה ארצה ללמוד להכניס לרגרסיה מנבא דיכוטומי: משתנה עם שתי קבוצות בלבד.\n1. הסבר במילים, בשלוש שורות בלבד, שמנבא יכול להיות גם משתנה עם שתי קבוצות (למשל control ו-treatment). ברגרסיה R הופכת אותו ל-0 ו-1: הרמה הראשונה של הפקטור היא קבוצת ההשוואה (0), והשנייה היא 1.\n1. הדפס את הקוד הבא, שמייצר נתונים של 100 נבדקים: שעות שינה (sleep), רמת לחץ (stress), קבוצה (control או treatment) ומצב רוח (mood). בקש ממני להריץ אותו ולהסתכל על השורות הראשונות עם head(df):\nlibrary(dplyr)\nlibrary(ggplot2)\n\nset.seed(1)\ndf = data.frame(\n  sleep  = rnorm(100, mean = 7, sd = 1),\n  stress = rnorm(100, mean = 50, sd = 10),\n  group  = rep(c(\"control\", \"treatment\"), each = 50)\n)\ndf$mood = 20 + 4 * df$sleep - 0.3 * df$stress +\n  ifelse(df$group == \"treatment\", 5, 0) + rnorm(100, mean = 0, sd = 5)\nעצור וחכה.\n1. הזכר לי את factor ואת levels (שבוע 4). הדפס את הקוד הבא, ובקש ממני להריץ אותו:\ndf$group = factor(df$group, levels = c(\"control\", \"treatment\"))\nlevels(df$group)\n\nmodel_group = lm(mood ~ group, data = df)\nsummary(model_group)\nהסבר: הרמה הראשונה ב-levels (control) היא קבוצת ההשוואה; החותך הוא הממוצע של mood בקבוצה control; והמקדם בשורה grouptreatment הוא ההפרש בין הממוצע של treatment לממוצע של control. עצור וחכה.\n1. כתוב: \"כעת אבקש שתכתוב קוד שמחשב את הממוצע של mood בכל group, עם group_by ו-summarise (שבוע 4), ותבדוק שההפרש בין שני הממוצעים שווה למקדם grouptreatment\". בדוק את הקוד שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
-      },
-      {
-       "kind": "ref",
-       "text": "https://r4ds.hadley.nz/factors.html"
-      }
-     ]
-    },
-    {
-     "h": "גרף של רגרסיה",
-     "items": [
-      {
-       "kind": "prompt",
-       "text": "אני לומד/ת R ועובד/ת במחברת R ב-Google Colab. בשיעור זה ארצה ללמוד לצייר תרשים פיזור עם קו רגרסיה.\n1. הסבר במילים, בשלוש שורות בלבד, שאת מודל הרגרסיה עם מנבא אחד רואים בתרשים פיזור עם קו הרגרסיה. הזכר לי שבשבוע 5 ציירנו את הקו ידנית מהמקדמים, עם geom_abline.\n1. הדפס את הקוד הבא, שמייצר נתונים של 100 נבדקים: שעות שינה (sleep), רמת לחץ (stress), קבוצה (control או treatment) ומצב רוח (mood). בקש ממני להריץ אותו ולהסתכל על השורות הראשונות עם head(df):\nlibrary(dplyr)\nlibrary(ggplot2)\n\nset.seed(1)\ndf = data.frame(\n  sleep  = rnorm(100, mean = 7, sd = 1),\n  stress = rnorm(100, mean = 50, sd = 10),\n  group  = rep(c(\"control\", \"treatment\"), each = 50)\n)\ndf$mood = 20 + 4 * df$sleep - 0.3 * df$stress +\n  ifelse(df$group == \"treatment\", 5, 0) + rnorm(100, mean = 0, sd = 5)\nעצור וחכה.\n1. הדפס את הקוד הבא, ובקש ממני להריץ אותו:\nggplot(df, aes(x = sleep, y = mood)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(title = \"Mood by sleep\", x = \"Sleep (hours)\", y = \"Mood\")\nהסבר: geom_smooth(method = \"lm\") מתאים בעצמו את המודל lm(mood ~ sleep) ומצייר את הקו שלו; הרצועה האפורה היא רווח סמך (95%) סביב הקו, ו-se = FALSE מוריד אותה. עצור וחכה.\n1. כתוב: \"כעת אבקש שתצייר תרשים פיזור של mood מול stress, עם קו רגרסיה בלי הרצועה האפורה, ועם הכותרת Mood by stress\". בדוק את הקוד שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
-      },
-      {
-       "kind": "ref",
-       "text": "https://ggplot2.tidyverse.org/reference/geom_smooth.html"
-      }
-     ]
-    },
-    "יצירת נתונים מלאכותיים",
-    "התאמת רגרסיה לוגיסטית",
-    "עקומת ROC",
-    "ניבוי נתונים ממודל רגרסיה לינארית",
-    "ניבוי נתונים ממודל רגרסיה לוגיסטית",
-    "חלוקה ל־Train / Test והערכת ניבוי (Out-of-sample)",
-    "השוואת טיב התאמה (In-sample)"
-   ]
-  },
-  {
    "chapter": "1dbdccfe-d059-818b-b9f1-f6910487b1f7",
-   "note": "פייתון · מודלים (שבוע 8, ב-Colab): ארבע יחידות קצרות, מקבילות ל-R — statsmodels (ols ו-summary), שני מנבאים, מנבא דיכוטומי (pd.Categorical), גרף עם sns.regplot",
+   "note": "פייתון · מודלים (שבוע 8, ב-Colab): שלוש יחידות קצרות של רגרסיה שכיחותנית עם מנבא אחד — statsmodels (ols ו-summary), מנבא דיכוטומי (pd.Categorical), גרף עם sns.regplot",
    "secs": [
     "היכרות בסיסית עם חבילת sklearn",
     "רגרסיה ליניארית עם sklearn",
@@ -376,19 +308,6 @@
       {
        "kind": "prompt",
        "text": "אני לומד/ת פייתון ועובד/ת במחברת פייתון ב-Google Colab. בשיעור זה ארצה ללמוד להתאים רגרסיה ליניארית ולקרוא את כל התוצאות שלה.\n1. הזכר לי, בשלוש שורות בלבד, שבשבוע 5 התאמנו רגרסיה עם LinearRegression מ-sklearn, וקיבלנו רק את החותך ואת השיפוע. הסבר שהיום נשתמש בחבילה statsmodels, שנותנת טבלת תוצאות מלאה (כמו summary ב-R), ושב-Colab היא כבר מותקנת. הסבר שהשיפוע אומר בכמה המשתנה המנובא (y) עולה כשהמנבא (x) עולה ביחידה אחת.\n1. הדפס את הקוד הבא, שמייצר נתונים של 100 נבדקים: שעות שינה (sleep), רמת לחץ (stress), קבוצה (control או treatment) ומצב רוח (mood). בקש ממני להריץ אותו ולהסתכל על השורות הראשונות עם print(df.head()):\nimport numpy as np\nimport pandas as pd\nimport statsmodels.formula.api as smf\n\nnp.random.seed(1)\ndf = pd.DataFrame({\n    \"sleep\": np.random.normal(7, 1, 100),\n    \"stress\": np.random.normal(50, 10, 100),\n    \"group\": np.repeat([\"control\", \"treatment\"], 50)\n})\ndf[\"mood\"] = (20 + 4 * df[\"sleep\"] - 0.3 * df[\"stress\"]\n              + np.where(df[\"group\"] == \"treatment\", 5, 0)\n              + np.random.normal(0, 5, 100))\nעצור וחכה.\n1. הדפס את הקוד הבא, ובקש ממני להריץ אותו:\nmodel = smf.ols(\"mood ~ sleep\", data=df).fit()\nprint(model.summary())\nהסבר שהנוסחה \"mood ~ sleep\" כתובה כמו ב-R: המשתנה המנובא משמאל ל-~ והמנבא מימין לו; ols מגדירה את המודל, ו-fit מתאימה אותו לנתונים (כמו fit ב-sklearn). אחר כך הסבר את החלקים החשובים בפלט, אחד אחד: בטבלה התחתונה יש שורה לחותך (Intercept) ושורה למנבא sleep; בעמודה coef נמצאים החותך והשיפוע; בעמודה P>|t| נמצא ה-p-value, והמקדם מובהק אם הוא קטן מ-0.05; ו-R-squared (למעלה מימין) אומר איזה חלק מהשונות של mood המודל מסביר (מספר בין 0 ל-1). עצור וחכה.\n1. כתוב: \"כעת אבקש שתכתוב קוד שמתאים מודל בשם model_stress, שבו stress מנבא את mood, ומדפיס את התוצאות עם summary. אחר כך כתוב במשפט אחד מהו השיפוע, והאם הוא מובהק\". בדוק את הקוד ואת התשובה שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
-      },
-      {
-       "kind": "ref",
-       "text": "https://www.statsmodels.org/stable/example_formulas.html"
-      }
-     ]
-    },
-    {
-     "h": "רגרסיה עם שני מנבאים",
-     "items": [
-      {
-       "kind": "prompt",
-       "text": "אני לומד/ת פייתון ועובד/ת במחברת פייתון ב-Google Colab. בשיעור זה ארצה ללמוד רגרסיה עם שני מנבאים.\n1. הסבר במילים, בשלוש שורות בלבד, שאפשר לנבא את y בעזרת כמה מנבאים יחד, ושכל מקדם אומר בכמה y משתנה כשהמנבא שלו עולה ביחידה אחת, והמנבא האחר נשאר קבוע.\n1. הדפס את הקוד הבא, שמייצר נתונים של 100 נבדקים: שעות שינה (sleep), רמת לחץ (stress), קבוצה (control או treatment) ומצב רוח (mood). בקש ממני להריץ אותו ולהסתכל על השורות הראשונות עם print(df.head()):\nimport numpy as np\nimport pandas as pd\nimport statsmodels.formula.api as smf\n\nnp.random.seed(1)\ndf = pd.DataFrame({\n    \"sleep\": np.random.normal(7, 1, 100),\n    \"stress\": np.random.normal(50, 10, 100),\n    \"group\": np.repeat([\"control\", \"treatment\"], 50)\n})\ndf[\"mood\"] = (20 + 4 * df[\"sleep\"] - 0.3 * df[\"stress\"]\n              + np.where(df[\"group\"] == \"treatment\", 5, 0)\n              + np.random.normal(0, 5, 100))\nעצור וחכה.\n1. הסבר שמוסיפים מנבא לנוסחה עם הסימן +, למשל smf.ols(\"y ~ x1 + x2\", data=df).fit(). כתוב: \"כעת אבקש שתכתוב קוד שמתאים מודל בשם model2, שבו sleep ו-stress מנבאים יחד את mood, ומדפיס את התוצאות עם summary\". בדוק את הקוד שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. בקש ממני לענות מתוך הפלט על שתי שאלות: מהו המקדם של stress, והאם הוא מובהק; ואיך השתנה R-squared לעומת המודל שבו רק sleep מנבא את mood (אפשר להריץ גם אותו). הסבר שמנבא נוסף שקשור ל-y מגדיל את החלק של השונות שהמודל מסביר.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
       },
       {
        "kind": "ref",

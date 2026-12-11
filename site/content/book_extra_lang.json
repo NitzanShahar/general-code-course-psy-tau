@@ -1,5 +1,64 @@
 [
  {
+  "key": "r_bayes",
+  "book": "r",
+  "title": "רגרסיה בייסיאנית",
+  "secs": [
+   {
+    "h": "רגרסיה בייסיאנית עם stan_glm",
+    "items": [
+     {
+      "kind": "prompt",
+      "text": "אני לומד/ת R ועובד/ת במחברת R ב-Google Colab. בשיעור זה ארצה ללמוד להתאים רגרסיה ליניארית בייסיאנית עם מנבא אחד.\n1. הזכר לי, בשלוש שורות בלבד, שבשבוע 5 התאמנו רגרסיה עם lm, וקיבלנו מספר אחד לכל מקדם. הסבר שברגרסיה בייסיאנית מקבלים לכל מקדם התפלגות שלמה של ערכים אפשריים, שנקראת posterior, ושממנה לומדים מה הערך הסביר ביותר וכמה אנחנו בטוחים בו.\n1. הדפס את הקוד הבא, שמתקין את החבילה rstanarm, ובקש ממני להריץ אותו. הסבר שב-Colab צריך להתקין אותה מחדש בכל פעם שפותחים את המחברת, ושההתקנה עלולה לקחת כמה דקות:\ninstall.packages(\"rstanarm\")\nעצור וחכה.\n1. הדפס את הקוד הבא, שטוען את החבילות ומייצר נתונים של 100 נבדקים: שעות שינה (sleep), רמת לחץ (stress), קבוצה (control או treatment) ומצב רוח (mood). בקש ממני להריץ אותו ולהסתכל על השורות הראשונות עם head(df):\nlibrary(rstanarm)\nlibrary(dplyr)\nlibrary(ggplot2)\n\nset.seed(1)\ndf = data.frame(\n  sleep  = rnorm(100, mean = 7, sd = 1),\n  stress = rnorm(100, mean = 50, sd = 10),\n  group  = rep(c(\"control\", \"treatment\"), each = 50)\n)\ndf$mood = 20 + 4 * df$sleep - 0.3 * df$stress +\n  ifelse(df$group == \"treatment\", 5, 0) + rnorm(100, mean = 0, sd = 5)\nעצור וחכה.\n1. הדפס את הקוד הבא, ובקש ממני להריץ אותו:\nmodel = stan_glm(mood ~ sleep, data = df, seed = 1, refresh = 0)\nprint(model)\nהסבר: הנוסחה כתובה בדיוק כמו ב-lm. stan_glm מגרילה אלפי ערכים אפשריים לכל מקדם, ולכן זה לוקח כמה שניות; seed = 1 מבטיח שנקבל את אותן תוצאות בכל הרצה, ו-refresh = 0 מסתיר את הודעות ההתקדמות. rstanarm בוחרת בעצמה priors חלשים, כך שהנתונים קובעים כמעט לבד את התוצאה. בפלט יש שורה לחותך ((Intercept)) ושורה למנבא sleep: בעמודה Median נמצא הערך האמצעי של ה-posterior, ו-MAD_SD אומר כמה הוא מפוזר (כמו טעות תקן). את השורה sigma (סטיית התקן של הטעויות) אפשר לדלג עליה. עצור וחכה.\n1. כתוב: \"כעת אבקש שתכתוב קוד שמתאים מודל בייסיאני בשם model_stress, שבו stress מנבא את mood, ומדפיס אותו עם print. אחר כך כתוב במשפט אחד מהו החציון (Median) של השיפוע של stress\". בדוק את הקוד ואת התשובה שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
+     },
+     {
+      "kind": "ref",
+      "text": "https://mc-stan.org/rstanarm/articles/rstanarm.html"
+     }
+    ]
+   },
+   {
+    "h": "ציור ה-posterior",
+    "items": [
+     {
+      "kind": "prompt",
+      "text": "אני לומד/ת R ועובד/ת במחברת R ב-Google Colab. בשיעור זה ארצה ללמוד לצייר את ה-posterior של מקדם ברגרסיה בייסיאנית.\n1. הסבר במילים, בשלוש שורות בלבד, ש-stan_glm שומרת את כל הערכים שהגרילה לכל מקדם (בדרך כלל 4000), ושאפשר להכניס אותם לטבלה ולצייר אותם כמו כל משתנה אחר. ההיסטוגרמה שלהם היא ה-posterior.\n1. הדפס את הקוד הבא, שטוען את החבילות, מייצר נתונים של 100 נבדקים (sleep, stress, group ו-mood) ומתאים את המודל הבייסיאני מהיחידה הקודמת, שבו sleep מנבא את mood. בקש ממני להריץ אותו:\nlibrary(rstanarm)\nlibrary(dplyr)\nlibrary(ggplot2)\n\nset.seed(1)\ndf = data.frame(\n  sleep  = rnorm(100, mean = 7, sd = 1),\n  stress = rnorm(100, mean = 50, sd = 10),\n  group  = rep(c(\"control\", \"treatment\"), each = 50)\n)\ndf$mood = 20 + 4 * df$sleep - 0.3 * df$stress +\n  ifelse(df$group == \"treatment\", 5, 0) + rnorm(100, mean = 0, sd = 5)\n\nmodel = stan_glm(mood ~ sleep, data = df, seed = 1, refresh = 0)\nעצור וחכה.\n1. הדפס את הקוד הבא, ובקש ממני להריץ אותו:\nposterior = as.data.frame(model)\nhead(posterior)\nnrow(posterior)\nהסבר: לכל מקדם יש עמודה ((Intercept), sleep ו-sigma), וכל שורה היא ערך אפשרי אחד שהוגרל. עצור וחכה.\n1. הדפס את הקוד הבא, ובקש ממני להריץ אותו:\nggplot(posterior, aes(x = sleep)) +\n  geom_histogram(bins = 40) +\n  geom_vline(xintercept = 0, color = \"red\") +\n  labs(title = \"Posterior of the sleep slope\", x = \"Slope of sleep\", y = \"Count\")\nהסבר: ההיסטוגרמה מראה אילו ערכים של השיפוע סבירים בהינתן הנתונים; הקו האדום הוא 0, כלומר שאין קשר. אם כמעט כל ההיסטוגרמה נמצאת בצד אחד של 0, אנחנו די בטוחים בכיוון של הקשר. עצור וחכה.\n1. כתוב: \"כעת אבקש שתתאים את model_stress (stress מנבא את mood), ותצייר את ה-posterior של השיפוע של stress עם קו אדום ב-0, ועם הכותרת Posterior of the stress slope. אחר כך כתוב במשפט אחד: האם רוב ההיסטוגרמה נמצאת בצד אחד של 0?\". בדוק את הקוד ואת התשובה שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
+     },
+     {
+      "kind": "ref",
+      "text": "https://mc-stan.org/rstanarm/reference/as.matrix.stanreg.html"
+     }
+    ]
+   },
+   {
+    "h": "סיכום ה-posterior עם describe_posterior",
+    "items": [
+     {
+      "kind": "prompt",
+      "text": "אני לומד/ת R ועובד/ת במחברת R ב-Google Colab. בשיעור זה ארצה ללמוד לסכם את ה-posterior בכמה מספרים, עם describe_posterior מהחבילה bayestestR.\n1. הסבר במילים, בשלוש שורות בלבד, שאחרי שראינו את ה-posterior, מסכמים אותו בשלושה מספרים: הערך האמצעי (חציון), הטווח שבו נמצאים רוב הערכים (HDI), ועד כמה אנחנו בטוחים בכיוון של הקשר (pd).\n1. הדפס את הקוד הבא, שטוען את החבילות, מייצר נתונים של 100 נבדקים (sleep, stress, group ו-mood) ומתאים את המודל הבייסיאני מהיחידה הקודמת, שבו sleep מנבא את mood. בקש ממני להריץ אותו:\nlibrary(rstanarm)\nlibrary(dplyr)\nlibrary(ggplot2)\n\nset.seed(1)\ndf = data.frame(\n  sleep  = rnorm(100, mean = 7, sd = 1),\n  stress = rnorm(100, mean = 50, sd = 10),\n  group  = rep(c(\"control\", \"treatment\"), each = 50)\n)\ndf$mood = 20 + 4 * df$sleep - 0.3 * df$stress +\n  ifelse(df$group == \"treatment\", 5, 0) + rnorm(100, mean = 0, sd = 5)\n\nmodel = stan_glm(mood ~ sleep, data = df, seed = 1, refresh = 0)\nעצור וחכה.\n1. הדפס את הקוד הבא, ובקש ממני להריץ אותו:\ninstall.packages(\"bayestestR\")\nlibrary(bayestestR)\n\ndescribe_posterior(model, centrality = \"median\", ci_method = \"hdi\", test = \"p_direction\")\nהסבר את העמודות, אחת אחת: Median הוא החציון של ה-posterior; 95% CI הוא רווח ה-HDI, הטווח הצר ביותר שבו נמצאים 95% מהערכים, כלומר בהסתברות 95% השיפוע נמצא בתוכו; pd (probability of direction) הוא החלק של ה-posterior שנמצא באותו צד של 0 כמו החציון, מוצג באחוזים, בין 50% ל-100%, וככל שהוא קרוב יותר ל-100% אנחנו בטוחים יותר בכיוון של הקשר. הסבר במשפט אחד שאם 0 לא נמצא בתוך ה-HDI, רוב הערכים הסבירים של השיפוע נמצאים בצד אחד של 0. על העמודות Rhat ו-ESS אמור רק ש-Rhat קרוב ל-1 אומר שההגרלה עבדה טוב. עצור וחכה.\n1. הראה לי שאפשר לחשב את ה-pd גם בעצמנו, מטבלת ה-posterior של היחידה הקודמת, ובקש ממני להריץ:\nposterior = as.data.frame(model)\nmean(posterior$sleep > 0)\nהסבר: posterior$sleep > 0 נותן TRUE או FALSE לכל ערך שהוגרל, ו-mean מחשב את החלק של ה-TRUE (1 הוא 100%). עצור וחכה.\n1. כתוב: \"כעת אבקש שתתאים את model_stress (stress מנבא את mood), ותסכם אותו עם describe_posterior. אחר כך כתוב במשפט אחד את החציון של השיפוע של stress, את ה-HDI שלו, האם 0 נמצא בתוכו, ומה ה-pd\". בדוק את הקוד ואת התשובה שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
+     },
+     {
+      "kind": "ref",
+      "text": "https://easystats.github.io/bayestestR/reference/describe_posterior.html"
+     }
+    ]
+   },
+   {
+    "h": "מנבא דיכוטומי ברגרסיה",
+    "items": [
+     {
+      "kind": "prompt",
+      "text": "אני לומד/ת R ועובד/ת במחברת R ב-Google Colab. בשיעור זה ארצה ללמוד להכניס לרגרסיה בייסיאנית מנבא דיכוטומי: משתנה עם שתי קבוצות בלבד.\n1. הסבר במילים, בשלוש שורות בלבד, שמנבא יכול להיות גם משתנה עם שתי קבוצות (למשל control ו-treatment). ברגרסיה R הופכת אותו ל-0 ו-1: הרמה הראשונה של הפקטור היא קבוצת ההשוואה (0), והשנייה היא 1.\n1. הדפס את הקוד הבא, שטוען את החבילות ומייצר נתונים של 100 נבדקים: שעות שינה (sleep), רמת לחץ (stress), קבוצה (control או treatment) ומצב רוח (mood). בקש ממני להריץ אותו ולהסתכל על השורות הראשונות עם head(df):\nlibrary(rstanarm)\nlibrary(dplyr)\nlibrary(ggplot2)\n\nset.seed(1)\ndf = data.frame(\n  sleep  = rnorm(100, mean = 7, sd = 1),\n  stress = rnorm(100, mean = 50, sd = 10),\n  group  = rep(c(\"control\", \"treatment\"), each = 50)\n)\ndf$mood = 20 + 4 * df$sleep - 0.3 * df$stress +\n  ifelse(df$group == \"treatment\", 5, 0) + rnorm(100, mean = 0, sd = 5)\nעצור וחכה.\n1. הזכר לי את factor ואת levels (שבוע 4). הדפס את הקוד הבא, ובקש ממני להריץ אותו:\nlibrary(bayestestR)\n\ndf$group = factor(df$group, levels = c(\"control\", \"treatment\"))\nlevels(df$group)\n\nmodel_group = stan_glm(mood ~ group, data = df, seed = 1, refresh = 0)\ndescribe_posterior(model_group, centrality = \"median\", ci_method = \"hdi\", test = \"p_direction\")\nהסבר: הרמה הראשונה ב-levels (control) היא קבוצת ההשוואה; החותך הוא הממוצע של mood בקבוצה control; והמקדם בשורה grouptreatment הוא ההפרש בין הממוצע של treatment לממוצע של control. עצור וחכה.\n1. כתוב: \"כעת אבקש שתכתוב קוד שמחשב את הממוצע של mood בכל group, עם group_by ו-summarise (שבוע 4), ותבדוק שההפרש בין שני הממוצעים קרוב לחציון של המקדם grouptreatment\". בדוק את הקוד שאתן לך, ותקן אותי בגילוי מודרך אם צריך.\n1. כתוב ששלב הלימוד הסתיים.\nעשה את השלבים האלו אחד אחד לפי הסדר. עצור בסוף כל שלב לראות שהבנתי, ורק אז המשך לשלב הבא."
+     },
+     {
+      "kind": "ref",
+      "text": "https://r4ds.hadley.nz/factors.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "key": "r_class",
   "book": "r",
   "title": "מודלים לסיווג (קלסיפיקציה)",
