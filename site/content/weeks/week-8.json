@@ -1,6 +1,6 @@
 {
  "_הסבר": "תוכן שבוע 8. units: הספר הפנימי (r / py / code), מספר הפרק באותו ספר, והיחידות מתוכו (בשמן המדויק בספר). videos: סרטונים (book = הספר שאליו שייך הסרטון). hw.lines: שורות המטלה (\"1. \" ממוספר, \"- \" תבליט, שני רווחים לכל רמה). hw.files: קובצי נתונים (מזהי Notion, ראו files.json, או נתיב בריפו). solution: פתרון ב-r וב-py — מוצג רק באתר המתרגלים.",
- "intro": "השבוע נחזור לרגרסיה ליניארית עם מנבא אחד, שפגשנו לראשונה בשבוע 5, ונלמד לקרוא את התוצאות המלאות של המודל. בכל שפה נכיר גישה אחרת.\n\nב-R נלמד רגרסיה בייסיאנית, עם החבילה rstanarm. במקום מספר אחד לכל מקדם נקבל התפלגות של ערכים אפשריים, שנקראת posterior. נלמד לצייר אותה, ולסכם אותה עם describe_posterior מהחבילה bayestestR: החציון, רווח ה-HDI וה-probability of direction (pd).\n\nבפייתון נלמד רגרסיה שכיחותנית, עם החבילה statsmodels: המקדמים, המובהקות שלהם (p-value) ו-R². בסוף נצייר תרשים פיזור עם קו הרגרסיה.\n\nבשתי השפות נכניס גם מנבא דיכוטומי (משתנה עם שתי קבוצות בלבד) כמשתנה קטגוריאלי: factor ב-R ו-pd.Categorical בפייתון.\n\nשימו לב: בשבוע שעבר כתבנו שהשבוע נעבור לעבוד על המחשב שלנו. המעבר הזה נדחה בשבוע. גם השבוע ממשיכים לעבוד ב-Google Colab, במחברת R ובמחברת פייתון, ואת המעבר למחשב שלנו (RStudio ו-VS Code) ואת Git נעשה בשבוע הבא (שבוע 9).",
+ "intro": "השבוע נחזור לרגרסיה ליניארית עם מנבא אחד, שפגשנו לראשונה בשבוע 5, ונלמד לקרוא את התוצאות המלאות של המודל: המקדמים, המובהקות שלהם (p-value), ואיזה חלק מהשונות המודל מסביר (R²).\n\nנכניס לרגרסיה גם מנבא דיכוטומי (משתנה עם שתי קבוצות בלבד), בעזרת משתנה קטגוריאלי: factor ב-R ו-pd.Categorical בפייתון. בסוף נצייר תרשים פיזור עם קו הרגרסיה.\n\nבפייתון נכיר את החבילה statsmodels, שנותנת טבלת תוצאות מלאה, כמו summary ב-R. בשתי השפות יש שלוש יחידות קצרות ומקבילות, באותו סדר.\n\nשימו לב: בשבוע שעבר כתבנו שהשבוע נעבור לעבוד על המחשב שלנו. המעבר הזה נדחה בשבוע. גם השבוע ממשיכים לעבוד ב-Google Colab, במחברת R ובמחברת פייתון, ואת המעבר למחשב שלנו (RStudio ו-VS Code) ואת Git נעשה בשבוע הבא (שבוע 9).",
  "deck": {
   "title": "מצגת שבוע 8",
   "note": "6 שקפים · נפתחת בדפדפן",
@@ -10,12 +10,11 @@
  "units": [
   {
    "book": "r",
-   "ch": 11,
+   "ch": 8,
    "secs": [
-    "רגרסיה בייסיאנית עם stan_glm",
-    "ציור ה-posterior",
-    "סיכום ה-posterior עם describe_posterior",
-    "מנבא דיכוטומי ברגרסיה"
+    "רגרסיה ליניארית: קריאת התוצאות",
+    "מנבא דיכוטומי ברגרסיה",
+    "גרף של רגרסיה"
    ]
   },
   {
@@ -32,17 +31,17 @@
   "title": "המטלה השבועית (שבוע 8)",
   "context": [],
   "lines": [
-   "השבוע תכתבו קוד שבודק מה מנבא את מחיר הכרטיס של נוסעי הטיטניק, בעזרת רגרסיה ליניארית. **את המטלה פותרים פעמיים: פעם ב-R ופעם בפייתון**, כל אחת במחברת משלה ב-Google Colab (מחברת R ומחברת פייתון, כמו בשבועות הקודמים). ב-R המודלים בייסיאניים (`stan_glm`), ובפייתון שכיחותניים (`smf.ols`). בסעיפים שבהם יש הבדל, כתוב מה עושים בכל שפה.",
+   "השבוע תכתבו קוד שבודק מה מנבא את מחיר הכרטיס של נוסעי הטיטניק, בעזרת רגרסיה ליניארית. **את המטלה פותרים פעמיים: פעם ב-R ופעם בפייתון**, כל אחת במחברת משלה ב-Google Colab (מחברת R ומחברת פייתון, כמו בשבועות הקודמים). בשתי השפות עושים את אותם הסעיפים.",
    "לפני שמתחילים: הורידו את `titanic.csv` (הקישור בראש המטלה), והעלו אותו לחלון הקבצים בכל אחת משתי המחברות. זה אותו קובץ משבוע 7. בקובץ יש שורה לכל נוסע, ובין העמודות: `Fare` (מחיר הכרטיס), `Age` (גיל) ו-`Sex` (`male` או `female`). ל-177 נוסעים אין גיל: במודל שיש בו את `Age` השורות שלהם לא נכללות, ואין צורך לטפל בהן.",
    "חלק א - מנבא רציף",
    "1. טענו את `titanic.csv` לטבלת נתונים בשם `df`.",
-   "1. התאימו מודל בשם `model_age`, שבו `Age` מנבא את `Fare`, והדפיסו את התוצאות. ב-R: מודל בייסיאני עם `stan_glm` (עם `seed = 1`), וסיכום עם `describe_posterior` (חציון, HDI ו-pd). בפייתון: `smf.ols` ו-`summary`.",
-   "1. כתבו בהערה בקוד: ב-R, מהו החציון של השיפוע של `Age`, מהו רווח ה-HDI שלו, האם 0 נמצא בתוכו, ומהו ה-pd. בפייתון, מהו השיפוע של `Age`, האם הוא מובהק, ומהו ה-R² של המודל.",
-   "1. ציירו גרף. ב-R: היסטוגרמה של ה-posterior של השיפוע של `Age`, עם קו אנכי ב-0. כותרת הגרף: `Posterior of the Age slope`. בפייתון: תרשים פיזור של `Fare` (ציר ה-y) מול `Age` (ציר ה-x), עם קו הרגרסיה. כותרת הגרף: `Fare by age`. ציר ה-x: `Age`. ציר ה-y: `Fare`.",
+   "1. התאימו מודל בשם `model_age`, שבו `Age` מנבא את `Fare`, והדפיסו את התוצאות (ב-R עם `lm` ו-`summary`; בפייתון עם `smf.ols` ו-`summary`).",
+   "1. כתבו בהערה בקוד: מהו השיפוע של `Age`, האם הוא מובהק, ומהו ה-R² של המודל.",
+   "1. ציירו תרשים פיזור של `Fare` (ציר ה-y) מול `Age` (ציר ה-x), עם קו הרגרסיה. כותרת הגרף: `Fare by age`. ציר ה-x: `Age`. ציר ה-y: `Fare`.",
    "חלק ב - מנבא דיכוטומי",
    "1. הפכו את `Sex` למשתנה קטגוריאלי שבו הרמה הראשונה היא `male` (ב-R עם `factor`, ובפייתון עם `pd.Categorical`), והדפיסו את הרמות.",
-   "1. התאימו מודל בשם `model_sex`, שבו `Sex` מנבא את `Fare`, והדפיסו את התוצאות (ב-R: `stan_glm` עם `seed = 1` ו-`describe_posterior`; בפייתון: `smf.ols` ו-`summary`).",
-   "1. חשבו והדפיסו את הממוצע של `Fare` לכל מין. כתבו בהערה איך ההפרש בין שני הממוצעים קשור למקדם של `Sex` במודל (ב-R: לחציון של המקדם)."
+   "1. התאימו מודל בשם `model_sex`, שבו `Sex` מנבא את `Fare`, והדפיסו את התוצאות.",
+   "1. חשבו והדפיסו את הממוצע של `Fare` לכל מין. כתבו בהערה איך ההפרש בין שני הממוצעים קשור למקדם של `Sex` במודל."
   ],
   "files": [
    "2c9dccfe-d059-8085-b7f5-db6a1ef2c0b7"
@@ -53,7 +52,7 @@
  "solution": {
   "r": [
    {
-    "code": "# Foundations of programming for empirical science\n# Week 8\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\n# install.packages(\"rstanarm\")    # in Colab, once per session (takes a few minutes)\n# install.packages(\"bayestestR\")\nlibrary(rstanarm)\nlibrary(bayestestR)\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n#### CONTINUOUS PREDICTOR ####\n\n# 1. Load the data\n# (first upload titanic.csv to the Colab files panel)\ndf = read.csv(\"titanic.csv\")\n\n# 2. Age predicts the ticket fare (Bayesian regression)\nmodel_age = stan_glm(Fare ~ Age, data = df, seed = 1, refresh = 0)\ndescribe_posterior(model_age, centrality = \"median\", ci_method = \"hdi\", test = \"p_direction\")\n\n# 3. The median of the Age slope is 0.35: each additional year adds about 0.35 to the fare.\n# The 95% HDI is [0.08, 0.61], so 0 is not inside it.\n# pd = 99.4%: we are almost sure that the slope is positive.\n\n# 4. Posterior of the Age slope\nposterior = as.data.frame(model_age)\nggplot(posterior, aes(x = Age)) +\n  geom_histogram(bins = 40) +\n  geom_vline(xintercept = 0, color = \"red\") +\n  labs(title = \"Posterior of the Age slope\", x = \"Slope of Age\", y = \"Count\")\n\n\n#### DICHOTOMOUS PREDICTOR ####\n\n# 5. Sex as a factor, male first\ndf$Sex = factor(df$Sex, levels = c(\"male\", \"female\"))\nlevels(df$Sex)\n\n# 6. Sex predicts the fare\nmodel_sex = stan_glm(Fare ~ Sex, data = df, seed = 1, refresh = 0)\ndescribe_posterior(model_sex, centrality = \"median\", ci_method = \"hdi\", test = \"p_direction\")\n\n# 7. Mean fare of each sex\ndf |>\n  group_by(Sex) |>\n  summarise(mean_fare = mean(Fare))\n# The median of the Sexfemale coefficient (19.07) is close to the difference between\n# the mean fare of women (44.48) and of men (25.52), 18.96; the median of the\n# intercept (25.48) is close to the mean fare of men.\n"
+    "code": "# Foundations of programming for empirical science\n# Week 8\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n#### CONTINUOUS PREDICTOR ####\n\n# 1. Load the data\n# (first upload titanic.csv to the Colab files panel)\ndf = read.csv(\"titanic.csv\")\n\n# 2. Age predicts the ticket fare\nmodel_age = lm(Fare ~ Age, data = df)\nsummary(model_age)\n\n# 3. The slope of Age is 0.35: each additional year adds 0.35 to the fare.\n# It is significant (p = 0.01, smaller than 0.05).\n# R-squared is 0.009: age explains less than 1% of the variance of the fare.\n\n# 4. Scatter plot of fare by age, with the regression line\nggplot(df, aes(x = Age, y = Fare)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(title = \"Fare by age\", x = \"Age\", y = \"Fare\")\n\n\n#### DICHOTOMOUS PREDICTOR ####\n\n# 5. Sex as a factor, male first\ndf$Sex = factor(df$Sex, levels = c(\"male\", \"female\"))\nlevels(df$Sex)\n\n# 6. Sex predicts the fare\nmodel_sex = lm(Fare ~ Sex, data = df)\nsummary(model_sex)\n\n# 7. Mean fare of each sex\ndf |>\n  group_by(Sex) |>\n  summarise(mean_fare = mean(Fare))\n# The coefficient of Sexfemale (18.96) is the difference between the mean fare\n# of women (44.48) and of men (25.52); the intercept is the mean fare of men.\n"
    }
   ],
   "py": [

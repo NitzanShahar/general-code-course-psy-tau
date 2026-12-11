@@ -400,114 +400,63 @@
 <p class="nh">
 שבוע 8 · חומר הלימוד
 </p>
-<p>השבוע נחזור לרגרסיה ליניארית עם מנבא אחד, שפגשנו לראשונה בשבוע 5, ונלמד לקרוא את התוצאות המלאות של המודל. בכל שפה נכיר גישה אחרת.</p>
-<p>ב-R: רגרסיה בייסיאנית (rstanarm). לכל מקדם מקבלים התפלגות של ערכים אפשריים, ה-posterior: מציירים אותה ומסכמים אותה עם describe_posterior. בפייתון: רגרסיה שכיחותנית (statsmodels): מקדם, p-value ו-R², ותרשים פיזור עם קו הרגרסיה.</p>
-<p>בשתי השפות נכניס גם מנבא דיכוטומי כמשתנה קטגוריאלי. שימו לב: המעבר למחשב שלנו, שהזכרנו בשבוע שעבר, נדחה בשבוע. גם השבוע ממשיכים לעבוד ב-Google Colab, ואת המעבר (RStudio ו-VS Code) ואת Git נעשה בשבוע 9.</p>
+<p>השבוע נחזור לרגרסיה ליניארית עם מנבא אחד, שפגשנו לראשונה בשבוע 5, ונלמד לקרוא את התוצאות המלאות של המודל: המקדמים, המובהקות שלהם (p-value) ו-R².</p>
+<p>נכניס לרגרסיה גם מנבא דיכוטומי (שתי קבוצות) כמשתנה קטגוריאלי. בסוף נצייר תרשים פיזור עם קו הרגרסיה.</p>
+<p>בשתי השפות יש שלוש יחידות קצרות ומקבילות, באותו סדר. בפייתון נכיר את statsmodels. שימו לב: המעבר למחשב שלנו, שהזכרנו בשבוע שעבר, נדחה בשבוע. גם השבוע ממשיכים לעבוד ב-Google Colab, ואת המעבר (RStudio ו-VS Code) ואת Git נעשה בשבוע 9.</p>
 </div>
 </section>
-<section id="רגרסיה-עם-מנבא-אחד" class="slide level2">
-<h2>רגרסיה עם מנבא אחד</h2>
+<section id="קריאת-התוצאות" class="slide level2">
+<h2>קריאת התוצאות</h2>
 <div class="tb duo-tb">
 <div class="tbox">
 <p class="th">
-R: יחידות 1, 3 · פייתון: יחידה 1
+יחידה 1
 </p>
 <p>
-אותה נוסחה בשתי השפות
+בשבוע 5: רק החותך והשיפוע
 </p>
 <p>
-R: התפלגות לכל מקדם (posterior)
+עכשיו: טבלת התוצאות המלאה
 </p>
 <p>
-פייתון: מספר אחד ו-p-value
+מקדם, p-value ו-R²
 </p>
 </div>
 <div class="board">
 <div class="duo">
 <div class="r">
 <p class="lang">
-R · rstanarm (בייסיאני)
+R · lm
 </p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rstanarm)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(bayestestR)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>model <span class="ot">=</span> <span class="fu">stan_glm</span>(mood <span class="sc">~</span> sleep, <span class="at">data =</span> df,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>                 <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">refresh =</span> <span class="dv">0</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">describe_posterior</span>(model,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">centrality =</span> <span class="st">'median'</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">ci_method =</span> <span class="st">'hdi'</span>,</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">'p_direction'</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Median | 95% CI (HDI) | pd</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="do">#### ONE PREDICTOR ####</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>model <span class="ot">=</span> <span class="fu">lm</span>(mood <span class="sc">~</span> sleep, <span class="at">data =</span> df)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Coefficients:</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#   Estimate  -&gt;  intercept and slope</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#   Pr(&gt;|t|)  -&gt;  p-value</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Multiple R-squared</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="py">
 <p class="lang">
-Python · statsmodels (שכיחותני)
+Python · statsmodels
 </p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.ols(<span class="st">'mood ~ sleep'</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>                data<span class="op">=</span>df).fit()</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.summary())</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># coef   -&gt;  intercept and slope</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># P&gt;|t|  -&gt;  p-value</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># R-squared</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#### ONE PREDICTOR ####</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> smf.ols(<span class="st">'mood ~ sleep'</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                data<span class="op">=</span>df).fit()</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model.summary())</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># coef   -&gt;  intercept and slope</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># P&gt;|t|  -&gt;  p-value</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co"># R-squared</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <p class="bnote">
-HDI: הטווח הצר ביותר שבו 95% מערכי ה-posterior · pd: החלק של ה-posterior באותו צד של 0 כמו החציון (בין 50% ל-100%)
-</p>
-</div>
-</div>
-</section>
-<section id="גרף" class="slide level2">
-<h2>גרף</h2>
-<div class="tb duo-tb">
-<div class="tbox">
-<p class="th">
-R: יחידה 2 · פייתון: יחידה 3
-</p>
-<p>
-R: היסטוגרמה של ה-posterior
-</p>
-<p>
-קו אדום ב-0 = אין קשר
-</p>
-<p>
-פייתון: הגרף מתאים את הקו לבד
-</p>
-</div>
-<div class="board">
-<div class="duo">
-<div class="r">
-<p class="lang">
-R · ggplot2
-</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>posterior <span class="ot">=</span> <span class="fu">as.data.frame</span>(model)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(posterior, <span class="fu">aes</span>(<span class="at">x =</span> sleep)) <span class="sc">+</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">40</span>) <span class="sc">+</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">0</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">color =</span> <span class="st">'red'</span>) <span class="sc">+</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'Posterior of the sleep slope'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="py">
-<p class="lang">
-Python · seaborn
-</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>sns.regplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">'sleep'</span>, y<span class="op">=</span><span class="st">'mood'</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Mood by sleep'</span>)</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Sleep (hours)'</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Mood'</span>)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-<p class="bnote">
-ה-pd גם בלי החבילה: <span class="ltr">mean(posterior$sleep &gt; 0)</span> · בפייתון, בלי הרצועה: <span class="ltr">ci=None</span>
+אותה נוסחה בשתי השפות: המשתנה המנובא משמאל ל-<span class="ltr">~</span>, והמנבא מימין · המקדם מובהק אם ה-p-value קטן מ-0.05
 </p>
 </div>
 </div>
@@ -517,7 +466,7 @@ Python · seaborn
 <div class="tb duo-tb">
 <div class="tbox">
 <p class="th">
-R: יחידה 4 · פייתון: יחידה 2
+יחידה 2
 </p>
 <p>
 משתנה קטגוריאלי עם שתי רמות
@@ -538,33 +487,88 @@ R: יחידה 4 · פייתון: יחידה 2
 <p class="lang">
 R · factor
 </p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>group <span class="ot">=</span> <span class="fu">factor</span>(df<span class="sc">$</span>group,</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">'control'</span>, <span class="st">'treatment'</span>))</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(df<span class="sc">$</span>group)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>model_group <span class="ot">=</span> <span class="fu">stan_glm</span>(mood <span class="sc">~</span> group,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">refresh =</span> <span class="dv">0</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">describe_posterior</span>(model_group,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">ci_method =</span> <span class="st">'hdi'</span>,</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">test =</span> <span class="st">'p_direction'</span>)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co"># row: grouptreatment</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="do">#### DICHOTOMOUS PREDICTOR ####</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>group <span class="ot">=</span> <span class="fu">factor</span>(df<span class="sc">$</span>group,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">'control'</span>, <span class="st">'treatment'</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(df<span class="sc">$</span>group)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>model_group <span class="ot">=</span> <span class="fu">lm</span>(mood <span class="sc">~</span> group,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                 <span class="at">data =</span> df)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_group)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># row: grouptreatment</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="py">
 <p class="lang">
 Python · pd.Categorical
 </p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'group'</span>] <span class="op">=</span> pd.Categorical(df[<span class="st">'group'</span>],</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  categories<span class="op">=</span>[<span class="st">'control'</span>, <span class="st">'treatment'</span>])</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">'group'</span>].cat.categories)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>model_group <span class="op">=</span> smf.ols(<span class="st">'mood ~ group'</span>,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>                      data<span class="op">=</span>df).fit()</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_group.summary())</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># row: group[T.treatment]</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#### DICHOTOMOUS PREDICTOR ####</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'group'</span>] <span class="op">=</span> pd.Categorical(df[<span class="st">'group'</span>],</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  categories<span class="op">=</span>[<span class="st">'control'</span>, <span class="st">'treatment'</span>])</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">'group'</span>].cat.categories)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>model_group <span class="op">=</span> smf.ols(<span class="st">'mood ~ group'</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>                      data<span class="op">=</span>df).fit()</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(model_group.summary())</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># row: group[T.treatment]</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <p class="bnote">
-הנתונים ביחידות: df עם sleep, stress, group (control / treatment) ו-mood · בדיקה: הממוצע של mood בכל קבוצה
+הנתונים ביחידות: df עם sleep, stress, group (control / treatment) ו-mood · בדיקה: הממוצע של mood בכל קבוצה, וההפרש ביניהם
+</p>
+</div>
+</div>
+</section>
+<section id="גרף-של-רגרסיה" class="slide level2">
+<h2>גרף של רגרסיה</h2>
+<div class="tb duo-tb">
+<div class="tbox">
+<p class="th">
+יחידה 3
+</p>
+<p>
+בשבוע 5: הקו ידנית, מהמקדמים
+</p>
+<p>
+עכשיו: הגרף מתאים את הקו לבד
+</p>
+<p>
+הרצועה: רווח סמך של 95%
+</p>
+</div>
+<div class="board">
+<div class="duo">
+<div class="r">
+<p class="lang">
+R · ggplot2
+</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="do">#### PLOT ####</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df, <span class="fu">aes</span>(<span class="at">x =</span> sleep, <span class="at">y =</span> mood)) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">'lm'</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">'Mood by sleep'</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">'Sleep (hours)'</span>, <span class="at">y =</span> <span class="st">'Mood'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="py">
+<p class="lang">
+Python · seaborn
+</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#### PLOT ####</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>sns.regplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">'sleep'</span>, y<span class="op">=</span><span class="st">'mood'</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Mood by sleep'</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Sleep (hours)'</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Mood'</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<p class="bnote">
+בלי הרצועה: <span class="ltr">se = FALSE</span> ב-R, <span class="ltr">ci=None</span> בפייתון
 </p>
 </div>
 </div>
@@ -572,8 +576,8 @@ Python · pd.Categorical
 <section id="מטלה-שבועית" class="slide level2">
 <h2>מטלה שבועית</h2>
 <div class="hwbox">
-<p><strong>המטלה השבועית (שבוע 8)</strong> — ב-Colab, בכל אחת משתי המחברות. קובץ הנתונים: titanic.csv (באתר הקורס, אותו קובץ משבוע 7). ב-R המודלים בייסיאניים, ובפייתון שכיחותניים.</p>
-<p><strong>חלק א – מנבא רציף:</strong> <code>Age</code> מנבא את <code>Fare</code>. ב-R: חציון, HDI ו-pd, והיסטוגרמה של ה-posterior של השיפוע. בפייתון: השיפוע, המובהקות ו-R², ותרשים פיזור עם קו הרגרסיה.</p>
+<p><strong>המטלה השבועית (שבוע 8)</strong> — ב-Colab, בכל אחת משתי המחברות. קובץ הנתונים: titanic.csv (באתר הקורס, אותו קובץ משבוע 7).</p>
+<p><strong>חלק א – מנבא רציף:</strong> <code>Age</code> מנבא את <code>Fare</code>: מה השיפוע, האם הוא מובהק, ומה ה-R²; ותרשים פיזור עם קו הרגרסיה.</p>
 <p><strong>חלק ב – מנבא דיכוטומי:</strong> <code>Sex</code> כמשתנה קטגוריאלי (<code>male</code> ראשון); <code>Sex</code> מנבא את <code>Fare</code>; הממוצע לכל מין, והקשר בינו לבין המקדם.</p>
 <p class="due">
 להגשה עד יום ראשון, 20.12.2026, בשעה 12:00
