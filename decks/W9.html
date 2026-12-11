@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.2.269">
 
   <meta name="author" content="פרופ׳ ניצן שחר · יסודות התכנות במדע אמפירי · תשפ״ז">
-  <title>מ-Colab למחשב: סביבת עבודה ו-Git</title>
+  <title>מ-Colab ל-VS Code: Git ו-GitHub</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -390,157 +390,113 @@
 <section id="title-slide" class="quarto-title-block center" dir="rtl">
   <img class="tau-title-logo" src="theme/tau-logo.png" alt="אוניברסיטת תל אביב">
   <p class="week-label">שבוע 9</p>
-  <h1 class="title">מ-Colab למחשב: סביבת עבודה ו-Git</h1>
+  <h1 class="title">מ-Colab ל-VS Code: Git ו-GitHub</h1>
   <div class="title-rule"></div>
   <p class="author">פרופ׳ ניצן שחר · יסודות התכנות במדע אמפירי · תשפ״ז</p>
 </section>
-<section id="סביבת-עבודה-ו-git" class="slide level2">
-<h2>סביבת עבודה ו-Git</h2>
+<section id="מ-colab-ל-vs-code" class="slide level2">
+<h2>מ-Colab ל-VS Code</h2>
 <div class="nbox">
 <p class="nh">
 שבוע 9 · חומר הלימוד
 </p>
-<p>השבוע עוברים מ-Colab למחשב שלנו: נתקין את RStudio ואת VS Code, נכיר את תיקיית העבודה ונתיבים בקוד, נריץ פייתון ב-VS Code, ונלמד איך מפיקים מהקוד קובץ PDF מסודר להגשה.</p>
-<p>נחזור גם ללוגיקה של תכנות: פסאודו-קוד, החלטות וחזרות במילים, והודעות שגיאה ב-R ובפייתון.</p>
-<p>על המחשב אפשר לעבוד עם הרבה קבצים: בעזרת לולאת for והפונקציות שלמדנו בשבוע 6 נטען ונאחד את הקבצים של כל הנבדקים מתיקייה אחת.</p>
-<p>במקביל מתחיל החוט של ניהול קוד: נכיר את Git ו-GitHub, נעבוד איתם מהטרמינל ומ-RStudio, ובמטלה נעלה את הקוד לראשונה למאגר ב-GitHub.</p>
+<p>השבוע עוברים מ-Colab למחשב שלנו. נעבוד ב-VS Code, סביבת עבודה אחת ל-R ולפייתון: נתקין אותה, נכתוב ונריץ בה סקריפטים בשתי השפות, ונשתמש בטרמינל שבתוכה.</p>
+<p>על המחשב הקבצים שלנו נמצאים בתיקייה: נלמד מהי תיקיית העבודה, נקרא קבצים בנתיב יחסי, ונטען בלולאת for את הקבצים של כל הנבדקים מתיקייה אחת.</p>
+<p>במקביל נתחיל לעבוד עם Git ו-GitHub: נשמור את ההיסטוריה של הקוד ב-commits, ונעלה אותו למאגר ציבורי ב-GitHub. גם ההגשה השבוע היא מאגר כזה.</p>
 </div>
 </section>
-<section id="תיקיית-העבודה-ונתיבים" class="slide level2">
-<h2>תיקיית העבודה ונתיבים</h2>
+<section id="vs-code-והטרמינל" class="slide level2">
+<h2>VS Code והטרמינל</h2>
+<div class="tb">
+<div class="tbox">
+<p class="th">
+ניהול קוד: יחידות 1–2
+</p>
+<p>
+התקנת VS Code והרחבות
+</p>
+<p>
+Python ו-Jupyter (Microsoft), R (REditorSupport)
+</p>
+<p>
+פותחים תיקייה: File › Open Folder
+</p>
+<p>
+הטרמינל בתוך VS Code
+</p>
+</div>
+<div class="board">
+<p class="lang">
+bash · הטרמינל של VS Code (Git Bash ב-Windows, zsh ב-Mac)
+</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#### VS CODE TERMINAL ####</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span>                  <span class="co"># where am I? (the opened folder)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span>                   <span class="co"># what is here?</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> hello.R      <span class="co"># run a whole R script</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> hello.py      <span class="co"># run a whole Python script (Mac: python3)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p class="bnote">
+הרצה מהטרמינל היא הבדיקה הכי טובה שהסקריפט רץ מתחילתו ועד סופו · המטלות בשבועות 9–10 בלי AI: כבו את ההשלמות של Copilot
+</p>
+</div>
+</div>
+</section>
+<section id="r-ופייתון-ב-vs-code" class="slide level2">
+<h2>R ופייתון ב-VS Code</h2>
 <div class="tb duo-tb">
 <div class="tbox">
 <p class="th">
-מ-Colab למחשב א
+ניהול קוד: יחידות 3–5
 </p>
 <p>
-מה זה IDE · התקנת RStudio ו-VS Code
+סקריפט R: שורה אחרי שורה לטרמינל של R
 </p>
 <p>
-תיקיית העבודה ונתיבים בקוד
+פייתון: סקריפט ‎.py או מחברת ‎.ipynb
 </p>
 <p>
-פתיחת פרויקט כאמצעי לשלוט על תיקיית העבודה
+תיקיית העבודה = התיקייה שפתחנו
+</p>
+<p>
+נתיב יחסי, ולא נתיב מלא
 </p>
 </div>
 <div class="board">
 <div class="duo">
 <div class="r">
 <p class="lang">
-R
+R · first.R
 </p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="do">#### WORKING DIRECTORY ####</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Where am I?</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Relative paths</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>df <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">'data.csv'</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>df <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">'data/data.csv'</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Saved next to the script</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(df, <span class="st">'data_copy.csv'</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="do">#### RUN IN VS CODE ####</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ctrl+Enter: the current line</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Ctrl+Shift+S: the whole file</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>rt <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">512</span>, <span class="dv">689</span>, <span class="dv">478</span>, <span class="dv">601</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(rt)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()   <span class="co"># the folder opened in VS Code</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>df <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">'stroop_data/subject_01.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="py">
 <p class="lang">
-Python
+Python · first.py
 </p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#### WORKING DIRECTORY ####</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Where am I?</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>os.getcwd()</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Relative paths</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'data.csv'</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'data/data.csv'</span>)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Saved next to the script</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>df.to_csv(<span class="st">'data_copy.csv'</span>, index<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#### RUN IN VS CODE ####</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Shift+Enter: the current line</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Play button: the whole file</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>rt <span class="op">=</span> [<span class="dv">512</span>, <span class="dv">689</span>, <span class="dv">478</span>, <span class="dv">601</span>]</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sum</span>(rt) <span class="op">/</span> <span class="bu">len</span>(rt))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(os.getcwd())</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'stroop_data/subject_01.csv'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <p class="bnote">
-תיקיית העבודה היא ה-<span class="ltr">pwd</span> של הקוד · ב-RStudio: Project · ב-VS Code: Open Folder
-</p>
-</div>
-</div>
-</section>
-<section id="vs-code-ומהקוד-ל-pdf" class="slide level2">
-<h2>VS Code, ומהקוד ל-PDF</h2>
-<div class="tb">
-<div class="tbox">
-<p class="th">
-מ-Colab למחשב ב
-</p>
-<p>
-פייתון ב-VS Code
-</p>
-<p>
-מחברת מול סקריפט
-</p>
-<p>
-מהקוד ל-PDF להגשה
-</p>
-</div>
-<div class="board">
-<p class="lang">
-מהקוד ל-PDF · תמיד מריצים הכול מחדש קודם
-</p>
-
-<table class="df he" style="font-size:.5em;margin-top:.8em">
-<tbody><tr>
-<th>
-סביבה
-</th>
-<th>
-קודם: מריצים הכול מחדש
-</th>
-<th>
-אחר כך: מפיקים
-</th>
-</tr>
-<tr>
-<td>
-RStudio
-</td>
-<td>
-Session › Restart R
-</td>
-<td>
-File › Compile Report (Ctrl+Shift+K)
-</td>
-</tr>
-<tr>
-<td>
-Colab
-</td>
-<td>
-Restart session and run all
-</td>
-<td>
-File › Print › Save as PDF
-</td>
-</tr>
-<tr>
-<td>
-VS Code
-</td>
-<td>
-Restart › Run All
-</td>
-<td dir="ltr">
-… › Export › HTML › Print (PDF)
-</td>
-</tr>
-
-</tbody></table>
-<p class="bnote" style="margin-top:1.2em">
-סקריפט (<span class="ltr">.py</span>) = קובץ שרץ מההתחלה עד הסוף · מחברת (<span class="ltr">.ipynb</span>) = תאים, והפלט נשמר ליד הקוד
-</p>
-<p class="bnote">
-ה-PDF מוכיח שהקוד רץ מתחילתו ועד סופו בלי שגיאות — בדקו שהכותרות, הקוד, הפלט והגרפים כולם שם
+ב-Mac: Cmd במקום Ctrl · חבילות מתקינים פעם אחת: <span class="ltr">install.packages(‘ggplot2’)</span> · <span class="ltr">python -m pip install pandas seaborn</span>
 </p>
 </div>
 </div>
@@ -550,28 +506,16 @@ Restart › Run All
 <div class="tb duo-tb">
 <div class="tbox">
 <p class="th">
-לולאה על קבצים
+R ופייתון: יחידה 1
 </p>
 <p>
-ניהול שמות קבצים בתיקיית עבודה
+טעינת כל הקבצים מתיקייה
 </p>
 <p>
-מבנה נתונים מתיקייה עם קובצי csv
+הלולאה וה-if משבוע 6
 </p>
 <p>
-זיהוי ערכים ייחודיים בעמודה
-</p>
-<p class="th" style="margin-top:.5em">
-לוגיקת תכנות
-</p>
-<p>
-פירוק בעיה ופסאודו-קוד
-</p>
-<p>
-החלטות וחזרות במילים
-</p>
-<p>
-שגיאות הן חלק מהעבודה
+נתיב יחסי: התיקייה בתוך תיקיית העבודה
 </p>
 </div>
 <div class="board">
@@ -580,41 +524,41 @@ Restart › Run All
 <p class="lang">
 R
 </p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="do">#### LOAD ALL SUBJECTS ####</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>folder <span class="ot">=</span> <span class="st">'stroop_data'</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>files <span class="ot">=</span> <span class="fu">list.files</span>(folder, <span class="at">pattern =</span> <span class="st">'.csv'</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>df <span class="ot">=</span> <span class="fu">data.frame</span>()</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (file <span class="cf">in</span> files) {</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  path <span class="ot">=</span> <span class="fu">file.path</span>(folder, file)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  df_subject <span class="ot">=</span> <span class="fu">read.csv</span>(path)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  df <span class="ot">=</span> <span class="fu">rbind</span>(df, df_subject)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(df<span class="sc">$</span>subject))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="do">#### LOAD ALL SUBJECTS ####</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>folder <span class="ot">=</span> <span class="st">'stroop_data'</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>files <span class="ot">=</span> <span class="fu">list.files</span>(folder, <span class="at">pattern =</span> <span class="st">'.csv'</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>df <span class="ot">=</span> <span class="fu">data.frame</span>()</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (file <span class="cf">in</span> files) {</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  path <span class="ot">=</span> <span class="fu">file.path</span>(folder, file)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  df_subject <span class="ot">=</span> <span class="fu">read.csv</span>(path)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  df <span class="ot">=</span> <span class="fu">rbind</span>(df, df_subject)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(df<span class="sc">$</span>subject))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="py">
 <p class="lang">
 Python
 </p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#### LOAD ALL SUBJECTS ####</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>folder <span class="op">=</span> <span class="st">'stroop_data'</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>files <span class="op">=</span> os.listdir(folder)</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>df_list <span class="op">=</span> []</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="bu">file</span> <span class="kw">in</span> files:</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">file</span>.endswith(<span class="st">'.csv'</span>):</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        path <span class="op">=</span> os.path.join(folder, <span class="bu">file</span>)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        df_subject <span class="op">=</span> pd.read_csv(path)</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        df_list.append(df_subject)</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.concat(df_list)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'subject'</span>].nunique()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#### LOAD ALL SUBJECTS ####</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>folder <span class="op">=</span> <span class="st">'stroop_data'</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>files <span class="op">=</span> os.listdir(folder)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>df_list <span class="op">=</span> []</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="bu">file</span> <span class="kw">in</span> files:</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">file</span>.endswith(<span class="st">'.csv'</span>):</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        path <span class="op">=</span> os.path.join(folder, <span class="bu">file</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        df_subject <span class="op">=</span> pd.read_csv(path)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        df_list.append(df_subject)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.concat(df_list)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'subject'</span>].nunique()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <p class="bnote">
@@ -664,87 +608,54 @@ Python
 </div>
 </div>
 </section>
-<section id="מאגר-ב-github" class="slide level2">
-<h2>מאגר ב-GitHub</h2>
+<section id="commit-ו-push-ב-vs-code" class="slide level2">
+<h2>commit ו-push ב-VS Code</h2>
 <div class="tb">
 <div class="tbox">
 <p class="th">
-ניהול קוד א: Git ו-GitHub
+ניהול קוד: Git, יחידות 1–2
 </p>
 <p>
-רקע כללי
+פעם אחת: <span class="ltr">git config</span> עם שם ומייל
 </p>
 <p>
-פקודות בסיסיות ב-GitHub
+Initialize Repository: התיקייה הופכת למאגר
 </p>
 <p>
-קובץ README
+commit = נקודת שמירה עם הודעה
 </p>
 <p>
-GitHub Desktop (מומלץ להתחלה)
+Publish Branch: מאגר ציבורי ב-GitHub
 </p>
 </div>
 <div class="board">
 <p class="lang">
-README.md
+Source Control ‏(Ctrl+Shift+G)
 </p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># yesodot-hw</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Assignments for the course</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>"Foundations of programming in empirical science".</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre class="text"><code>1. Initialize Repository        # once
+2. +                            # stage: choose what to save
+3. "Add R script"               # a message: what changed
+4. Commit                       # a save point, on my computer
+5. Publish Branch / Sync        # push: send to GitHub</code></pre>
 <p class="lang">
 git log –oneline · ההיסטוריה של המאגר
 </p>
-<pre class="text"><code>a3f9c21  Add outlier function
-7be0d14  Load all stroop files
-1c42e88  First version of week 7</code></pre>
+<pre class="text"><code>c41d8e2  Add Python script: load stroop files, describe and plot RT
+9a07b13  Add R script: load stroop files, describe and plot RT
+2f5e6a0  Add README</code></pre>
 <p class="bnote">
-עורכים ← commit (שמירה מקומית עם הודעה) ← push (שליחה ל-GitHub)
+אותו דבר בטרמינל: <span class="ltr">git add</span> ← <span class="ltr">git commit -m “…”</span> ← <span class="ltr">git push</span>
 </p>
-</div>
-</div>
-</section>
-<section id="ניהול-קוד-ב-git-בטרמינל" class="slide level2">
-<h2>ניהול קוד ב: Git בטרמינל</h2>
-<div class="tb">
-<div class="tbox">
-<p class="th">
-ניהול קוד ב
-</p>
-<p>
-GitHub דרך הטרמינל
-</p>
-<p>
-GitHub ב-RStudio (לשונית Git)
-</p>
-<p>
-הודעת commit שמתארת את השינוי
-</p>
-</div>
-<div class="board">
-<p class="lang">
-bash
-</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#### FIRST TIME ####</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/<span class="op">&lt;</span>user<span class="op">&gt;</span>/yesodot-hw.git</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> yesodot-hw</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#### EVERY CHANGE ####</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status                        <span class="co"># what changed?</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add stroop.R</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Add outlier function"</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                          <span class="co"># send to GitHub</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>                 <span class="co"># the history</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 </section>
 <section id="מטלה-שבועית" class="slide level2">
 <h2>מטלה שבועית</h2>
 <div class="hwbox">
-<p><strong>המטלה השבועית (שבוע 9)</strong> — קובץ הנתונים: stroop_data.zip (באתר הקורס).</p>
-<p><strong>חלק א:</strong> לולאת for שטוענת ומאחדת את קבצי כל הנבדקים; מספר הנבדקים והתנאים; כמות ואחוז זמני התגובה החסרים; היסטוגרמות לתנאי תואם ולא תואם.</p>
-<p><strong>חלק ב:</strong> פונקציה שמסמנת זמני תגובה חריגים (מעל ממוצע + 2 ס״ת), ולולאה שמפעילה אותה על כל נבדק בנפרד ומוסיפה עמודה למבנה הנתונים. <strong>חלק ג:</strong> ספירת החריגים לכל נבדק, והיסטוגרמות חוזרות אחרי הניקוי.</p>
-<p><strong>חלק ד – ניהול גרסאות:</strong> מאגר ציבורי <code>yesodot-hw</code> עם README; הסקריפט ב-commit ראשון, ושיפור קטן ב-commit שני; ב-PDF: הקישור למאגר וצילום של <code>git log --oneline</code>.</p>
+<p><strong>המטלה השבועית (שבוע 9)</strong> — על המחשב, ב-VS Code. קובץ הנתונים: stroop_data.zip (באתר הקורס). מגישים <strong>קישור למאגר ציבורי ב-GitHub</strong>, ובו <code>week9.R</code> ו-<code>week9.py</code>.</p>
+<p><strong>חלק א – תיקייה ומאגר:</strong> תיקייה <code>yesodot-week9</code> עם <code>stroop_data</code>, פתוחה ב-VS Code; <code>README.md</code> ו-commit ראשון.</p>
+<p><strong>חלק ב – ניתוח (בשני הסקריפטים):</strong> טעינה בלולאה מ-<code>stroop_data</code>; מספר הנבדקים והתנאים, ו-RT ממוצע לכל תנאי; היסטוגרמה של <code>rt</code> לפי <code>condition</code>, שמורה לקובץ png; הרצה מהטרמינל.</p>
+<p><strong>חלק ג – GitHub:</strong> לפחות שלושה commits; פרסום כמאגר ציבורי; הגשת הקישור.</p>
 <p class="due">
 להגשה עד יום ראשון, 27.12.2026, בשעה 12:00
 </p>
