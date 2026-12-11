@@ -1,32 +1,78 @@
 ---
-title: "מ-Colab למחשב: סביבת עבודה ו-Git"
+title: "רגרסיה ליניארית"
 course-week: "שבוע 8"
 ---
 
-## סביבת עבודה ו-Git
+## רגרסיה ליניארית
 
 ::: {.nbox}
 <p class="nh">שבוע 8 · חומר הלימוד</p>
 
-השבוע עוברים מ-Colab למחשב שלנו: נתקין את RStudio ואת VS Code, נכיר את תיקיית העבודה ונתיבים בקוד, נריץ פייתון ב-VS Code, ונלמד איך מפיקים מהקוד קובץ PDF מסודר להגשה.
+השבוע נחזור לרגרסיה ליניארית, שפגשנו לראשונה בשבוע 5, ונלמד לקרוא את התוצאות המלאות של המודל: המקדמים, המובהקות שלהם (p-value) ו-R².
 
-נחזור גם ללוגיקה של תכנות: פסאודו-קוד, החלטות וחזרות במילים, והודעות שגיאה ב-R ובפייתון.
+נוסיף למודל מנבא שני, ונכניס אליו מנבא דיכוטומי (שתי קבוצות) כמשתנה קטגוריאלי. בסוף נצייר תרשים פיזור עם קו הרגרסיה.
 
-על המחשב אפשר לעבוד עם הרבה קבצים: בעזרת לולאת for והפונקציות שלמדנו בשבוע 6 נטען ונאחד את הקבצים של כל הנבדקים מתיקייה אחת.
-
-במקביל מתחיל החוט של ניהול קוד: נכיר את Git ו-GitHub, נעבוד איתם מהטרמינל ומ-RStudio, ובמטלה נעלה את הקוד לראשונה למאגר ב-GitHub.
-
-השבוע חל בחנוכה — מפגש הזום של יום ראשון יתקיים כרגיל, אלא אם תימסר הודעה אחרת.
+בשתי השפות יש ארבע יחידות קצרות ומקבילות, באותו סדר. בפייתון נכיר את statsmodels. גם השבוע ממשיכים לעבוד ב-Google Colab. את המעבר למחשב שלנו (RStudio ו-VS Code) ואת Git נעשה בשבוע הבא.
 :::
 
-## תיקיית העבודה ונתיבים
+## קריאת התוצאות
 
 ::: {.tb .duo-tb}
 ::: {.tbox}
-<p class="th">מ-Colab למחשב א</p>
-<p>מה זה IDE · התקנת RStudio ו-VS Code</p>
-<p>תיקיית העבודה ונתיבים בקוד</p>
-<p>פתיחת פרויקט כאמצעי לשלוט על תיקיית העבודה</p>
+<p class="th">יחידה 1</p>
+<p>בשבוע 5: רק החותך והשיפוע</p>
+<p>עכשיו: טבלת התוצאות המלאה</p>
+<p>מקדם, p-value ו-R²</p>
+:::
+
+::: {.board}
+::: {.duo}
+::: {.r}
+<p class="lang">R · lm</p>
+
+```r
+#### ONE PREDICTOR ####
+
+model = lm(mood ~ sleep, data = df)
+summary(model)
+
+# Coefficients:
+#   Estimate  ->  intercept and slope
+#   Pr(>|t|)  ->  p-value
+# Multiple R-squared
+```
+:::
+
+::: {.py}
+<p class="lang">Python · statsmodels</p>
+
+```python
+import statsmodels.formula.api as smf
+
+#### ONE PREDICTOR ####
+
+model = smf.ols('mood ~ sleep',
+                data=df).fit()
+print(model.summary())
+
+# coef   ->  intercept and slope
+# P>|t|  ->  p-value
+# R-squared
+```
+:::
+:::
+<p class="bnote">אותה נוסחה בשתי השפות: המשתנה המנובא משמאל ל-<span class="ltr">~</span>, והמנבא מימין · המקדם מובהק אם ה-p-value קטן מ-0.05</p>
+:::
+:::
+
+## שני מנבאים
+
+::: {.tb .duo-tb}
+::: {.tbox}
+<p class="th">יחידה 2</p>
+<p>מוסיפים מנבא עם +</p>
+<p>כל מקדם: כשהמנבא האחר קבוע</p>
+<p>R² עולה כשהמנבא קשור ל-y</p>
 :::
 
 ::: {.board}
@@ -35,17 +81,11 @@ course-week: "שבוע 8"
 <p class="lang">R</p>
 
 ```r
-#### WORKING DIRECTORY ####
+#### TWO PREDICTORS ####
 
-# 1. Where am I?
-getwd()
-
-# 2. Relative paths
-df = read.csv('data.csv')
-df = read.csv('data/data.csv')
-
-# 3. Saved next to the script
-write.csv(df, 'data_copy.csv', row.names = FALSE)
+model2 = lm(mood ~ sleep + stress,
+            data = df)
+summary(model2)
 ```
 :::
 
@@ -53,225 +93,126 @@ write.csv(df, 'data_copy.csv', row.names = FALSE)
 <p class="lang">Python</p>
 
 ```python
-import os
-import pandas as pd
+#### TWO PREDICTORS ####
 
-#### WORKING DIRECTORY ####
-
-# 1. Where am I?
-os.getcwd()
-
-# 2. Relative paths
-df = pd.read_csv('data.csv')
-df = pd.read_csv('data/data.csv')
-
-# 3. Saved next to the script
-df.to_csv('data_copy.csv', index=False)
+model2 = smf.ols('mood ~ sleep + stress',
+                 data=df).fit()
+print(model2.summary())
 ```
 :::
 :::
-
-<p class="bnote">תיקיית העבודה היא ה-<span class="ltr">pwd</span> של הקוד · ב-RStudio: Project · ב-VS Code: Open Folder</p>
+<p class="bnote">הנתונים ביחידות: df עם sleep (שעות שינה), stress, group (control / treatment) ו-mood</p>
 :::
 :::
 
-## VS Code, ומהקוד ל-PDF
-
-::: {.tb}
-::: {.tbox}
-<p class="th">מ-Colab למחשב ב</p>
-<p>פייתון ב-VS Code</p>
-<p>מחברת מול סקריפט</p>
-<p>מהקוד ל-PDF להגשה</p>
-:::
-
-::: {.board}
-<p class="lang">מהקוד ל-PDF · תמיד מריצים הכול מחדש קודם</p>
-
-<table class="df he" style="font-size:.5em;margin-top:.8em">
-<tr><th>סביבה</th><th>קודם: מריצים הכול מחדש</th><th>אחר כך: מפיקים</th></tr>
-<tr><td>RStudio</td><td>Session › Restart R</td><td>File › Compile Report (Ctrl+Shift+K)</td></tr>
-<tr><td>Colab</td><td>Restart session and run all</td><td>File › Print › Save as PDF</td></tr>
-<tr><td>VS Code</td><td>Restart › Run All</td><td dir="ltr">… › Export › HTML › Print (PDF)</td></tr>
-</table>
-
-<p class="bnote" style="margin-top:1.2em">סקריפט (<span class="ltr">.py</span>) = קובץ שרץ מההתחלה עד הסוף · מחברת (<span class="ltr">.ipynb</span>) = תאים, והפלט נשמר ליד הקוד</p>
-<p class="bnote">ה-PDF מוכיח שהקוד רץ מתחילתו ועד סופו בלי שגיאות — בדקו שהכותרות, הקוד, הפלט והגרפים כולם שם</p>
-:::
-:::
-
-## לולאה על קבצים
+## מנבא דיכוטומי
 
 ::: {.tb .duo-tb}
 ::: {.tbox}
-<p class="th">לולאה על קבצים</p>
-<p>ניהול שמות קבצים בתיקיית עבודה</p>
-<p>מבנה נתונים מתיקייה עם קובצי csv</p>
-<p>זיהוי ערכים ייחודיים בעמודה</p>
-<p class="th" style="margin-top:.5em">לוגיקת תכנות</p>
-<p>פירוק בעיה ופסאודו-קוד</p>
-<p>החלטות וחזרות במילים</p>
-<p>שגיאות הן חלק מהעבודה</p>
+<p class="th">יחידה 3</p>
+<p>משתנה קטגוריאלי עם שתי רמות</p>
+<p>הרמה הראשונה = קבוצת ההשוואה</p>
+<p>החותך = הממוצע שלה</p>
+<p>המקדם = ההפרש בין הממוצעים</p>
 :::
 
 ::: {.board}
 ::: {.duo}
 ::: {.r}
-<p class="lang">R</p>
+<p class="lang">R · factor</p>
 
 ```r
-#### LOAD ALL SUBJECTS ####
+#### DICHOTOMOUS PREDICTOR ####
 
-folder = 'stroop_data'
-files = list.files(folder, pattern = '.csv')
+df$group = factor(df$group,
+  levels = c('control', 'treatment'))
+levels(df$group)
 
-df = data.frame()
-for (file in files) {
-  path = file.path(folder, file)
-  df_subject = read.csv(path)
-  df = rbind(df, df_subject)
-}
-
-length(unique(df$subject))
+model_group = lm(mood ~ group,
+                 data = df)
+summary(model_group)
+# row: grouptreatment
 ```
 :::
 
 ::: {.py}
-<p class="lang">Python</p>
+<p class="lang">Python · pd.Categorical</p>
 
 ```python
-import os
-import pandas as pd
+#### DICHOTOMOUS PREDICTOR ####
 
-#### LOAD ALL SUBJECTS ####
+df['group'] = pd.Categorical(df['group'],
+  categories=['control', 'treatment'])
+print(df['group'].cat.categories)
 
-folder = 'stroop_data'
-files = os.listdir(folder)
-
-df_list = []
-for file in files:
-    if file.endswith('.csv'):
-        path = os.path.join(folder, file)
-        df_subject = pd.read_csv(path)
-        df_list.append(df_subject)
-df = pd.concat(df_list)
-
-df['subject'].nunique()
+model_group = smf.ols('mood ~ group',
+                      data=df).fit()
+print(model_group.summary())
+# row: group[T.treatment]
 ```
 :::
 :::
-
-<p class="bnote">הלולאה וה-if משבוע 6, הפעם על שמות הקבצים בתיקייה · התיקייה נמצאת בתוך תיקיית העבודה</p>
-:::
-:::
-:::
-
-## ניהול קוד: למה Git?
-
-::: {.cards}
-::: {.card .code}
-<h3>האתגרים</h3>
-
-- <span class="ltr">analysis_final_v2_REALLY_final.R</span>
-- לחזור לגרסה שעבדה לפני שבוע
-- לדעת מי שינה מה, ולמה
-- לעבוד כמה אנשים על אותו קוד
-:::
-
-::: {.card .py}
-<h3>הפתרון: ניהול גרסאות</h3>
-
-- **Git** — תוכנה ששומרת את ההיסטוריה של התיקייה
-- **GitHub** — אתר שמחזיק עותק של ההיסטוריה בענן
-- כל שמירה (commit) היא „נקודת שמירה״ עם הסבר קצר
+<p class="bnote">בדיקה: הממוצע של mood בכל קבוצה (group_by ו-summarise / groupby), וההפרש ביניהם</p>
 :::
 :::
 
-::: {.cards style="margin-top:.9em"}
-::: {.card}
-<h3>מושגים בסיסיים</h3>
+## גרף של רגרסיה
 
-<span class="ltr">repository · commit · push / pull</span><br><span class="ltr">README · .gitignore</span>
-:::
-
-::: {.card}
-<h3>מושגים מתקדמים</h3>
-
-<span class="ltr">branch · merge · pull request</span> — כשעובדים כמה אנשים על אותו פרויקט
-:::
-:::
-
-## מאגר ב-GitHub
-
-::: {.tb}
+::: {.tb .duo-tb}
 ::: {.tbox}
-<p class="th">ניהול קוד א: Git ו-GitHub</p>
-<p>רקע כללי</p>
-<p>פקודות בסיסיות ב-GitHub</p>
-<p>קובץ README</p>
-<p>GitHub Desktop (מומלץ להתחלה)</p>
+<p class="th">יחידה 4</p>
+<p>בשבוע 5: הקו ידנית, מהמקדמים</p>
+<p>עכשיו: הגרף מתאים את הקו לבד</p>
+<p>הרצועה: רווח סמך של 95%</p>
 :::
 
 ::: {.board}
-<p class="lang">README.md</p>
+::: {.duo}
+::: {.r}
+<p class="lang">R · ggplot2</p>
 
-```markdown
-# yesodot-hw
-Assignments for the course
-"Foundations of programming in empirical science".
+```r
+#### PLOT ####
+
+ggplot(df, aes(x = sleep, y = mood)) +
+  geom_point() +
+  geom_smooth(method = 'lm') +
+  labs(title = 'Mood by sleep',
+       x = 'Sleep (hours)', y = 'Mood')
 ```
-
-<p class="lang">git log --oneline · ההיסטוריה של המאגר</p>
-
-```text
-a3f9c21  Add outlier function
-7be0d14  Load all stroop files
-1c42e88  First version of week 7
-```
-
-<p class="bnote">עורכים ← commit (שמירה מקומית עם הודעה) ← push (שליחה ל-GitHub)</p>
-:::
 :::
 
-## ניהול קוד ב: Git בטרמינל
+::: {.py}
+<p class="lang">Python · seaborn</p>
 
-::: {.tb}
-::: {.tbox}
-<p class="th">ניהול קוד ב</p>
-<p>GitHub דרך הטרמינל</p>
-<p>GitHub ב-RStudio (לשונית Git)</p>
-<p>הודעת commit שמתארת את השינוי</p>
-:::
+```python
+import seaborn as sns
+import matplotlib.pyplot as plt
 
-::: {.board}
-<p class="lang">bash</p>
+#### PLOT ####
 
-```bash
-#### FIRST TIME ####
-git clone https://github.com/<user>/yesodot-hw.git
-cd yesodot-hw
-
-#### EVERY CHANGE ####
-git status                        # what changed?
-git add stroop.R
-git commit -m "Add outlier function"
-git push                          # send to GitHub
-
-git log --oneline                 # the history
+sns.regplot(data=df, x='sleep', y='mood')
+plt.title('Mood by sleep')
+plt.xlabel('Sleep (hours)')
+plt.ylabel('Mood')
+plt.show()
 ```
+:::
+:::
+<p class="bnote">בלי הרצועה: <span class="ltr">se = FALSE</span> ב-R, <span class="ltr">ci=None</span> בפייתון</p>
 :::
 :::
 
 ## מטלה שבועית
 
 ::: {.hwbox}
-**המטלה השבועית (שבוע 8)** — קובץ הנתונים: stroop_data.zip (באתר הקורס).
+**המטלה השבועית (שבוע 8)** — ב-Colab, בכל אחת משתי המחברות. קובץ הנתונים: titanic.csv (באתר הקורס, אותו קובץ משבוע 7).
 
-**חלק א:** לולאת for שטוענת ומאחדת את קבצי כל הנבדקים; מספר הנבדקים והתנאים; כמות ואחוז זמני התגובה החסרים; היסטוגרמות לתנאי תואם ולא תואם.
+**חלק א – מנבאים רציפים:** `Age` מנבא את `Fare`; אחר כך `Age` ו-`Parch` יחד. מה השיפוע, האם הוא מובהק, ואיך השתנה R².
 
-**חלק ב:** פונקציה שמסמנת זמני תגובה חריגים (מעל ממוצע + 2 ס״ת), ולולאה שמפעילה אותה על כל נבדק בנפרד ומוסיפה עמודה למבנה הנתונים. **חלק ג:** ספירת החריגים לכל נבדק, והיסטוגרמות חוזרות אחרי הניקוי.
+**חלק ב – מנבא דיכוטומי:** `Sex` כמשתנה קטגוריאלי (`male` ראשון); `Sex` מנבא את `Fare`; הממוצע לכל מין, והקשר בינו לבין המקדם.
 
-**חלק ד – ניהול גרסאות:** מאגר ציבורי `yesodot-hw` עם README; הסקריפט ב-commit ראשון, ושיפור קטן ב-commit שני; ב-PDF: הקישור למאגר וצילום של `git log --oneline`.
+**חלק ג – גרף:** תרשים פיזור של `Fare` מול `Age`, עם קו הרגרסיה.
 
 <p class="due">להגשה עד יום ראשון, 20.12.2026, בשעה 12:00</p>
 :::

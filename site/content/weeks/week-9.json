@@ -1,79 +1,109 @@
 {
  "_הסבר": "תוכן שבוע 9. units: הספר הפנימי (r / py / code), מספר הפרק באותו ספר, והיחידות מתוכו (בשמן המדויק בספר). videos: סרטונים (book = הספר שאליו שייך הסרטון). hw.lines: שורות המטלה (\"1. \" ממוספר, \"- \" תבליט, שני רווחים לכל רמה). hw.files: קובצי נתונים (מזהי Notion, ראו files.json, או נתיב בריפו). solution: פתרון ב-sh (טרמינל), r ו-py — מוצג רק באתר המתרגלים.",
- "intro": "השבוע נתנסה באימון מודל שחוזה אירועים דיכוטומיים (כן / לא) באמצעות רגרסיה לוגיסטית.\n\nנלמד לאמן מודל על חלק אחד של הנתונים, ולהשתמש בו כדי לחזות את התוצאה בחלק אחר שהמודל לא ראה — הרעיון המרכזי של למידת מכונה. נעריך את איכות החיזוי בעזרת confusion matrix, רגישות וסגוליות, ועקומת ROC.\n\nנעבוד עם נתונים אמיתיים של חולי לב.",
+ "intro": "השבוע עוברים מ-Colab למחשב שלנו. נכיר מהו IDE, נתקין את RStudio ואת VS Code, ונבין את ההבדל בין קונסולה, סקריפט ומחברת. נכיר את תיקיית העבודה: איך קוראים ושומרים קבצים בנתיב יחסי, ולמה כדאי לעבוד בתיקייה (או פרויקט) אחת לכל עבודה. נריץ פייתון על המחשב שלנו ב-VS Code, ונלמד איך מפיקים מהקוד קובץ PDF מסודר להגשה.\n\nנחזור גם ללוגיקה של תכנות: נפרק בעיה לצעדים קטנים בפסאודו-קוד, נתאר במילים החלטות וחזרות, ונלמד לקרוא הודעות שגיאה ב-R ובפייתון.\n\nעל המחשב אפשר לעבוד עם הרבה קבצים: בעזרת לולאת for והפונקציות שלמדנו בשבוע 6 נטען ונאחד את הקבצים של כל הנבדקים מתיקייה אחת.\n\nבמקביל מתחיל החוט של ניהול קוד: נכיר את Git ו-GitHub — כלים שמאפשרים לשמור את ההיסטוריה של הקוד, לחזור לגרסה קודמת כשמשהו נשבר, ולשתף קוד עם אחרים. נעבוד עם Git מהטרמינל ומ-RStudio, ובמטלה נעלה את הקוד לראשונה למאגר ב-GitHub.",
  "deck": {
   "title": "מצגת שבוע 9",
-  "note": "7 שקפים · נפתחת בדפדפן",
+  "note": "10 שקפים · נפתחת בדפדפן",
   "url": "decks/W9.html"
  },
- "videos": [],
+ "videos": [
+  {
+   "title": "ממשק Rstudio",
+   "note": "סרטון הסבר",
+   "url": "files/notion/1d0dccfe-ממשק-Rstudio.mp4",
+   "book": "r"
+  },
+  {
+   "title": "יצירת פרוייקט",
+   "note": "סרטון הסבר",
+   "url": "files/notion/1d0dccfe-יצירת-פרוייקט.mp4",
+   "book": "r"
+  }
+ ],
  "units": [
   {
-   "book": "r",
-   "ch": 8,
+   "book": "code",
+   "ch": 3,
    "secs": [
-    "התאמת רגרסיה לוגיסטית",
-    "ניבוי נתונים ממודל רגרסיה לוגיסטית",
-    "עקומת ROC"
+    "פירוק בעיה ופסאודו-קוד",
+    "החלטות וחזרות במילים",
+    "שגיאות הן חלק מהעבודה"
+   ]
+  },
+  {
+   "book": "code",
+   "ch": 4,
+   "secs": [
+    "מה זה IDE",
+    "התקנת RStudio ו-VS Code",
+    "סקריפט, קונסולה ומחברת",
+    "תיקיית העבודה ונתיבים בקוד",
+    "פייתון ב-VS Code",
+    "מהקוד ל-PDF להגשה"
+   ]
+  },
+  {
+   "book": "code",
+   "ch": 6,
+   "secs": [
+    "רקע כללי",
+    "פקודות בסיסיות בgithub",
+    "קובץ read.me",
+    "בונוס: github דרך הטרמינל",
+    "בונוס: github ב rstudio"
+   ]
+  },
+  {
+   "book": "r",
+   "ch": 1,
+   "secs": [
+    "התקנה",
+    "היכרות עם הממשק",
+    "הרצת הסקירפט",
+    "פתיחת פרוייקט כאמצעי לשלוט על תיקיית העבודה",
+    "ניהול שמות קבצים בתיקיית עבודה"
    ]
   },
   {
    "book": "py",
    "ch": 4,
    "secs": [
-    "קידוד משתנה רציף"
-   ]
-  },
-  {
-   "book": "py",
-   "ch": 6,
-   "secs": [
-    "הכנת סט נתונים לאימון מודל",
-    "רגרסיה לוגיסטית עם sklearn",
-    "דיווח ממצאי מודל קלסיפיקציה"
-   ]
-  },
-  {
-   "book": "py",
-   "ch": 5,
-   "secs": [
-    "תרשים ROC"
+    "יצירת מבנה נתונים מתיקייה עם קבצי csv",
+    "זיהוי ערכים יחודיים בעמודה"
    ]
   }
  ],
  "hw": {
   "title": "המטלה השבועית (שבוע 9)",
-  "context": [
-   "קובץ נתונים- מחלת לב",
-   "מידע על סט הנתונים: הקובץ מכיל נתונים אמיתיים על חולי לב.",
-   "משתנים:",
-   "1. age : גיל הנבדק",
-   "1. sex : מין הנבדק",
-   "1. restbps : לחץ הדם של הנבדק במנוחה",
-   "1. chol : כולסטרול בדם בעת הבדיקה (mg/L)",
-   "1. bs : רמת סוכר בדם בעת הבדיקה",
-   "1. maxhr : דופק גבוה ביותר שנמד",
-   "1. target : האם אירע לנבדק אירוע לבבי"
-  ],
+  "context": [],
   "lines": [
-   "חלק א – הכנת הנתונים",
-   "1. טענו את קובץ הנתונים וחיקרו את טיבו במספר פקודות",
-   "1. הגדירו משתנה חדש בינארי  המקבל ערך 1 כאשר רמת הסוכר בדם ≥ 120 ו‑0 אחרת.",
-   "1. חלקו את המסד לשני מסדי נתונים:\nהראשון יקרא df_training והוא יכיל כ70% מהתצפיות\nהשני יקרא df_test והוא יכיל כ30% מהתצפיות",
-   "1. וודאו את מספר ואחוז התצפיות בכל מבנה נתונים",
-   "חלק ב – התאמת המודל",
-   "1. התאימו מודל רגרסיה לוגיסטית על מסד נתוני האימון (df_training) שבו אירוע לבבי  הוא המשתנה התלוי ואילו שאר המשתנים (כולם או חלקם לבחירתך) בקובץ הם המשתנים המנבאים.",
-   "חלק ג – הערכת ביצועים",
-   "1. חשבו את ההסתברויות החזויות למדגם הבדיקה (df_test) עבור כל תצפית.",
-   "1. קודדו משתנה מנובא לסיכוי גבוה / נמוך למחלת לב לפי סף סיכוי של 0.5",
-   "1. הדפיסו Confusion Matrix",
-   "בונוס (רשות):",
-   "1. הוסיפו בחלק ב שורת קוד אשר תדפיס את מקדמי הרגרסיה",
-   "1. הוסיפו בחלק ג חישוב של AUC, ואחוזי דיוק עבור אלו שחלו (רגישות) ואלו שלא חלו (סגוליות)",
-   "1. צרו תרשים ROC עבור מדגם הבדיקה. תנו כותרת איור, וכתבו תוויות לצירים: “False Positive Rate” ו‑“True Positive Rate”."
+   "חלק א - טעינת ואיחוד קבצים.",
+   "1. עשו שימוש בלולאת for על מנת להעלות ולאחד את קבצי הסטרופ של כל הנבדקים לקובץ אחד.",
+   "1. סיפרו את כמות הנבדקים שיש בנתונים, את כמות התנאים שיש במשתנה “condition”",
+   "1. בדקו בעזרת פקודות משיעורים קודמים אם יש זמני תגובה חסרים, ודווחו על מספרם ועל אחוזם",
+   "1. ציירו היסטוגרמה של כלל זמני התגובה לתנאי תואם, וכלל זמני התגובה לתנאי לא תואם",
+   "חלק ב - ניקוי נתונים ואיתור Outliers",
+   "1. צרו פונקציה שלכם שמסמנת זמני תגובה חריגים.",
+   "  - הפונקציה מקבלת כקלט וקטור של  זמני התגובה.",
+   "  - מחשבת ממוצע וס\"ת לזמני התגובה שהוזנו בה.",
+   "  - מייצרת וקטור לוגי שמסמן כTRUE כל זמן תגובה שהוא גדול מממוצע זמני התגובה + 2 סטיות תקן.",
+   "  - פולטת את הוקטור הלוגי שמסמן זמני תגובה חריגים",
+   "1. עברו עם לולאת for על מבנה הנתונים וסמנו ערכים חריגים בעזרת הפונקציה שלכם, שצריכה לחשב ממוצע וס\"ת לכל נבדק. שימו לב שלשם כך עליכם:",
+   "  - להזין לפונקציה שיצרתם רק את זמני התגובה של כל נבדק, לפי הסדר",
+   "  - לשמור את הפלט של הפונקציה",
+   "  - לאחד את הוקטור שמסמן זמני תגובה לאותו נבדק, עם וקטור כללי שמכיל זאת עבור כל הנבדקים.",
+   "  - התוצאה צריכה להיות הוספת עמודה במבנה הנתונים העיקרי, שמסמנת זמני תגובה חריגים לכל נבדק, לפי ממוצע וס”ת האינדיבידואליים שלו.",
+   "חלק ג - הצגת הנתונים",
+   "1. ספרו והדפיסו את מספר הערכים שסומנו כאאוטליירים לכל נבדק",
+   "1. חזרו על הדפסת ההיסטוגרמה לתנאי תואם/לא תואם הפעם אחרי ניקוי אאוטליירים",
+   "חלק ד - ניהול גרסאות",
+   "1. צרו ב-GitHub מאגר (repository) ציבורי בשם `yesodot-hw`, והוסיפו לו קובץ README קצר שמתאר מה יש בו (אפשר ליצור את המאגר באתר ואז להוריד אותו עם `git clone`, או ליצור אותו בטרמינל עם `git init`).",
+   "1. העלו אליו את הסקריפט של המטלה הזו, ב-commit עם הודעה שמתארת את השינוי.",
+   "1. בצעו שינוי קטן נוסף בסקריפט (למשל שיפור של הערה או של שם משתנה) והעלו אותו ב-commit שני.",
+   "1. צרפו ל-PDF את הקישור למאגר ואת צילום המסך של היסטוריית ה-commits (בטרמינל: `git log --oneline`)."
   ],
   "files": [
-   "255dccfe-d059-80a0-9fdc-cdb2f147b5d9"
+   "26fdccfe-d059-801e-ba2b-d13b3b350dc5"
   ],
   "submit": [
    "שפה: אפשר להגיש ב-R או בפייתון, לבחירתכם. מומלץ לנסות את שתי השפות במהלך הסמסטר.",
@@ -83,14 +113,22 @@
   "due": "יום ראשון, 27.12.2026, בשעה 12:00"
  },
  "solution": {
+  "sh": [
+   {
+    "code": "# Part D - version control (run in Git Bash / Terminal)\n\n# 0. Only once per computer: tell git who you are\ngit config --global user.name \"First Last\"\ngit config --global user.email \"you@example.com\"\n\n# 1. Create a folder for the repository, with a short README\nmkdir ~/yesodot-hw\ncd ~/yesodot-hw\ngit init\necho \"# yesodot-hw\" > README.md\necho \"Homework for Foundations of programming for empirical science\" >> README.md\ngit add README.md\ngit commit -m \"Add README\"\n\n# connect to the empty public repository yesodot-hw created on github.com, and upload\ngit branch -M main\ngit remote add origin https://github.com/<user-name>/yesodot-hw.git\ngit push -u origin main\n\n# 2. Add this week's script in a commit\ncp ~/yesodot/week9/week9.R .      # or week9.py\ngit add week9.R\ngit commit -m \"Add week 9 script: merge stroop files and flag RT outliers\"\ngit push\n\n# 3. Make a small change in the script (e.g., improve a comment), then a second commit\ngit add week9.R\ngit commit -m \"Improve comments in the outlier function\"\ngit push\n\n# 4. Show the commit history (screenshot this for the PDF)\ngit log --oneline\n"
+   },
+   {
+    "text": "אפשרות חלופית דרך אתר GitHub: New repository, בוחרים Public ומסמנים Add a README file. את הסקריפט מעלים עם Add file > Upload files וכותבים הודעת commit; את השינוי השני עושים בעריכה באתר (סמל העיפרון) ו-Commit changes. היסטוריית ה-commits מופיעה בלשונית Commits של המאגר (צילום מסך שלה מחליף את git log --oneline). אם יצרתם את המאגר באתר כבר עם README, במקום git init ו-git remote add מריצים git clone https://github.com/<user-name>/yesodot-hw.git ואז cd yesodot-hw. בדחיפה (push) הראשונה GitHub יבקש התחברות בדפדפן או Personal Access Token — סיסמה רגילה לא תעבוד."
+   }
+  ],
   "r": [
    {
-    "code": "# Foundations of programming for empirical science\n# Week 9\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\n\n#### DATA PREPARATION ####\n\n# 1. Load the data and explore it\ndf = read.csv(\"heart.csv\")\n\nhead(df)\nstr(df)\nsummary(df)\ntable(df$target)\n\n# 2. Binary variable: 1 if blood sugar >= 120, 0 otherwise\ndf$bs_high = ifelse(df$bs >= 120, 1, 0)\n\n# 3. Split into training (70%) and test (30%)\nset.seed(123)\nn           = nrow(df)\ntrain_index = sample(1:n, size = round(0.7 * n))\n\ndf_training = df[train_index, ]\ndf_test     = df[-train_index, ]\n\n# 4. Number and percent of observations in each data frame\ncat(\"Training:\", nrow(df_training), \"rows,\", round(nrow(df_training) / n * 100, 1), \"%\\n\")\ncat(\"Test:\", nrow(df_test), \"rows,\", round(nrow(df_test) / n * 100, 1), \"%\\n\")\n\n\n#### MODEL FITTING ####\n\n# 1. Logistic regression: heart event predicted by the other variables\nmodel = glm(target ~ age + sex + restbps + chol + bs_high + maxhr,\n            data = df_training, family = binomial)\n\n# 2. Bonus: print the regression coefficients\nsummary(model)\n\n\n#### MODEL EVALUATION ####\n\n# 1. Predicted probabilities for the test set\ndf_test$pred_prob = predict(model, newdata = df_test, type = \"response\")\n\n# 2. Predicted class by a 0.5 threshold (1 = high risk)\ndf_test$pred_class = ifelse(df_test$pred_prob >= 0.5, 1, 0)\n\n# 3. Confusion matrix\ncm = table(Actual = df_test$target, Predicted = df_test$pred_class)\nprint(cm)\n\n\n#### BONUS ####\n\nlibrary(pROC)\n\n# 1. AUC, sensitivity (accuracy for the sick) and specificity (accuracy for the healthy)\nroc_obj = roc(df_test$target, df_test$pred_prob)\nauc(roc_obj)\n\nsensitivity = cm[\"1\", \"1\"] / sum(cm[\"1\", ])\nspecificity = cm[\"0\", \"0\"] / sum(cm[\"0\", ])\nsensitivity\nspecificity\n\n# 2. ROC curve for the test set\nplot(1 - roc_obj$specificities, roc_obj$sensitivities, type = \"l\",\n     main = \"ROC curve - test set\",\n     xlab = \"False Positive Rate\", ylab = \"True Positive Rate\")\nabline(0, 1, lty = 2)\n"
+    "code": "# Foundations of programming for empirical science\n# Week 9\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n#### LOAD AND MERGE FILES ####\n\n# 1. Read all subject files with a for loop and bind them into one data frame\n#    (the csv files are in the folder \"stroop_data\", inside the working folder)\nfile_list = list.files(path = \"stroop_data\", pattern = \".csv\", full.names = TRUE)\n\ndf = data.frame()\nfor (file in file_list) {\n  df_temp = read.csv(file)\n  df      = rbind(df, df_temp)\n}\n\n# 2. Number of subjects and number of conditions\nn_subjects   = length(unique(df$subject))\nn_conditions = length(unique(df$condition))\ncat(\"Number of subjects:\", n_subjects, \"\\n\")\ncat(\"Number of conditions:\", n_conditions, \"\\n\")\n\n# 3. Number and percent of missing RTs\ncat(\"Missing RTs:\", sum(is.na(df$rt)), \"\\n\")\ncat(\"Percent missing RTs:\", mean(is.na(df$rt)) * 100, \"\\n\")\n\n# 4. RT histograms for congruent and incongruent trials\nggplot(df, aes(x = rt)) +\n  geom_histogram(bins = 30) +\n  facet_wrap(~condition) +\n  labs(title = \"RT by condition\", x = \"RT (ms)\", y = \"Count\")\n\n\n#### OUTLIERS ####\n\n# 1. A function that flags RTs above mean + 2 SD\nflag_outliers = function(rt) {\n  m   = mean(rt, na.rm = TRUE)\n  s   = sd(rt, na.rm = TRUE)\n  out = rt > m + 2 * s\n  return(out)\n}\n\n# 2. Loop over subjects: flag each subject's RTs by his own mean and SD,\n#    and append the flags to one long vector (rows are ordered by subject)\noutlier_flags = c()\nfor (s in unique(df$subject)) {\n  rt_subj       = df$rt[df$subject == s]\n  outliers_subj = flag_outliers(rt_subj)\n  outlier_flags = c(outlier_flags, outliers_subj)\n}\n\ndf$outlier = outlier_flags\n\n\n#### PRESENT DATA ####\n\n# 1. Number of outliers per subject\ndf |>\n  group_by(subject) |>\n  summarise(n_outliers = sum(outlier, na.rm = TRUE)) |>\n  print(n = Inf)\n\n# 2. RT histograms again, after removing the outliers\ndf_clean = df |>\n  filter(outlier == FALSE)\n\nggplot(df_clean, aes(x = rt)) +\n  geom_histogram(bins = 30) +\n  facet_wrap(~condition) +\n  labs(title = \"RT by condition, outliers removed\", x = \"RT (ms)\", y = \"Count\")\n"
    }
   ],
   "py": [
    {
-    "code": "# Foundations of programming for empirical science\n# Week 9\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import confusion_matrix, roc_curve, roc_auc_score\n\n\n#### DATA PREPARATION ####\n\n# 1. Load the data and explore it\ndf = pd.read_csv(\"heart.csv\")\n\nprint(df.head())\nprint(df.info())\nprint(df.describe())\nprint(df[\"target\"].value_counts())\n\n# 2. Binary variable: 1 if blood sugar >= 120, 0 otherwise\ndf[\"bs_high\"] = np.where(df[\"bs\"] >= 120, 1, 0)\n\n# 3. Split into training (70%) and test (30%)\ndf_training, df_test = train_test_split(df, test_size=0.3, random_state=42)\n\n# 4. Number and percent of observations in each data frame\nprint(\"Training:\", len(df_training), \"rows,\", round(len(df_training) / len(df) * 100, 1), \"%\")\nprint(\"Test:\", len(df_test), \"rows,\", round(len(df_test) / len(df) * 100, 1), \"%\")\n\n\n#### MODEL FITTING ####\n\n# 1. Logistic regression: heart event predicted by the other variables\npredictors = [\"age\", \"sex\", \"restbps\", \"chol\", \"bs_high\", \"maxhr\"]\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(df_training[predictors], df_training[\"target\"])\n\n# 2. Bonus: print the regression coefficients\nprint(\"Intercept:\", model.intercept_)\nprint(pd.Series(model.coef_[0], index=predictors))\n\n\n#### MODEL EVALUATION ####\n\n# 1. Predicted probabilities for the test set\npred_prob = model.predict_proba(df_test[predictors])[:, 1]\n\n# 2. Predicted class by a 0.5 threshold (1 = high risk)\npred_class = np.where(pred_prob >= 0.5, 1, 0)\n\n# 3. Confusion matrix (rows = actual 0/1, columns = predicted 0/1)\ncm = confusion_matrix(df_test[\"target\"], pred_class)\nprint(cm)\n\n\n#### BONUS ####\n\n# 1. AUC, sensitivity (accuracy for the sick) and specificity (accuracy for the healthy)\nprint(\"AUC:\", roc_auc_score(df_test[\"target\"], pred_prob))\n\ntn, fp, fn, tp = cm.ravel()\nprint(\"Sensitivity:\", tp / (tp + fn))\nprint(\"Specificity:\", tn / (tn + fp))\n\n# 2. ROC curve for the test set\nfpr, tpr, thresholds = roc_curve(df_test[\"target\"], pred_prob)\nplt.plot(fpr, tpr)\nplt.plot([0, 1], [0, 1], linestyle=\"--\")\nplt.title(\"ROC curve - test set\")\nplt.xlabel(\"False Positive Rate\")\nplt.ylabel(\"True Positive Rate\")\nplt.show()\n"
+    "code": "# Foundations of programming for empirical science\n# Week 9\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nimport os\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n\n#### LOAD AND MERGE FILES ####\n\n# 1. Read all subject files with a for loop and concatenate them into one data frame\n#    (the csv files are in the folder \"stroop_data\", inside the working folder)\nfolder_path = \"stroop_data\"\ndf_list = []\nfor file in sorted(os.listdir(folder_path)):\n    if file.endswith(\".csv\"):\n        df_temp = pd.read_csv(os.path.join(folder_path, file))\n        df_list.append(df_temp)\n\ndf = pd.concat(df_list, ignore_index=True)\n\n# 2. Number of subjects and number of conditions\nprint(\"Number of subjects:\", df[\"subject\"].nunique())\nprint(\"Number of conditions:\", df[\"condition\"].nunique())\n\n# 3. Number and percent of missing RTs\nprint(\"Missing RTs:\", df[\"rt\"].isna().sum())\nprint(\"Percent missing RTs:\", df[\"rt\"].isna().mean() * 100)\n\n# 4. RT histograms for congruent and incongruent trials\nfor condition in [\"congruent\", \"incongruent\"]:\n    plt.figure()\n    plt.hist(df[df[\"condition\"] == condition][\"rt\"].dropna(), bins=30)\n    plt.title(f\"RT - {condition}\")\n    plt.xlabel(\"RT (ms)\")\n    plt.ylabel(\"Count\")\n    plt.show()\n\n\n#### OUTLIERS ####\n\n# 1. A function that flags RTs above mean + 2 SD\ndef flag_outliers(rt):\n    m = rt.mean()\n    s = rt.std()\n    out = rt > m + 2 * s\n    return out\n\n# 2. Loop over subjects: flag each subject's RTs by his own mean and SD,\n#    and append the flags to one long list (rows are ordered by subject)\noutlier_flags = []\nfor s in df[\"subject\"].unique():\n    rt_subj = df[df[\"subject\"] == s][\"rt\"]\n    outliers_subj = flag_outliers(rt_subj)\n    outlier_flags.extend(outliers_subj)\n\ndf[\"outlier\"] = outlier_flags\n\n\n#### PRESENT DATA ####\n\n# 1. Number of outliers per subject\nprint(df.groupby(\"subject\")[\"outlier\"].sum())\n\n# 2. RT histograms again, after removing the outliers\ndf_clean = df[df[\"outlier\"] == False]\n\nfor condition in [\"congruent\", \"incongruent\"]:\n    plt.figure()\n    plt.hist(df_clean[df_clean[\"condition\"] == condition][\"rt\"], bins=30)\n    plt.title(f\"RT - {condition}, outliers removed\")\n    plt.xlabel(\"RT (ms)\")\n    plt.ylabel(\"Count\")\n    plt.show()\n"
    }
   ]
  }

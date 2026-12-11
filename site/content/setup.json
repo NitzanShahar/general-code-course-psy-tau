@@ -1,0 +1,66 @@
+{
+ "_הסבר": "עמוד \"הכנת סביבת עבודה במחשב האישי\" (setup.html), שמקושר מהסעיף באותו שם בעמוד מנהלות הקורס (admin.json). staff_only = true: העמוד נבנה רק באתר המתרגלים; כשפותחים אותו לסטודנטים מוחקים את staff_only כאן ובסעיף ב-admin.json. intro ו-lines בפורמט של שורות המטלה (\"1. \" ממוספר, \"- \" תבליט, שני רווחים לכל רמה). העובדות על GitHub נבדקו מול docs.github.com בדצמבר 2026.",
+ "staff_only": true,
+ "title": "הכנת סביבת עבודה במחשב האישי",
+ "intro": [
+  "תחילת הקורס מתבססת על מחברות Google Colab, שעובדות בענן. בהמשך הקורס נעבור לעבוד על המחשב האישי, ולשם כך צריך חשבון ב-GitHub, ואת ההטבה **Copilot Student**: גישה חינמית לסטודנטים ל-GitHub Copilot, עוזר AI לכתיבת קוד.",
+  "ההרשמה עצמה לוקחת כרבע שעה. **האישור של GitHub לסטודנטים, ואחריו ההפעלה של Copilot Student, עלולים לקחת כמה ימים**, ולכן כדאי להתחיל כבר עכשיו. העמוד הזה מסביר את כל השלבים, אחד אחרי השני."
+ ],
+ "sections": [
+  {
+   "h": "שלב 1: פתיחת חשבון ב-GitHub",
+   "lines": [
+    "1. היכנסו ל-[github.com/signup](https://github.com/signup).",
+    "1. הזינו כתובת מייל, סיסמה ושם משתמש (username). כדאי לבחור שם משתמש פשוט ומקצועי, כי הוא יופיע בכתובת של הקוד שלכם (למשל `github.com/your-name`).",
+    "1. אשרו את כתובת המייל בעזרת הקוד ש-GitHub ישלח אליה.",
+    "1. מומלץ להפעיל אימות דו-שלבי (two-factor authentication), למשל עם אפליקציית אימות בטלפון: Settings > Password and authentication.",
+    "אם כבר יש לכם חשבון ב-GitHub, אל תפתחו חשבון נוסף: השתמשו בחשבון הקיים והמשיכו לשלב 2."
+   ]
+  },
+  {
+   "h": "שלב 2: הוספת המייל של האוניברסיטה",
+   "lines": [
+    "1. ב-GitHub לחצו על תמונת הפרופיל שלכם, ואז על Settings ועל Emails.",
+    "1. הוסיפו את כתובת המייל שלכם באוניברסיטה (שמסתיימת ב-`mail.tau.ac.il`). כתבו אותה באותיות קטנות בלבד.",
+    "1. אשרו אותה דרך המייל ש-GitHub ישלח אליה.",
+    "כך GitHub יכול לזהות שאתם סטודנטים. כל כתובת מייל של האוניברסיטה יכולה להיות מחוברת לחשבון GitHub אחד בלבד."
+   ]
+  },
+  {
+   "h": "שלב 3: בקשה להטבת סטודנט (GitHub Education)",
+   "lines": [
+    "1. היכנסו ל-[github.com/settings/education/benefits](https://github.com/settings/education/benefits).",
+    "1. תחת GitHub Education לחצו על **Start an application**.",
+    "1. מלאו את הטופס: ציינו שאתם סטודנטים, בחרו את כתובת המייל של האוניברסיטה, ואת Tel Aviv University.",
+    "1. אם GitHub מבקש מסמך שמוכיח שאתם סטודנטים, העלו תמונה ברורה של אישור לימודים או של כרטיס סטודנט. במסמך צריך לראות את שמכם, את שם האוניברסיטה ותאריך עדכני.",
+    "1. לחצו על **Submit application**."
+   ]
+  },
+  {
+   "h": "שלב 4: מחכים לאישור",
+   "lines": [
+    "- **האישור עלול לקחת כמה ימים.** את מצב הבקשה רואים באותו עמוד ([github.com/settings/education/benefits](https://github.com/settings/education/benefits)).",
+    "- גם אחרי שהבקשה אושרה, עלולים לעבור עוד כמה ימים עד שההטבה נכנסת לתוקף.",
+    "- אם הבקשה נדחתה, בדרך כלל זה כי המסמך לא היה ברור או שלא היה בו תאריך. העלו מסמך ברור יותר, שרואים בו תאריך, והגישו שוב.",
+    "- אם GitHub לא מזהה את המייל של האוניברסיטה, אפשר לפנות ל-[GitHub Education Support](https://support.github.com/contact/education)."
+   ]
+  },
+  {
+   "h": "שלב 5: הפעלת Copilot Student",
+   "lines": [
+    "1. אחרי האישור, היכנסו שוב ל-[github.com/settings/education/benefits](https://github.com/settings/education/benefits).",
+    "1. תחת Free GitHub developer resources for students and teachers לחצו על **Learn more**.",
+    "1. פעלו לפי ההוראות כדי להפעיל את **Copilot Student**.",
+    "1. כדי לוודא שההטבה פעילה, היכנסו ל-[github.com/settings/copilot](https://github.com/settings/copilot).",
+    "**ההטבה חינמית: אל תשלמו.** אם מוצגות לכם רק אפשרויות בתשלום, ההטבה עוד לא נכנסה לתוקף. חכו כמה ימים ונסו שוב."
+   ]
+  },
+  {
+   "h": "אם משהו לא עובד",
+   "lines": [
+    "ההוראות המלאות של GitHub: [הבקשה להטבת סטודנט](https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student) ו-[הפעלת Copilot לסטודנטים](https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students).",
+    "אפשר גם לשאול במפגש העזר המקוון של יום ראשון, או לכתוב לצוות הקורס (הפרטים בעמוד [מנהלות הקורס](admin.html))."
+   ]
+  }
+ ]
+}

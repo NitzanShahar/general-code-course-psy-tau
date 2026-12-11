@@ -7,7 +7,8 @@ Sources (edit these): site/site.json, site/site.css, site/img/, site/content/wee
 Output (do not edit by hand):
   index.html                  public site: a general announcement while "published" is empty, otherwise the published weeks
   <staff_dir>/index.html …    staff ("מתרגלים") site: every week that has content + the book of units + the admin page
-                              (admin.html, from site/content/admin.json; on the public site too once weeks are published)
+                              (admin.html, from site/content/admin.json; on the public site too once weeks are published, without "staff_only" sections)
+                              + setup.html (site/content/setup.json: GitHub and Copilot Student, step by step; staff only while "staff_only")
   assets/                     css and images, shared by both
 
 Usage: python site/build.py
@@ -694,7 +695,7 @@ def admin_page(prefix, avail, depth, staff=True):
                      + (f'<a class="ltr" href="mailto:{esc(p["email"])}">{esc(p["email"])}</a>' if p.get("email") else "")
                      + "</div>" for p in a["staff"])
     secs = "".join(f'<section class="sec"><div class="ch"><h2>{esc(x["h"])}</h2></div><div class="adm">{md_lines(x["lines"])}</div></section>'
-                   for x in a["sections"])
+                   for x in a["sections"] if staff or not x.get("staff_only"))
     # external links always; a local file (relative to the site's folder) only if it is there: syllabus.pdf is in the staff folder only
     links = "".join(f'<a href="{esc(l["url"])}" class="row" target="_blank" rel="noopener"><span class="ic">{ICON["book"]}</span>'
                     f'<span><span class="rt">{esc(l["title"])}</span><span class="rs">{esc(l.get("note", ""))}</span></span></a>'
@@ -709,6 +710,24 @@ def admin_page(prefix, avail, depth, staff=True):
             f'<section class="sec"><div class="ch"><h2>צוות הקורס</h2></div><div class="people">{people}</div></section>'
             f'{video}{secs}{docs}</main>')
     return f'{mob}<div class="layout">{rail}{main}</div>'
+
+
+SETUP_CSS = """.layout.one{grid-template-columns:minmax(0,1fr)}
+.eyebrow a{color:inherit;text-decoration:none}
+.hero .intro p{margin:0 0 8px}
+.adm ol,.adm ul{margin:8px 0;padding:0 22px 0 0;font-size:16px;color:#32424f}
+.adm li{margin-bottom:6px}
+.adm code{font-family:'JetBrains Mono',monospace;font-size:13.5px;background:#eef2f6;border-radius:5px;padding:0 4px}"""
+
+
+def setup_page(depth):
+    """A page of step-by-step instructions (content/setup.json), linked from the admin page: the GitHub account and Copilot Student."""
+    a = json.loads((SRC / "content" / "setup.json").read_text(encoding="utf-8"))
+    secs = "".join(f'<section class="sec"><div class="ch"><h2>{hx(x["h"])}</h2></div><div class="adm">{md_lines(x["lines"])}</div></section>'
+                   for x in a["sections"])
+    main = (f'<main class="card"><section class="hero"><p class="eyebrow"><a href="admin.html">מנהלות הקורס</a></p><h1>{hx(a["title"])}</h1>'
+            f'<div class="intro">{md_lines(a["intro"])}</div></section>{secs}</main>')
+    return f'<style>{SETUP_CSS}</style><div class="layout one">{main}</div>'
 
 
 COMMANDS_CSS = """.layout.one{grid-template-columns:minmax(0,1fr)}
@@ -789,6 +808,10 @@ def build_site(prefix, staff, avail, weeks, book):
         write(f"{prefix}commands.html", page(f"רשימת פקודות · {CFG['title']}", body, depth, staff, GATE_JS))
     body = header(depth, staff, "admin") + admin_page(prefix, avail, depth, staff) + footer(depth, staff)
     write(f"{prefix}admin.html", page(f"מנהלות הקורס · {CFG['title']}", body, depth, staff, GATE_JS))
+    setup = json.loads((SRC / "content" / "setup.json").read_text(encoding="utf-8"))
+    if staff or not setup.get("staff_only"):
+        body = header(depth, staff, "admin") + setup_page(depth) + footer(depth, staff)
+        write(f"{prefix}setup.html", page(f"{setup['title']} · {CFG['title']}", body, depth, staff, GATE_JS))
     write(f"{prefix}play.html", player_page(depth, staff))
 
 
@@ -813,7 +836,7 @@ def main():
 
     # clear generated pages from previous builds
     for d in (ROOT, ROOT / staff):
-        for f in list(d.glob("week-*.html")) + [d / "book.html", d / "admin.html", d / "play.html", d / "commands.html"]:
+        for f in list(d.glob("week-*.html")) + [d / "book.html", d / "admin.html", d / "setup.html", d / "play.html", d / "commands.html"]:
             if f.exists():
                 f.unlink()
 

@@ -1,75 +1,31 @@
 {
- "_הסבר": "תוכן שבוע 8. units: הספר הפנימי (r / py / code), מספר הפרק באותו ספר, והיחידות מתוכו (בשמן המדויק בספר). videos: סרטונים (book = הספר שאליו שייך הסרטון). hw.lines: שורות המטלה (\"1. \" ממוספר, \"- \" תבליט, שני רווחים לכל רמה). hw.files: קובצי נתונים (מזהי Notion, ראו files.json, או נתיב בריפו). solution: פתרון ב-sh (טרמינל), r ו-py — מוצג רק באתר המתרגלים.",
- "intro": "השבוע עוברים מ-Colab למחשב שלנו. נכיר מהו IDE, נתקין את RStudio ואת VS Code, ונבין את ההבדל בין קונסולה, סקריפט ומחברת. נכיר את תיקיית העבודה: איך קוראים ושומרים קבצים בנתיב יחסי, ולמה כדאי לעבוד בתיקייה (או פרויקט) אחת לכל עבודה. נריץ פייתון על המחשב שלנו ב-VS Code, ונלמד איך מפיקים מהקוד קובץ PDF מסודר להגשה.\n\nנחזור גם ללוגיקה של תכנות: נפרק בעיה לצעדים קטנים בפסאודו-קוד, נתאר במילים החלטות וחזרות, ונלמד לקרוא הודעות שגיאה ב-R ובפייתון.\n\nעל המחשב אפשר לעבוד עם הרבה קבצים: בעזרת לולאת for והפונקציות שלמדנו בשבוע 6 נטען ונאחד את הקבצים של כל הנבדקים מתיקייה אחת.\n\nבמקביל מתחיל החוט של ניהול קוד: נכיר את Git ו-GitHub — כלים שמאפשרים לשמור את ההיסטוריה של הקוד, לחזור לגרסה קודמת כשמשהו נשבר, ולשתף קוד עם אחרים. נעבוד עם Git מהטרמינל ומ-RStudio, ובמטלה נעלה את הקוד לראשונה למאגר ב-GitHub.\n\nהשבוע חל בחנוכה — מפגש הזום של יום ראשון יתקיים כרגיל, אלא אם תימסר הודעה אחרת.",
+ "_הסבר": "תוכן שבוע 8. units: הספר הפנימי (r / py / code), מספר הפרק באותו ספר, והיחידות מתוכו (בשמן המדויק בספר). videos: סרטונים (book = הספר שאליו שייך הסרטון). hw.lines: שורות המטלה (\"1. \" ממוספר, \"- \" תבליט, שני רווחים לכל רמה). hw.files: קובצי נתונים (מזהי Notion, ראו files.json, או נתיב בריפו). solution: פתרון ב-r וב-py — מוצג רק באתר המתרגלים.",
+ "intro": "השבוע נחזור לרגרסיה ליניארית, שפגשנו לראשונה בשבוע 5, ונלמד לקרוא את התוצאות המלאות של המודל: המקדמים, המובהקות שלהם (p-value), ואיזה חלק מהשונות המודל מסביר (R²).\n\nנוסיף למודל מנבא שני, ונכניס אליו גם מנבא דיכוטומי (משתנה עם שתי קבוצות בלבד), בעזרת משתנה קטגוריאלי: factor ב-R ו-pd.Categorical בפייתון. בסוף נצייר תרשים פיזור עם קו הרגרסיה.\n\nבפייתון נכיר את החבילה statsmodels, שנותנת טבלת תוצאות מלאה, כמו summary ב-R. בשתי השפות יש ארבע יחידות קצרות ומקבילות, באותו סדר.\n\nגם השבוע ממשיכים לעבוד ב-Google Colab, במחברת R ובמחברת פייתון. את המעבר למחשב שלנו (RStudio ו-VS Code) ואת Git נעשה בשבוע הבא.",
  "deck": {
   "title": "מצגת שבוע 8",
-  "note": "10 שקפים · נפתחת בדפדפן",
+  "note": "7 שקפים · נפתחת בדפדפן",
   "url": "decks/W8.html"
  },
- "videos": [
-  {
-   "title": "ממשק Rstudio",
-   "note": "סרטון הסבר",
-   "url": "files/notion/1d0dccfe-ממשק-Rstudio.mp4",
-   "book": "r"
-  },
-  {
-   "title": "יצירת פרוייקט",
-   "note": "סרטון הסבר",
-   "url": "files/notion/1d0dccfe-יצירת-פרוייקט.mp4",
-   "book": "r"
-  }
- ],
+ "videos": [],
  "units": [
   {
-   "book": "code",
-   "ch": 3,
-   "secs": [
-    "פירוק בעיה ופסאודו-קוד",
-    "החלטות וחזרות במילים",
-    "שגיאות הן חלק מהעבודה"
-   ]
-  },
-  {
-   "book": "code",
-   "ch": 4,
-   "secs": [
-    "מה זה IDE",
-    "התקנת RStudio ו-VS Code",
-    "סקריפט, קונסולה ומחברת",
-    "תיקיית העבודה ונתיבים בקוד",
-    "פייתון ב-VS Code",
-    "מהקוד ל-PDF להגשה"
-   ]
-  },
-  {
-   "book": "code",
-   "ch": 6,
-   "secs": [
-    "רקע כללי",
-    "פקודות בסיסיות בgithub",
-    "קובץ read.me",
-    "בונוס: github דרך הטרמינל",
-    "בונוס: github ב rstudio"
-   ]
-  },
-  {
    "book": "r",
-   "ch": 1,
+   "ch": 8,
    "secs": [
-    "התקנה",
-    "היכרות עם הממשק",
-    "הרצת הסקירפט",
-    "פתיחת פרוייקט כאמצעי לשלוט על תיקיית העבודה",
-    "ניהול שמות קבצים בתיקיית עבודה"
+    "רגרסיה ליניארית: קריאת התוצאות",
+    "רגרסיה עם שני מנבאים",
+    "מנבא דיכוטומי ברגרסיה",
+    "גרף של רגרסיה"
    ]
   },
   {
    "book": "py",
-   "ch": 4,
+   "ch": 6,
    "secs": [
-    "יצירת מבנה נתונים מתיקייה עם קבצי csv",
-    "זיהוי ערכים יחודיים בעמודה"
+    "רגרסיה ליניארית: קריאת התוצאות",
+    "רגרסיה עם שני מנבאים",
+    "מנבא דיכוטומי ברגרסיה",
+    "גרף של רגרסיה"
    ]
   }
  ],
@@ -77,58 +33,34 @@
   "title": "המטלה השבועית (שבוע 8)",
   "context": [],
   "lines": [
-   "חלק א - טעינת ואיחוד קבצים.",
-   "1. עשו שימוש בלולאת for על מנת להעלות ולאחד את קבצי הסטרופ של כל הנבדקים לקובץ אחד.",
-   "1. סיפרו את כמות הנבדקים שיש בנתונים, את כמות התנאים שיש במשתנה “condition”",
-   "1. בדקו בעזרת פקודות משיעורים קודמים אם יש זמני תגובה חסרים, ודווחו על מספרם ועל אחוזם",
-   "1. ציירו היסטוגרמה של כלל זמני התגובה לתנאי תואם, וכלל זמני התגובה לתנאי לא תואם",
-   "חלק ב - ניקוי נתונים ואיתור Outliers",
-   "1. צרו פונקציה שלכם שמסמנת זמני תגובה חריגים.",
-   "  - הפונקציה מקבלת כקלט וקטור של  זמני התגובה.",
-   "  - מחשבת ממוצע וס\"ת לזמני התגובה שהוזנו בה.",
-   "  - מייצרת וקטור לוגי שמסמן כTRUE כל זמן תגובה שהוא גדול מממוצע זמני התגובה + 2 סטיות תקן.",
-   "  - פולטת את הוקטור הלוגי שמסמן זמני תגובה חריגים",
-   "1. עברו עם לולאת for על מבנה הנתונים וסמנו ערכים חריגים בעזרת הפונקציה שלכם, שצריכה לחשב ממוצע וס\"ת לכל נבדק. שימו לב שלשם כך עליכם:",
-   "  - להזין לפונקציה שיצרתם רק את זמני התגובה של כל נבדק, לפי הסדר",
-   "  - לשמור את הפלט של הפונקציה",
-   "  - לאחד את הוקטור שמסמן זמני תגובה לאותו נבדק, עם וקטור כללי שמכיל זאת עבור כל הנבדקים.",
-   "  - התוצאה צריכה להיות הוספת עמודה במבנה הנתונים העיקרי, שמסמנת זמני תגובה חריגים לכל נבדק, לפי ממוצע וס”ת האינדיבידואליים שלו.",
-   "חלק ג - הצגת הנתונים",
-   "1. ספרו והדפיסו את מספר הערכים שסומנו כאאוטליירים לכל נבדק",
-   "1. חזרו על הדפסת ההיסטוגרמה לתנאי תואם/לא תואם הפעם אחרי ניקוי אאוטליירים",
-   "חלק ד - ניהול גרסאות",
-   "1. צרו ב-GitHub מאגר (repository) ציבורי בשם `yesodot-hw`, והוסיפו לו קובץ README קצר שמתאר מה יש בו (אפשר ליצור את המאגר באתר ואז להוריד אותו עם `git clone`, או ליצור אותו בטרמינל עם `git init`).",
-   "1. העלו אליו את הסקריפט של המטלה הזו, ב-commit עם הודעה שמתארת את השינוי.",
-   "1. בצעו שינוי קטן נוסף בסקריפט (למשל שיפור של הערה או של שם משתנה) והעלו אותו ב-commit שני.",
-   "1. צרפו ל-PDF את הקישור למאגר ואת צילום המסך של היסטוריית ה-commits (בטרמינל: `git log --oneline`)."
+   "השבוע תכתבו קוד שבודק מה מנבא את מחיר הכרטיס של נוסעי הטיטניק, בעזרת רגרסיה ליניארית. **את המטלה פותרים פעמיים: פעם ב-R ופעם בפייתון**, כל אחת במחברת משלה ב-Google Colab (מחברת R ומחברת פייתון, כמו בשבועות הקודמים). בשתי השפות עושים את אותם הסעיפים.",
+   "לפני שמתחילים: הורידו את `titanic.csv` (הקישור בראש המטלה), והעלו אותו לחלון הקבצים בכל אחת משתי המחברות. זה אותו קובץ משבוע 7. בקובץ יש שורה לכל נוסע, ובין העמודות: `Fare` (מחיר הכרטיס), `Age` (גיל), `Parch` (מספר ההורים והילדים של הנוסע שהפליגו איתו) ו-`Sex` (`male` או `female`). ל-177 נוסעים אין גיל: במודל שיש בו את `Age` השורות שלהם לא נכללות, ואין צורך לטפל בהן.",
+   "חלק א - מנבאים רציפים",
+   "1. טענו את `titanic.csv` לטבלת נתונים בשם `df`.",
+   "1. התאימו מודל בשם `model_age`, שבו `Age` מנבא את `Fare`, והדפיסו את התוצאות (summary). כתבו בהערה בקוד מהו השיפוע של `Age`, והאם הוא מובהק.",
+   "1. התאימו מודל בשם `model_family`, שבו `Age` ו-`Parch` מנבאים יחד את `Fare`, והדפיסו את התוצאות. כתבו בהערה מהו ה-R² של המודל, ואיך הוא השתנה לעומת `model_age`.",
+   "חלק ב - מנבא דיכוטומי",
+   "1. הפכו את `Sex` למשתנה קטגוריאלי שבו הרמה הראשונה היא `male` (ב-R עם `factor`, ובפייתון עם `pd.Categorical`), והדפיסו את הרמות.",
+   "1. התאימו מודל בשם `model_sex`, שבו `Sex` מנבא את `Fare`, והדפיסו את התוצאות.",
+   "1. חשבו והדפיסו את הממוצע של `Fare` לכל מין. כתבו בהערה איך ההפרש בין שני הממוצעים קשור למקדם של `Sex` במודל.",
+   "חלק ג - גרף",
+   "1. ציירו תרשים פיזור של `Fare` (ציר ה-y) מול `Age` (ציר ה-x), עם קו הרגרסיה. כותרת הגרף: `Fare by age`. ציר ה-x: `Age`. ציר ה-y: `Fare`."
   ],
   "files": [
-   "26fdccfe-d059-801e-ba2b-d13b3b350dc5"
+   "2c9dccfe-d059-8085-b7f5-db6a1ef2c0b7"
   ],
-  "submit": [
-   "שפה: אפשר להגיש ב-R או בפייתון, לבחירתכם. מומלץ לנסות את שתי השפות במהלך הסמסטר.",
-   "כותרות הקוד: השתמשו בפורמט הכותרות של הקורס, וכתבו בתחילת הקובץ את שם הקורס, השבוע, מספר תעודת הזהות שלכם ושמכם.",
-   "פורמט ההגשה: קובץ PDF עם הקוד שכתבתם (ראו את היחידה „מהקוד ל-PDF״ בספר ניהול הקוד). את המטלה כותבים בלי עזרה של AI — כהכנה לבחינה."
-  ],
+  "submit": [],
   "due": "יום ראשון, 20.12.2026, בשעה 12:00"
  },
  "solution": {
-  "sh": [
-   {
-    "code": "# Part D - version control (run in Git Bash / Terminal)\n\n# 0. Only once per computer: tell git who you are\ngit config --global user.name \"First Last\"\ngit config --global user.email \"you@example.com\"\n\n# 1. Create a folder for the repository, with a short README\nmkdir ~/yesodot-hw\ncd ~/yesodot-hw\ngit init\necho \"# yesodot-hw\" > README.md\necho \"Homework for Foundations of programming for empirical science\" >> README.md\ngit add README.md\ngit commit -m \"Add README\"\n\n# connect to the empty public repository yesodot-hw created on github.com, and upload\ngit branch -M main\ngit remote add origin https://github.com/<user-name>/yesodot-hw.git\ngit push -u origin main\n\n# 2. Add this week's script in a commit\ncp ~/yesodot/week7/week7.R .      # or week7.py\ngit add week7.R\ngit commit -m \"Add week 7 script: merge stroop files and flag RT outliers\"\ngit push\n\n# 3. Make a small change in the script (e.g., improve a comment), then a second commit\ngit add week7.R\ngit commit -m \"Improve comments in the outlier function\"\ngit push\n\n# 4. Show the commit history (screenshot this for the PDF)\ngit log --oneline\n"
-   },
-   {
-    "text": "אפשרות חלופית דרך אתר GitHub: New repository, בוחרים Public ומסמנים Add a README file. את הסקריפט מעלים עם Add file > Upload files וכותבים הודעת commit; את השינוי השני עושים בעריכה באתר (סמל העיפרון) ו-Commit changes. היסטוריית ה-commits מופיעה בלשונית Commits של המאגר (צילום מסך שלה מחליף את git log --oneline). אם יצרתם את המאגר באתר כבר עם README, במקום git init ו-git remote add מריצים git clone https://github.com/<user-name>/yesodot-hw.git ואז cd yesodot-hw. בדחיפה (push) הראשונה GitHub יבקש התחברות בדפדפן או Personal Access Token — סיסמה רגילה לא תעבוד."
-   }
-  ],
   "r": [
    {
-    "code": "# Foundations of programming for empirical science\n# Week 8\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n#### LOAD AND MERGE FILES ####\n\n# 1. Read all subject files with a for loop and bind them into one data frame\n#    (the csv files are in the folder \"stroop_data\", inside the working folder)\nfile_list = list.files(path = \"stroop_data\", pattern = \".csv\", full.names = TRUE)\n\ndf = data.frame()\nfor (file in file_list) {\n  df_temp = read.csv(file)\n  df      = rbind(df, df_temp)\n}\n\n# 2. Number of subjects and number of conditions\nn_subjects   = length(unique(df$subject))\nn_conditions = length(unique(df$condition))\ncat(\"Number of subjects:\", n_subjects, \"\\n\")\ncat(\"Number of conditions:\", n_conditions, \"\\n\")\n\n# 3. Number and percent of missing RTs\ncat(\"Missing RTs:\", sum(is.na(df$rt)), \"\\n\")\ncat(\"Percent missing RTs:\", mean(is.na(df$rt)) * 100, \"\\n\")\n\n# 4. RT histograms for congruent and incongruent trials\nggplot(df, aes(x = rt)) +\n  geom_histogram(bins = 30) +\n  facet_wrap(~condition) +\n  labs(title = \"RT by condition\", x = \"RT (ms)\", y = \"Count\")\n\n\n#### OUTLIERS ####\n\n# 1. A function that flags RTs above mean + 2 SD\nflag_outliers = function(rt) {\n  m   = mean(rt, na.rm = TRUE)\n  s   = sd(rt, na.rm = TRUE)\n  out = rt > m + 2 * s\n  return(out)\n}\n\n# 2. Loop over subjects: flag each subject's RTs by his own mean and SD,\n#    and append the flags to one long vector (rows are ordered by subject)\noutlier_flags = c()\nfor (s in unique(df$subject)) {\n  rt_subj       = df$rt[df$subject == s]\n  outliers_subj = flag_outliers(rt_subj)\n  outlier_flags = c(outlier_flags, outliers_subj)\n}\n\ndf$outlier = outlier_flags\n\n\n#### PRESENT DATA ####\n\n# 1. Number of outliers per subject\ndf |>\n  group_by(subject) |>\n  summarise(n_outliers = sum(outlier, na.rm = TRUE)) |>\n  print(n = Inf)\n\n# 2. RT histograms again, after removing the outliers\ndf_clean = df |>\n  filter(outlier == FALSE)\n\nggplot(df_clean, aes(x = rt)) +\n  geom_histogram(bins = 30) +\n  facet_wrap(~condition) +\n  labs(title = \"RT by condition, outliers removed\", x = \"RT (ms)\", y = \"Count\")\n"
+    "code": "# Foundations of programming for empirical science\n# Week 8\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n#### CONTINUOUS PREDICTORS ####\n\n# 1. Load the data\n# (first upload titanic.csv to the Colab files panel)\ndf = read.csv(\"titanic.csv\")\n\n# 2. Age predicts the ticket fare\nmodel_age = lm(Fare ~ Age, data = df)\nsummary(model_age)\n# The slope of Age is 0.35: each additional year adds 0.35 to the fare.\n# It is significant (p = 0.01, smaller than 0.05).\n\n# 3. Age and the number of parents / children on board predict the fare\nmodel_family = lm(Fare ~ Age + Parch, data = df)\nsummary(model_family)\n# R-squared rose from 0.009 (Age only) to 0.061: Parch explains more of the fare.\n\n\n#### DICHOTOMOUS PREDICTOR ####\n\n# 4. Sex as a factor, male first\ndf$Sex = factor(df$Sex, levels = c(\"male\", \"female\"))\nlevels(df$Sex)\n\n# 5. Sex predicts the fare\nmodel_sex = lm(Fare ~ Sex, data = df)\nsummary(model_sex)\n\n# 6. Mean fare of each sex\ndf |>\n  group_by(Sex) |>\n  summarise(mean_fare = mean(Fare))\n# The coefficient of Sexfemale (18.96) is the difference between the mean fare\n# of women (44.48) and of men (25.52); the intercept is the mean fare of men.\n\n\n#### PLOT ####\n\n# 7. Scatter plot of fare by age, with the regression line\nggplot(df, aes(x = Age, y = Fare)) +\n  geom_point() +\n  geom_smooth(method = \"lm\") +\n  labs(title = \"Fare by age\", x = \"Age\", y = \"Fare\")\n"
    }
   ],
   "py": [
    {
-    "code": "# Foundations of programming for empirical science\n# Week 8\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nimport os\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n\n#### LOAD AND MERGE FILES ####\n\n# 1. Read all subject files with a for loop and concatenate them into one data frame\n#    (the csv files are in the folder \"stroop_data\", inside the working folder)\nfolder_path = \"stroop_data\"\ndf_list = []\nfor file in sorted(os.listdir(folder_path)):\n    if file.endswith(\".csv\"):\n        df_temp = pd.read_csv(os.path.join(folder_path, file))\n        df_list.append(df_temp)\n\ndf = pd.concat(df_list, ignore_index=True)\n\n# 2. Number of subjects and number of conditions\nprint(\"Number of subjects:\", df[\"subject\"].nunique())\nprint(\"Number of conditions:\", df[\"condition\"].nunique())\n\n# 3. Number and percent of missing RTs\nprint(\"Missing RTs:\", df[\"rt\"].isna().sum())\nprint(\"Percent missing RTs:\", df[\"rt\"].isna().mean() * 100)\n\n# 4. RT histograms for congruent and incongruent trials\nfor condition in [\"congruent\", \"incongruent\"]:\n    plt.figure()\n    plt.hist(df[df[\"condition\"] == condition][\"rt\"].dropna(), bins=30)\n    plt.title(f\"RT - {condition}\")\n    plt.xlabel(\"RT (ms)\")\n    plt.ylabel(\"Count\")\n    plt.show()\n\n\n#### OUTLIERS ####\n\n# 1. A function that flags RTs above mean + 2 SD\ndef flag_outliers(rt):\n    m = rt.mean()\n    s = rt.std()\n    out = rt > m + 2 * s\n    return out\n\n# 2. Loop over subjects: flag each subject's RTs by his own mean and SD,\n#    and append the flags to one long list (rows are ordered by subject)\noutlier_flags = []\nfor s in df[\"subject\"].unique():\n    rt_subj = df[df[\"subject\"] == s][\"rt\"]\n    outliers_subj = flag_outliers(rt_subj)\n    outlier_flags.extend(outliers_subj)\n\ndf[\"outlier\"] = outlier_flags\n\n\n#### PRESENT DATA ####\n\n# 1. Number of outliers per subject\nprint(df.groupby(\"subject\")[\"outlier\"].sum())\n\n# 2. RT histograms again, after removing the outliers\ndf_clean = df[df[\"outlier\"] == False]\n\nfor condition in [\"congruent\", \"incongruent\"]:\n    plt.figure()\n    plt.hist(df_clean[df_clean[\"condition\"] == condition][\"rt\"], bins=30)\n    plt.title(f\"RT - {condition}, outliers removed\")\n    plt.xlabel(\"RT (ms)\")\n    plt.ylabel(\"Count\")\n    plt.show()\n"
+    "code": "# Foundations of programming for empirical science\n# Week 8\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nimport pandas as pd\nimport statsmodels.formula.api as smf\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n\n#### CONTINUOUS PREDICTORS ####\n\n# 1. Load the data\n# (first upload titanic.csv to the Colab files panel)\ndf = pd.read_csv(\"titanic.csv\")\n\n# 2. Age predicts the ticket fare\nmodel_age = smf.ols(\"Fare ~ Age\", data=df).fit()\nprint(model_age.summary())\n# The slope of Age is 0.35: each additional year adds 0.35 to the fare.\n# It is significant (p = 0.01, smaller than 0.05).\n\n# 3. Age and the number of parents / children on board predict the fare\nmodel_family = smf.ols(\"Fare ~ Age + Parch\", data=df).fit()\nprint(model_family.summary())\n# R-squared rose from 0.009 (Age only) to 0.061: Parch explains more of the fare.\n\n\n#### DICHOTOMOUS PREDICTOR ####\n\n# 4. Sex as a categorical variable, male first\ndf[\"Sex\"] = pd.Categorical(df[\"Sex\"], categories=[\"male\", \"female\"])\nprint(df[\"Sex\"].cat.categories)\n\n# 5. Sex predicts the fare\nmodel_sex = smf.ols(\"Fare ~ Sex\", data=df).fit()\nprint(model_sex.summary())\n\n# 6. Mean fare of each sex\nprint(df.groupby(\"Sex\")[\"Fare\"].mean())\n# The coefficient of Sex[T.female] (18.96) is the difference between the mean fare\n# of women (44.48) and of men (25.52); the intercept is the mean fare of men.\n\n\n#### PLOT ####\n\n# 7. Scatter plot of fare by age, with the regression line\nsns.regplot(data=df, x=\"Age\", y=\"Fare\")\nplt.title(\"Fare by age\")\nplt.xlabel(\"Age\")\nplt.ylabel(\"Fare\")\nplt.show()\n"
    }
   ]
  }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>הכנת סביבת עבודה במחשב האישי · יסודות התכנות במדע אמפירי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=f7aac347">
+<link rel="icon" href="../assets/tau-logo.png">
+</head>
+<body>
+<div class="wrap">
+<header class="hdr">
+<img class="logo" src="../assets/tau-logo.png" alt="אוניברסיטת תל אביב">
+<span class="sep"></span>
+<a class="home" href="index.html"><span class="t1">יסודות התכנות במדע אמפירי</span><span class="t2">R ופייתון בשילוב כלי בינה מלאכותית · בית הספר למדעי הפסיכולוגיה · אוניברסיטת תל אביב · תשפ״ז</span></a>
+<span class="staffbadge">גרסת מתרגלים</span><nav class="gen"><a href="index.html" class="">תוכן הקורס</a><a href="book.html" class="">ספר היחידות</a><a href="commands.html" class="">רשימת פקודות</a><a href="admin.html" class="on">מנהלות הקורס</a></nav>
+</header><style>.layout.one{grid-template-columns:minmax(0,1fr)}
+.eyebrow a{color:inherit;text-decoration:none}
+.hero .intro p{margin:0 0 8px}
+.adm ol,.adm ul{margin:8px 0;padding:0 22px 0 0;font-size:16px;color:#32424f}
+.adm li{margin-bottom:6px}
+.adm code{font-family:'JetBrains Mono',monospace;font-size:13.5px;background:#eef2f6;border-radius:5px;padding:0 4px}</style><div class="layout one"><main class="card"><section class="hero"><p class="eyebrow"><a href="admin.html">מנהלות הקורס</a></p><h1>הכנת סביבת עבודה במחשב האישי</h1><div class="intro"><p>תחילת הקורס מתבססת על מחברות <bdi>Google Colab</bdi>, שעובדות בענן. בהמשך הקורס נעבור לעבוד על המחשב האישי, ולשם כך צריך חשבון ב-<bdi>GitHub</bdi>, ואת ההטבה <b><bdi>Copilot Student</bdi></b>: גישה חינמית לסטודנטים ל-<bdi>GitHub Copilot</bdi>, עוזר <bdi>AI</bdi> לכתיבת קוד.</p><p>ההרשמה עצמה לוקחת כרבע שעה. <b>האישור של <bdi>GitHub</bdi> לסטודנטים, ואחריו ההפעלה של <bdi>Copilot Student</bdi>, עלולים לקחת כמה ימים</b>, ולכן כדאי להתחיל כבר עכשיו. העמוד הזה מסביר את כל השלבים, אחד אחרי השני.</p></div></section><section class="sec"><div class="ch"><h2>שלב <bdi>1</bdi>: פתיחת חשבון ב-<bdi>GitHub</bdi></h2></div><div class="adm"><ol><li>היכנסו ל-<a href="https://github.com/signup" target="_blank" rel="noopener" class="ltr"><bdi>github.com/signup</bdi></a>.</li><li>הזינו כתובת מייל, סיסמה ושם משתמש (<bdi>username</bdi>). כדאי לבחור שם משתמש פשוט ומקצועי, כי הוא יופיע בכתובת של הקוד שלכם (למשל <code class="ltr">github.com/your-name</code>).</li><li>אשרו את כתובת המייל בעזרת הקוד ש-<bdi>GitHub</bdi> ישלח אליה.</li><li>מומלץ להפעיל אימות דו-שלבי (<bdi>two-factor authentication</bdi>), למשל עם אפליקציית אימות בטלפון: <bdi>Settings</bdi> &gt; <bdi>Password and authentication</bdi>.</li></ol><p>אם כבר יש לכם חשבון ב-<bdi>GitHub</bdi>, אל תפתחו חשבון נוסף: השתמשו בחשבון הקיים והמשיכו לשלב <bdi>2</bdi>.</p></div></section><section class="sec"><div class="ch"><h2>שלב <bdi>2</bdi>: הוספת המייל של האוניברסיטה</h2></div><div class="adm"><ol><li>ב-<bdi>GitHub</bdi> לחצו על תמונת הפרופיל שלכם, ואז על <bdi>Settings</bdi> ועל <bdi>Emails</bdi>.</li><li>הוסיפו את כתובת המייל שלכם באוניברסיטה (שמסתיימת ב-<code class="ltr">mail.tau.ac.il</code>). כתבו אותה באותיות קטנות בלבד.</li><li>אשרו אותה דרך המייל ש-<bdi>GitHub</bdi> ישלח אליה.</li></ol><p>כך <bdi>GitHub</bdi> יכול לזהות שאתם סטודנטים. כל כתובת מייל של האוניברסיטה יכולה להיות מחוברת לחשבון <bdi>GitHub</bdi> אחד בלבד.</p></div></section><section class="sec"><div class="ch"><h2>שלב <bdi>3</bdi>: בקשה להטבת סטודנט (<bdi>GitHub Education</bdi>)</h2></div><div class="adm"><ol><li>היכנסו ל-<a href="https://github.com/settings/education/benefits" target="_blank" rel="noopener" class="ltr"><bdi>github.com/settings/education/benefits</bdi></a>.</li><li>תחת <bdi>GitHub Education</bdi> לחצו על <b><bdi>Start an application</bdi></b>.</li><li>מלאו את הטופס: ציינו שאתם סטודנטים, בחרו את כתובת המייל של האוניברסיטה, ואת <bdi>Tel Aviv University</bdi>.</li><li>אם <bdi>GitHub</bdi> מבקש מסמך שמוכיח שאתם סטודנטים, העלו תמונה ברורה של אישור לימודים או של כרטיס סטודנט. במסמך צריך לראות את שמכם, את שם האוניברסיטה ותאריך עדכני.</li><li>לחצו על <b><bdi>Submit application</bdi></b>.</li></ol></div></section><section class="sec"><div class="ch"><h2>שלב <bdi>4</bdi>: מחכים לאישור</h2></div><div class="adm"><ul><li><b>האישור עלול לקחת כמה ימים.</b> את מצב הבקשה רואים באותו עמוד (<a href="https://github.com/settings/education/benefits" target="_blank" rel="noopener" class="ltr"><bdi>github.com/settings/education/benefits</bdi></a>).</li><li>גם אחרי שהבקשה אושרה, עלולים לעבור עוד כמה ימים עד שההטבה נכנסת לתוקף.</li><li>אם הבקשה נדחתה, בדרך כלל זה כי המסמך לא היה ברור או שלא היה בו תאריך. העלו מסמך ברור יותר, שרואים בו תאריך, והגישו שוב.</li><li>אם <bdi>GitHub</bdi> לא מזהה את המייל של האוניברסיטה, אפשר לפנות ל-<a href="https://support.github.com/contact/education" target="_blank" rel="noopener" class="ltr"><bdi>GitHub Education Support</bdi></a>.</li></ul></div></section><section class="sec"><div class="ch"><h2>שלב <bdi>5</bdi>: הפעלת <bdi>Copilot Student</bdi></h2></div><div class="adm"><ol><li>אחרי האישור, היכנסו שוב ל-<a href="https://github.com/settings/education/benefits" target="_blank" rel="noopener" class="ltr"><bdi>github.com/settings/education/benefits</bdi></a>.</li><li>תחת <bdi>Free GitHub developer resources for students and teachers</bdi> לחצו על <b><bdi>Learn more</bdi></b>.</li><li>פעלו לפי ההוראות כדי להפעיל את <b><bdi>Copilot Student</bdi></b>.</li><li>כדי לוודא שההטבה פעילה, היכנסו ל-<a href="https://github.com/settings/copilot" target="_blank" rel="noopener" class="ltr"><bdi>github.com/settings/copilot</bdi></a>.</li></ol><p><b>ההטבה חינמית: אל תשלמו.</b> אם מוצגות לכם רק אפשרויות בתשלום, ההטבה עוד לא נכנסה לתוקף. חכו כמה ימים ונסו שוב.</p></div></section><section class="sec"><div class="ch"><h2>אם משהו לא עובד</h2></div><div class="adm"><p>ההוראות המלאות של <bdi>GitHub</bdi>: <a href="https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student" target="_blank" rel="noopener">הבקשה להטבת סטודנט</a> ו-<a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students" target="_blank" rel="noopener">הפעלת <bdi>Copilot</bdi> לסטודנטים</a>.</p><p>אפשר גם לשאול במפגש העזר המקוון של יום ראשון, או לכתוב לצוות הקורס (הפרטים בעמוד <a href="admin.html" target="_blank" rel="noopener">מנהלות הקורס</a>).</p></div></section></main></div><footer class="foot"><img class="flogo" src="../assets/tau-logo.png" alt=""><b>יסודות התכנות במדע אמפירי</b><span>R ופייתון בשילוב כלי בינה מלאכותית · בית הספר למדעי הפסיכולוגיה · אוניברסיטת תל אביב · תשפ״ז</span><a class="ln" href="../index.html">לאתר הסטודנטים</a></footer>
+</div>
+<script>
+// TA sign-in: the password is the name of the staff site's folder.
+document.querySelectorAll('.tlogf').forEach(function(f){
+  f.addEventListener('submit',function(e){ e.preventDefault();
+    var v=f.querySelector('input').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,''), er=f.querySelector('.terr');
+    if(!v) return;
+    if(location.protocol==='file:'){ location.href=v+'/index.html'; return; }
+    fetch(v+'/index.html',{method:'HEAD',cache:'no-store'}).then(function(r){ if(r.ok) location.href=v+'/'; else er.hidden=false; }).catch(function(){er.hidden=false});
+  });
+});
+</script>
+</body>
+</html>
