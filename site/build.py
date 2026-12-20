@@ -570,7 +570,8 @@ def book_page(book, weeks, only_used=False):
         chips.append(f'<a class="bchip b-{bk}" href="#book-{bk}"><span class="btag">{tag}</span><span>{name}<small>{len(chs)} פרקים</small></span></a>')
         nav.append(f'<h3 class="b-{bk}">{name}</h3>')
         body.append(f'<p class="grp b-{bk}" id="book-{bk}"><span class="btag">{tag}</span>{name}</p>')
-        if any(it.get("mac") is not None for ch in chs for x in ch["secs"] for it in x["items"]):
+        if any(it.get("mac") is not None for ch in chs for x in ch["secs"] for it in x["items"]
+               if not only_used or (bk, ch["idx"], x["h"]) in used):
             body.append(OS_CHOOSER)  # some units of this book are written per operating system
         for ch in chs:
             nav.append(f'<a href="#{bk}{ch["n"]}" class="b-{bk}"><span class="num">{ch["n"]}</span><span>{hx(ch["title"])}</span></a>')

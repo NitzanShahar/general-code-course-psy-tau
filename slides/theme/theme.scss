@@ -236,3 +236,23 @@ $presentation-font-size-root: 34px;
 .ulist .t { font-size: .82em; font-weight: 700; color: var(--ink); line-height: 1.25; }
 .ulist .k { font-size: .66em; color: var(--ink-soft); line-height: 1.35; margin-top: .12em; }
 .ulist .k code { font-size: .95em; color: var(--code); background: var(--code-bg); border-radius: 5px; padding: 0 .25em; }
+
+// a four-step flow with larger, roomier boxes (week 9: commit and push)
+.flow.roomy { gap: 1.6em; margin-top: 1.1em; }
+.flow.roomy .step { font-size: .78em; padding: .7em .85em .9em; line-height: 1.45; min-height: 6.2em; }
+.flow.roomy .step code { white-space: nowrap; }
+.flow.roomy .step:not(:nth-child(4n))::after { left: -1.2em; top: 38%; }
+
+// week 9: a calmer deck, with fewer words and larger text
+.nbox.big { font-size: .86em; max-width: 84%; padding: .9em 1.3em; margin-top: .8em; }
+.cards.big { gap: 1.2em; margin-top: .6em; }
+.cards.big .card { font-size: .98em; padding: .75em 1.1em; }
+.cards.big .card li { margin-bottom: .35em; }
+.take.big { font-size: .74em; margin-top: 1.1em; padding: .5em .9em; }
+.board.big { min-height: 0; padding: .7em 1em; }
+.board.big pre code { font-size: 1.08em; line-height: 1.6; }
+.board.big .duo pre code { font-size: .98em; line-height: 1.55; }
+.board.big .bnote { font-size: .62em; margin-top: .6em; }
+.board.big > .lang, .board.big .duo .lang { font-size: .56em; }
+.tb.big .tbox { font-size: .78em; padding: .7em 1em; }
+.hwbox.big { font-size: .8em; max-width: 86%; padding: .8em 1.3em; margin-top: .5em; }

@@ -1,9 +1,9 @@
 {
  "_הסבר": "תוכן שבוע 9. units: הספר הפנימי (r / py / code), מספר הפרק באותו ספר, והיחידות מתוכו (בשמן המדויק בספר). videos: סרטונים (book = הספר שאליו שייך הסרטון). hw.lines: שורות המטלה (\"1. \" ממוספר, \"- \" תבליט, שני רווחים לכל רמה). hw.files: קובצי נתונים (מזהי Notion, ראו files.json, או נתיב בריפו). solution: פתרון ב-sh (טרמינל), r ו-py — מוצג רק באתר המתרגלים.",
- "intro": "השבוע עוברים מ-Colab למחשב שלנו. נעבוד ב-VS Code, סביבת עבודה אחת ל-R ולפייתון: נתקין אותה, נכתוב ונריץ בה סקריפטים בשתי השפות, ונשתמש בטרמינל שבתוכה.\n\nעל המחשב הקבצים שלנו נמצאים בתיקייה: נלמד מהי תיקיית העבודה, נקרא קבצים בנתיב יחסי, ונטען בלולאת for את הקבצים של כל הנבדקים מתיקייה אחת.\n\nבמקביל נתחיל לעבוד עם Git ו-GitHub: נשמור את ההיסטוריה של הקוד ב-commits, ונעלה אותו למאגר ציבורי ב-GitHub. גם ההגשה השבוע היא מאגר כזה.\n\nלפני השיעור צריך חשבון GitHub. ההוראות נמצאות בעמוד מנהלות הקורס.",
+ "intro": "השבוע מתחילים לעבוד על המחשב שלנו, במקום ב-Colab. קודם נתקין את VS Code, סביבת עבודה אחת ל-R ולפייתון, ונכיר את הטרמינל שבתוכה.\n\nאחר כך נלמד לשמור את הקוד ב-Git ולהעלות אותו ל-GitHub: כל commit הוא נקודת שמירה, ומאגר ציבורי ב-GitHub הוא עותק בענן שכל אחד יכול לראות.\n\nבסוף נכתוב סקריפט קצר ב-R וסקריפט קצר בפייתון, רק בפקודות שכבר מכירים, על titanic.csv משבועות 7–8. ההגשה השבוע: שני מאגרים ב-GitHub, אחד לכל שפה.\n\nלפני השיעור צריך חשבון GitHub. ההוראות נמצאות בעמוד מנהלות הקורס.",
  "deck": {
   "title": "מצגת שבוע 9",
-  "note": "8 שקפים · נפתחת בדפדפן",
+  "note": "9 שקפים · נפתחת בדפדפן",
   "url": "decks/W9.html"
  },
  "videos": [],
@@ -13,10 +13,7 @@
    "ch": 4,
    "secs": [
     "התקנת VS Code והרחבות",
-    "הטרמינל ב-VS Code",
-    "R ב-VS Code",
-    "פייתון ב-VS Code",
-    "תיקיית העבודה ונתיבים בקוד"
+    "הטרמינל ב-VS Code"
    ]
   },
   {
@@ -29,16 +26,16 @@
   },
   {
    "book": "r",
-   "ch": 4,
+   "ch": 1,
    "secs": [
-    "טעינת כל הקבצים מתיקייה"
+    "סקריפט R ב-VS Code"
    ]
   },
   {
    "book": "py",
-   "ch": 4,
+   "ch": 1,
    "secs": [
-    "יצירת מבנה נתונים מתיקייה עם קבצי csv"
+    "סקריפט פייתון ב-VS Code"
    ]
   }
  ],
@@ -46,23 +43,21 @@
   "title": "המטלה השבועית (שבוע 9)",
   "context": [],
   "lines": [
-   "השבוע עובדים על המחשב, ב-VS Code, ומגישים **מאגר ציבורי ב-GitHub**. במאגר יש שני סקריפטים שעושים את אותם הסעיפים: `week9.R` ו-`week9.py`. כותבים בלי AI: אם VS Code מציעה השלמות קוד (Copilot), כבו אותן.",
-   "לפני שמתחילים: הורידו את `stroop_data.zip` (הקישור בראש המטלה) ופתחו אותו. בתיקייה `stroop_data` יש קובץ csv לכל נבדק, ובין העמודות: `subject`, `condition` (`congruent` או `incongruent`) ו-`rt` (זמן תגובה, ms).",
-   "חלק א - תיקייה ומאגר",
-   "1. צרו תיקייה בשם `yesodot-week9`, העבירו לתוכה את התיקייה `stroop_data`, ופתחו את `yesodot-week9` ב-VS Code (File > Open Folder).",
-   "1. צרו קובץ `README.md` עם כותרת ושורה שמתארת את המאגר. הפכו את התיקייה למאגר Git, ועשו commit עם ההודעה `Add README`.",
-   "חלק ב - ניתוח (בכל אחד משני הסקריפטים)",
-   "1. טענו בלולאת for את כל קבצי ה-csv שבתיקייה `stroop_data`, בנתיב יחסי, ואחדו אותם לטבלה אחת בשם `df`.",
-   "1. הדפיסו את מספר הנבדקים, את מספר התנאים, ואת זמן התגובה הממוצע (`rt`) בכל תנאי.",
-   "1. ציירו היסטוגרמה של `rt` בצבע לפי `condition`, עם הכותרת `RT by condition`, ושמרו אותה לקובץ: `rt_hist_r.png` ב-R, ו-`rt_hist_py.png` בפייתון.",
-   "1. הריצו כל סקריפט מהטרמינל של VS Code (`Rscript week9.R`, ו-`python week9.py`; ב-Mac `python3 week9.py`), וודאו שהוא רץ עד הסוף בלי שגיאות ושקובץ הגרף נוצר.",
-   "חלק ג - GitHub",
-   "1. עשו commit לכל סקריפט אחרי שהוא עובד, עם הודעה שמתארת את השינוי. במאגר צריכים להיות לפחות שלושה commits.",
-   "1. פרסמו את המאגר ל-GitHub כמאגר ציבורי (Public). בדקו באתר שרואים בו את `README.md`, את שני הסקריפטים ואת שני קובצי הגרף.",
-   "1. הגישו את הקישור למאגר, למשל `https://github.com/<user-name>/yesodot-week9`."
+   "השבוע עובדים על המחשב, ב-VS Code, ומגישים **שני מאגרים ציבוריים ב-GitHub**: אחד ב-R ואחד בפייתון. בשניהם אותו קובץ נתונים, `titanic.csv` (הקישור בראש המטלה, אותו קובץ משבועות 7–8), ואותם סעיפים. כותבים בלי AI: אם VS Code מציעה השלמות קוד (Copilot), כבו אותן.",
+   "חלק א - מאגר R",
+   "1. צרו תיקייה בשם `titanic-r`, העתיקו לתוכה את `titanic.csv`, ופתחו אותה ב-VS Code (File > Open Folder).",
+   "1. צרו קובץ `README.md` עם הכותרת `# titanic-r` ושורה אחת שמתארת מה יש במאגר. הפכו את התיקייה למאגר Git, ועשו commit.",
+   "1. כתבו סקריפט בשם `analysis.R` ש:",
+   "  - טוען את `titanic.csv` לטבלה בשם `df`, רק לפי שם הקובץ (בלי נתיב מלא).",
+   "  - מדפיס את מספר הנוסעים (מספר השורות) ואת הגיל הממוצע (`Age`). לחלק מהנוסעים אין גיל.",
+   "  - מצייר היסטוגרמה של `Age` עם הכותרת `Age of passengers`, ושומר אותה לקובץ `age_hist.png`.",
+   "1. הריצו את כל הסקריפט, ובדקו שהוא רץ עד הסוף ושהקובץ `age_hist.png` נוצר. עשו commit לסקריפט ולגרף, ופרסמו את המאגר ל-GitHub כמאגר ציבורי (Public).",
+   "חלק ב - מאגר פייתון",
+   "1. חזרו על חלק א בתיקייה בשם `titanic-py`, עם סקריפט בשם `analysis.py`: README עם הכותרת `# titanic-py`, אותם סעיפים ואותו שם לקובץ הגרף.",
+   "1. בדקו באתר של GitHub שבכל מאגר רואים את `README.md`, את `titanic.csv`, את הסקריפט ואת `age_hist.png`. מגישים את שני הקישורים, למשל `github.com/<user-name>/titanic-r` ו-`github.com/<user-name>/titanic-py`."
   ],
   "files": [
-   "26fdccfe-d059-801e-ba2b-d13b3b350dc5"
+   "2c9dccfe-d059-8085-b7f5-db6a1ef2c0b7"
   ],
   "submit": [],
   "due": "יום ראשון, 27.12.2026, בשעה 12:00"
@@ -70,20 +65,20 @@
  "solution": {
   "sh": [
    {
-    "code": "# Parts A and C in the VS Code terminal (Git Bash on Windows, zsh on Mac)\n\n# 0. Only once per computer: tell git who you are\ngit config --global user.name \"First Last\"\ngit config --global user.email \"you@example.com\"\n\n# 1-2. The folder (opened in VS Code), a README and the first commit\ncd yesodot-week9\ngit init\necho \"# yesodot-week9\" > README.md\necho \"Week 9 homework: loading and plotting Stroop data in R and Python\" >> README.md\ngit add README.md\ngit commit -m \"Add README\"\n\n# 6. Run both scripts from start to end\nRscript week9.R\npython week9.py            # Mac: python3 week9.py\n\n# 7. A commit for each script after it works\ngit add week9.R rt_hist_r.png\ngit commit -m \"Add R script: load stroop files, describe and plot RT\"\ngit add week9.py rt_hist_py.png\ngit commit -m \"Add Python script: load stroop files, describe and plot RT\"\ngit add stroop_data\ngit commit -m \"Add stroop data\"\ngit log --oneline\n\n# 8. Publish as a public repository. In VS Code: Source Control > Publish Branch >\n#    Publish to GitHub public repository. Or create an empty public repository\n#    named yesodot-week9 on github.com, and then:\ngit branch -M main\ngit remote add origin https://github.com/<user-name>/yesodot-week9.git\ngit push -u origin main\n"
+    "code": "# Once per computer: tell git who you are\ngit config --global user.name \"First Last\"\ngit config --global user.email \"you@example.com\"\n\n#### PART A: titanic-r ####\n# (the folder titanic-r, with titanic.csv, is open in VS Code; this is its terminal)\n\n# 2. README and a first commit\necho \"# titanic-r\" > README.md\necho \"Week 9: the number of Titanic passengers, their mean age, and a histogram of age, in R.\" >> README.md\ngit init\ngit add README.md\ngit commit -m \"Add README\"\n\n# 4. Run the whole script, commit it with the data and the plot, and publish\nRscript analysis.R\ngit add analysis.R titanic.csv age_hist.png\ngit commit -m \"Add R script and age histogram\"\ngit log --oneline\n\n# Publish: Source Control > Publish Branch > Publish to GitHub public repository.\n# Or create an empty public repository named titanic-r on github.com, and then:\ngit branch -M main\ngit remote add origin https://github.com/<user-name>/titanic-r.git\ngit push -u origin main\n\n#### PART B: titanic-py ####\n# The same steps in the folder titanic-py, with \"# titanic-py\" in the README,\n# and: python analysis.py   (Mac: python3 analysis.py)\n"
    },
    {
-    "text": "בדרך של VS Code (כמו ביחידות): Source Control > Initialize Repository; בכל commit: + ליד הקבצים, הודעה ו-Commit; ובסוף Publish Branch > Publish to GitHub public repository. בבדיקה: המאגר ציבורי, יש בו README.md, week9.R, week9.py ושני קובצי png, ובלשונית ה-commits יש לפחות שלושה commits עם הודעות שמתארות את השינוי."
+    "text": "בדרך של VS Code (כמו ביחידות): Source Control > Initialize Repository; בכל commit: + ליד הקבצים, הודעה ו-Commit; ובסוף Publish Branch > Publish to GitHub public repository. בבדיקה, בכל אחד משני המאגרים: המאגר ציבורי; יש בו README.md עם כותרת ושורת תיאור, titanic.csv, הסקריפט ו-age_hist.png; ויש בו לפחות שני commits. התוצאות הנכונות: 891 נוסעים, וגיל ממוצע 29.7 (ב-R צריך na.rm = TRUE; בלעדיו יוצא NA)."
    }
   ],
   "r": [
    {
-    "code": "# Foundations of programming for empirical science\n# Week 9\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n#### LOAD AND MERGE FILES ####\n\n# 3. Read all subject files with a for loop and bind them into one data frame\nfiles = list.files(\"stroop_data\", pattern = \".csv\")\n\ndf = data.frame()\nfor (file in files) {\n  path = file.path(\"stroop_data\", file)\n  df_subject = read.csv(path)\n  df = rbind(df, df_subject)\n}\n\n\n#### DESCRIBE ####\n\n# 4. Number of subjects, number of conditions, and the mean RT in each condition\ncat(\"Number of subjects:\", length(unique(df$subject)), \"\\n\")\ncat(\"Number of conditions:\", length(unique(df$condition)), \"\\n\")\n\ndf |>\n  group_by(condition) |>\n  summarise(mean_rt = mean(rt))\n\n\n#### PLOT ####\n\n# 5. RT histogram by condition, saved to a file\np = ggplot(df, aes(x = rt, fill = condition)) +\n  geom_histogram(bins = 30) +\n  labs(title = \"RT by condition\", x = \"RT (ms)\", y = \"Count\")\nggsave(\"rt_hist_r.png\", p, width = 6, height = 4)\n"
+    "code": "# Foundations of programming for empirical science\n# Week 9\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nlibrary(ggplot2)\n\n\n#### LOAD ####\n\n# Load the data (titanic.csv is in this folder, so its name is enough)\ndf = read.csv(\"titanic.csv\")\n\n\n#### DESCRIBE ####\n\n# Number of passengers, and their mean age (177 passengers have no age)\nprint(nrow(df))\nprint(mean(df$Age, na.rm = TRUE))\n\n\n#### PLOT ####\n\n# Histogram of age, saved to a file\n# (passengers with no age are left out of the plot, with a warning)\np = ggplot(df, aes(x = Age)) +\n  geom_histogram() +\n  labs(title = \"Age of passengers\", x = \"Age\", y = \"Count\")\nggsave(\"age_hist.png\", plot = p, width = 6, height = 4)\n"
    }
   ],
   "py": [
    {
-    "code": "# Foundations of programming for empirical science\n# Week 9\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nimport os\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n\n#### LOAD AND MERGE FILES ####\n\n# 3. Read all subject files with a for loop and concatenate them into one data frame\nfiles = os.listdir(\"stroop_data\")\n\ndf_list = []\nfor file in files:\n    if file.endswith(\".csv\"):\n        path = os.path.join(\"stroop_data\", file)\n        df_subject = pd.read_csv(path)\n        df_list.append(df_subject)\n\ndf = pd.concat(df_list, ignore_index=True)\n\n\n#### DESCRIBE ####\n\n# 4. Number of subjects, number of conditions, and the mean RT in each condition\nprint(\"Number of subjects:\", df[\"subject\"].nunique())\nprint(\"Number of conditions:\", df[\"condition\"].nunique())\nprint(df.groupby(\"condition\")[\"rt\"].mean())\n\n\n#### PLOT ####\n\n# 5. RT histogram by condition, saved to a file\nsns.histplot(data=df, x=\"rt\", hue=\"condition\", bins=30)\nplt.title(\"RT by condition\")\nplt.xlabel(\"RT (ms)\")\nplt.ylabel(\"Count\")\nplt.savefig(\"rt_hist_py.png\", dpi=300)\n"
+    "code": "# Foundations of programming for empirical science\n# Week 9\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n\n#### LOAD ####\n\n# Load the data (titanic.csv is in this folder, so its name is enough)\ndf = pd.read_csv(\"titanic.csv\")\n\n\n#### DESCRIBE ####\n\n# Number of passengers, and their mean age (pandas skips the 177 missing ages)\nprint(len(df))\nprint(df[\"Age\"].mean())\n\n\n#### PLOT ####\n\n# Histogram of age, saved to a file\ndf[\"Age\"].plot.hist()\nplt.title(\"Age of passengers\")\nplt.xlabel(\"Age\")\nplt.savefig(\"age_hist.png\", dpi=300)\n"
    }
   ]
  },
