@@ -54,13 +54,17 @@
    "1. הריצו את כל הסקריפט, ובדקו שהוא רץ עד הסוף ושהקובץ `age_hist.png` נוצר. עשו commit לסקריפט ולגרף, ופרסמו את המאגר ל-GitHub כמאגר ציבורי (Public).",
    "חלק ב - מאגר פייתון",
    "1. חזרו על חלק א בתיקייה בשם `titanic-py`, עם סקריפט בשם `analysis.py`: README עם הכותרת `# titanic-py`, אותם סעיפים ואותו שם לקובץ הגרף.",
-   "1. בדקו באתר של GitHub שבכל מאגר רואים את `README.md`, את `titanic.csv`, את הסקריפט ואת `age_hist.png`. מגישים ב-Moodle, במשימה של שבוע 9, את שני הקישורים למאגרים, למשל `github.com/<user-name>/titanic-r` ו-`github.com/<user-name>/titanic-py`. השבוע אין טופס הגשה באתר."
+   "1. בדקו באתר של GitHub שבכל מאגר רואים את `README.md`, את `titanic.csv`, את הסקריפט ואת `age_hist.png`. מגישים כל קישור בכפתור ההגשה של השפה שלו, בתחתית המטלה: את הקישור למאגר R (למשל `github.com/<user-name>/titanic-r`) בכפתור של R, ואת הקישור למאגר הפייתון (למשל `github.com/<user-name>/titanic-py`) בכפתור של פייתון."
   ],
   "files": [
    "2c9dccfe-d059-8085-b7f5-db6a1ef2c0b7"
   ],
   "submit": [],
-  "due": "יום ראשון, 27.12.2026, בשעה 12:00"
+  "due": "יום ראשון, 27.12.2026, בשעה 12:00",
+  "submit_urls": {
+   "r": "https://socialtau.qualtrics.com/jfe/form/SV_cByZwY9OZbS3m98",
+   "py": "https://socialtau.qualtrics.com/jfe/form/SV_5q1ejzrBMozZsuW"
+  }
  },
  "solution": {
   "sh": [
