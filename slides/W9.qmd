@@ -160,7 +160,7 @@ plt.savefig("fare_hist_py.png")
 1. <code>README.md</code> עם כותרת ושורה שמתארת את המאגר.
 2. סקריפט, <code>analysis.R</code> או <code>analysis.py</code>, שמדפיס את מספר הנוסעים ואת הגיל הממוצע.
 3. היסטוגרמה של <code>Age</code>, שמורה לקובץ <code>age_hist.png</code>.
-4. שומרים ב-<bdi>commit</bdi>, מפרסמים כמאגר ציבורי, ומגישים את שני הקישורים.
+4. שומרים ב-<bdi>commit</bdi>, מפרסמים כמאגר ציבורי, ומגישים את שני הקישורים ב-<bdi>Moodle</bdi>.
 
 <p class="due">להגשה עד יום ראשון, <bdi>27.12.2026</bdi>, בשעה <bdi>12:00</bdi></p>
 :::
