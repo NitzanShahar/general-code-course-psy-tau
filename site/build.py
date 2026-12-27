@@ -698,7 +698,10 @@ def admin_page(prefix, avail, depth, staff=True):
     people ="".join(f'<div class="person"><b>{esc(p["role"])}</b><span>{esc(p["name"])}</span>'
                      + (f'<a class="ltr" href="mailto:{esc(p["email"])}">{esc(p["email"])}</a>' if p.get("email") else "")
                      + "</div>" for p in a["staff"])
-    secs = "".join(f'<section class="sec"><div class="ch"><h2>{esc(x["h"])}</h2></div><div class="adm">{md_lines(x["lines"])}</div></section>'
+    # a link to a file of the repo is written from the root: files/...
+    up = "](" + "../" * depth + "files/"
+    secs = "".join(f'<section class="sec"><div class="ch"><h2>{esc(x["h"])}</h2></div>'
+                   f'<div class="adm">{md_lines([t.replace("](files/", up) for t in x["lines"]])}</div></section>'
                    for x in a["sections"] if staff or not x.get("staff_only"))
     # external links always; a local file (relative to the site's folder) only if it is there: syllabus.pdf is in the staff folder only
     links = "".join(f'<a href="{esc(l["url"])}" class="row" target="_blank" rel="noopener"><span class="ic">{ICON["book"]}</span>'

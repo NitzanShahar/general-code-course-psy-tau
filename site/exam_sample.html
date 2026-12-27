@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>בחינה לדוגמה · יסודות התכנות במדע אמפירי · תשפ״ז</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@700;900&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Sample exam source: tools/build_exam_sample.py fills {logo}, {code_py}, {code_r}, {cmds_r} and {cmds_py} and prints this page to PDF.
+   The cover, the instructions page and the heading of each part (.part) are the same text as in the real exam. */
+@page{size:A4;margin:18mm 18mm 18mm;@bottom-center{content:counter(page);font-family:'Assistant',sans-serif;font-size:10pt;color:#536373}}
+@page:first{@bottom-center{content:none}}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Assistant',sans-serif;font-size:12pt;line-height:1.6;color:#111c26}
+.page{break-before:page}
+code,.code,.cl{font-family:'Source Code Pro',Consolas,monospace}
+code{direction:ltr;unicode-bidi:isolate;font-size:.92em;white-space:nowrap}
+p{margin:6px 0}
+h2{margin:0 0 12px;font-size:18pt;color:#0e2233;border-bottom:2px solid #2b6597;padding-bottom:6px}
+h3{margin:16px 0 2px;font-size:12.5pt;color:#2b6597}
+
+/* cover */
+.cover{height:258mm;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:flex-start;line-height:1.7}
+.top img{height:50px;margin-bottom:10px;display:block}
+.mid{margin-top:46mm;text-align:center}
+.mid h1{margin:0 0 6px;font-family:'Frank Ruhl Libre',serif;font-size:30pt;font-weight:900;line-height:1.15;color:#0e2233}
+.mid .sub{font-size:16pt;font-weight:600;margin:0 0 14px}
+.mid p{margin:2px 0}
+.idline{margin-top:34mm;text-align:center;font-size:14pt}
+.idline span{display:inline-block;width:70mm;border-bottom:1px solid #111c26}
+.luck{margin-top:auto;text-align:center;font-size:15pt;font-weight:700}
+
+/* instructions */
+table.plan{width:100%;border-collapse:collapse;margin:6px 0 4px}
+table.plan th{background:#e4eef7;color:#0e2233;text-align:right;padding:6px 10px}
+table.plan td{padding:6px 10px;vertical-align:top;border-top:1px solid #dbe2e9}
+
+/* parts and questions */
+.part,.code{break-inside:avoid}
+.part{border:1.5px solid #2b6597;border-radius:4px;padding:10px 14px;margin-bottom:18px}
+.part h2{border:0;padding:0;margin:0 0 4px;font-size:16pt}
+.part p{margin:0}
+.q{margin:0 0 6px;font-size:13pt;font-weight:700;color:#0e2233}
+.mark{display:inline-block;width:17px;height:17px;border:1.5px solid #111c26;border-radius:2px;vertical-align:-3px}
+.q .mark{margin-inline-end:9px}
+.sec{margin:12px 0 0;break-inside:avoid}
+.wide .line{height:12mm}
+.qblock{margin-top:26px;break-inside:avoid}
+.part,.q{break-after:avoid}
+.side{display:flex;gap:16px;align-items:flex-start}
+.side .code{flex:1}
+.side table.data{margin:8px 0}
+.line{height:8.5mm;border-bottom:1px solid #8795a3}
+.code{direction:ltr;text-align:left;border:1px solid #c5d0da;border-radius:4px;padding:8px 12px;margin:8px 0;font-size:11pt;line-height:1.5;white-space:pre}
+.code i{display:inline-block;width:26px;color:#6b7a88;font-style:normal}
+table.data{direction:ltr;border-collapse:collapse;margin:8px auto;font-family:'Source Code Pro',Consolas,monospace;font-size:10.5pt}
+table.data th,table.data td{border:1px solid #c5d0da;padding:2px 9px;text-align:center}
+.lang{margin:14px 0 4px;font-weight:600}
+.box{display:inline-block;width:13px;height:13px;border:1.4px solid #111c26;vertical-align:-1px;margin:0 5px 0 18px}
+.lines{direction:ltr;margin-top:6px}
+.cl{height:9mm;border-bottom:1px solid #8795a3;font-size:10pt;color:#6b7a88;display:flex;align-items:flex-end;padding-bottom:2px}
+
+/* command list */
+.cmds{direction:ltr;text-align:left}
+.cmds h4{margin:6px 0 1px;font-size:12.5pt;color:#0e2233}
+.grp{display:grid;grid-template-columns:25mm 1fr;border-top:1px solid #dbe2e9;padding:2px 0;break-inside:avoid}
+.grp b{font-size:10pt;color:#2b6597;line-height:1.5}
+.grp div{display:flex;flex-wrap:wrap;column-gap:4mm;font-family:'Source Code Pro',Consolas,monospace;font-size:8.5pt;line-height:1.42}
+.grp span{white-space:nowrap}
+.grp .load{color:#7a5400}
+.nb{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<section class="cover">
+<div class="top">
+<div><img src="{logo}" alt="אוניברסיטת תל אביב">הפקולטה למדעי החברה<br>בית הספר למדעי הפסיכולוגיה</div>
+<div>סמסטר א, תשפ״ז<br>תאריך: ______________<br>משך הבחינה: שלוש שעות<br>חומר עזר: ללא חומר עזר<br>מספר קורס: <span dir="ltr">1071-8720</span></div>
+</div>
+<div class="mid">
+<h1>יסודות התכנות במדע אמפירי</h1>
+<p class="sub">בחינה מסכמת</p>
+<p>מרצה: פרופ׳ ניצן שחר</p>
+<p>מתרגל: איתי פלג</p>
+</div>
+<p class="idline">ת״ז: <span>&nbsp;</span></p>
+<p class="luck">בהצלחה!</p>
+</section>
+
+<section class="page">
+<h2>הוראות לבחינה המסכמת</h2>
+<p>הבחינה סגורה: בלי חומר עזר, בלי מחשב ובלי בינה מלאכותית. משך הבחינה שלוש שעות.</p>
+<table class="plan">
+<tr><th>חלק</th><th>מה יש בבחינה</th><th>על כמה עונים</th><th>נקודות</th></tr>
+<tr><td>א. שאלות פתוחות</td><td>4 שאלות</td><td><b>3 שאלות</b></td><td>30 (10 לשאלה)</td></tr>
+<tr><td>ב. קריאת קוד</td><td>4 קטעים: 2 <span class="nb">ב-R</span> ו-2 בפייתון</td><td><b>3 קטעים</b></td><td>60 (20 לקטע)</td></tr>
+<tr><td>ג. כתיבת קוד</td><td>2 שאלות, <span class="nb">ב-R</span> או בפייתון לבחירתכם</td><td><b>שאלה אחת</b></td><td>10</td></tr>
+</table>
+<h3>סימון השאלות לבדיקה</h3>
+<p>ליד כל שאלה יש ריבוע <span class="mark"></span>. סמנו V בריבוע של כל שאלה שאתם רוצים שנבדוק. אם יהיו יותר שאלות מהנדרש, ייבדקו רק הראשונות, לפי הסדר בבחינה. אם לא סימנתם אף שאלה בחלק מסוים, ייבדקו השאלות הראשונות שעניתם עליהן.</p>
+<h3>רשימת פקודות</h3>
+<p>לבחינה מצורפת רשימה של פקודות שנלמדו בקורס. אפשר להשתמש גם בפקודות שאינן ברשימה.</p>
+<h3>שאלות הבהרה</h3>
+<p>בסוף הבחינה מצורף דף לשאלות הבהרה. צוות הקורס ייכנס לאסוף שאלות 30, 60 ו-90 דקות מתחילת הבחינה, ויענה לכל הכיתה יחד. ייענו רק שאלות על ניסוח לא ברור.</p>
+</section>
+
+<section class="page">
+<div class="part">
+<h2>חלק א: שאלות פתוחות (30 נקודות)</h2>
+<p>עונים על <b>3 שאלות</b> מתוך 4. סמנו V ליד השאלות לבדיקה.</p>
+</div>
+<p class="q"><span class="mark"></span>שאלה לדוגמה (10 נקודות)</p>
+<p>הסבירו מה ההבדל בין commit ל-push בעבודה עם Git ו-GitHub, ולמה צריך את שניהם.</p>
+<div class="wide">{lines:4}</div>
+<div class="qblock">
+<p class="q"><span class="mark"></span>שאלה לדוגמה (10 נקודות)</p>
+<p>רציתם לחשב ממוצע וסטיית תקן בחמישה קובצי נתונים. העתקתם את אותן שורות קוד חמש פעמים, ובכל העתק שיניתם רק את שם הקובץ.</p>
+<p>א. הסבירו איך פונקציה יכולה לעזור כאן. מה יהיה הקלט שלה, ומה היא תחזיר?</p>
+<p>ב. הסבירו איך לולאת for יכולה לעזור כאן.</p>
+<div class="wide">{lines:4}</div>
+</div>
+</section>
+
+<section class="page">
+<div class="part">
+<h2>חלק ב: קריאת קוד (60 נקודות)</h2>
+<p>עונים על <b>3 קטעים</b> מתוך 4. סמנו V ליד הקטעים לבדיקה.</p>
+</div>
+<p class="q"><span class="mark"></span>שאלה לדוגמה: קטע קוד בפייתון (20 נקודות)</p>
+<p>קראו את הקוד הבא וענו על הסעיפים שאחריו:</p>
+{code_py}
+<div class="sec"><p>א. מה הפונקציה <code>add_bonus</code> מקבלת, ומה היא מחזירה?</p>{lines:2}</div>
+<div class="sec"><p>ב. כמה פעמים תרוץ הלולאה שבשורה 7, ומה יהיה הערך של <code>new</code> בפעם הראשונה?</p>{lines:2}</div>
+<div class="sec"><p>ג. מה יודפס בשורות 12 ו-13?</p>{lines:2}</div>
+<div class="sec"><p>ד. מה יודפס אם נשנה את התנאי בשורה 9 ל-<code>new > 80</code>?</p>{lines:2}</div>
+
+<div class="qblock">
+<p class="q"><span class="mark"></span>שאלה לדוגמה: קטע קוד <span class="nb">ב-R</span> (20 נקודות)</p>
+<p>בקובץ <code>sleep.csv</code> יש נתונים של שישה נבדקים: גיל (<code>age</code>), שעות שינה בלילה (<code>hours</code>) וציון במבחן זיכרון (<code>score</code>). כל הנתונים שבקובץ מופיעים בטבלה. קראו את הקוד וענו על הסעיפים שאחריו:</p>
+<div class="side">
+<table class="data">
+<tr><th>id</th><th>age</th><th>hours</th><th>score</th></tr>
+<tr><td>1</td><td>25</td><td>8</td><td>90</td></tr>
+<tr><td>2</td><td>17</td><td>6</td><td>70</td></tr>
+<tr><td>3</td><td>30</td><td>5</td><td>60</td></tr>
+<tr><td>4</td><td>41</td><td>NA</td><td>85</td></tr>
+<tr><td>5</td><td>22</td><td>6</td><td>80</td></tr>
+<tr><td>6</td><td>35</td><td>7</td><td>94</td></tr>
+</table>
+{code_r}
+</div>
+</div>
+<div class="sec"><p>א. מה עושה הקוד בשורות 5 ו-6, ואילו נבדקים הוסרו?</p>{lines:2}</div>
+<div class="sec"><p>ב. איזה סוג משתנה הוא <code>short_sleep</code> שנוצר בשורה 8, ואילו ערכים יכולים להיות בו?</p>{lines:2}</div>
+<div class="sec"><p>ג. מה יודפס בשורות 10 עד 12?</p>{lines:2}</div>
+<div class="sec"><p>ד. מה יודפס אם נמחק את שורה 11?</p>{lines:2}</div>
+</section>
+
+<section class="page">
+<div class="part">
+<h2>חלק ג: כתיבת קוד (10 נקודות)</h2>
+<p>עונים על <b>שאלה אחת</b> מתוך 2, <span class="nb">ב-R</span> או בפייתון. סמנו V ליד השאלה לבדיקה.</p>
+</div>
+<p class="q"><span class="mark"></span>שאלה לדוגמה (10 נקודות)</p>
+<p>א. צרו משתנה בשם <code>iq</code>, עם 50 ערכים שנדגמו מהתפלגות נורמלית עם ממוצע 100 וסטיית תקן 15, והדפיסו את הממוצע שלו. (5 נקודות)</p>
+<p>ב. צרו משתנה בשם <code>group</code>, שבו לכל ערך של <code>iq</code> כתוב <code>"high"</code> אם הוא גדול מ-100, ו-<code>"low"</code> אחרת. (5 נקודות)</p>
+<p class="lang">השפה שבחרתי: &nbsp; R<span class="box"></span> פייתון<span class="box"></span></p>
+{numbered:8}
+</section>
+
+<section class="page">
+<h2>רשימת פקודות</h2>
+<div class="cmds"><h4>R</h4>{cmds_r}<h4>Python</h4>{cmds_py}<h4>Terminal</h4>{cmds_sh}</div>
+</section>
+
+<section class="page">
+<h2>דף לשאלות הבהרה</h2>
+<p>צוות הקורס ייכנס לאסוף שאלות 30, 60 ו-90 דקות מתחילת הבחינה, ויענה לכל הכיתה יחד. ייענו רק שאלות על ניסוח לא ברור. אם צריך יותר מארבע שאלות, אפשר לבקש דף נוסף.</p>
+<div class="sec"><p class="q">שאלת הבהרה 1</p>{lines:4}</div>
+<div class="sec"><p class="q">שאלת הבהרה 2</p>{lines:4}</div>
+<div class="sec"><p class="q">שאלת הבהרה 3</p>{lines:4}</div>
+<div class="sec"><p class="q">שאלת הבהרה 4</p>{lines:4}</div>
+</section>
+</body>
+</html>
