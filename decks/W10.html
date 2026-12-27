@@ -28,70 +28,6 @@
       margin: 0 0.8em 0.2em -1.6em;
       vertical-align: middle;
     }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-      }
-    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-    div.sourceCode
-      { color: #24292e;  }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span { color: #24292e; } /* Normal */
-    code span.al { color: #ff5555; font-weight: bold; } /* Alert */
-    code span.an { color: #6a737d; } /* Annotation */
-    code span.at { color: #d73a49; } /* Attribute */
-    code span.bn { color: #005cc5; } /* BaseN */
-    code span.bu { color: #d73a49; } /* BuiltIn */
-    code span.cf { color: #d73a49; } /* ControlFlow */
-    code span.ch { color: #032f62; } /* Char */
-    code span.cn { color: #005cc5; } /* Constant */
-    code span.co { color: #6a737d; } /* Comment */
-    code span.cv { color: #6a737d; } /* CommentVar */
-    code span.do { color: #6a737d; } /* Documentation */
-    code span.dt { color: #d73a49; } /* DataType */
-    code span.dv { color: #005cc5; } /* DecVal */
-    code span.er { color: #ff5555; text-decoration: underline; } /* Error */
-    code span.ex { color: #d73a49; font-weight: bold; } /* Extension */
-    code span.fl { color: #005cc5; } /* Float */
-    code span.fu { color: #6f42c1; } /* Function */
-    code span.im { color: #032f62; } /* Import */
-    code span.in { color: #6a737d; } /* Information */
-    code span.kw { color: #d73a49; } /* Keyword */
-    code span.op { color: #24292e; } /* Operator */
-    code span.ot { color: #6f42c1; } /* Other */
-    code span.pp { color: #d73a49; } /* Preprocessor */
-    code span.re { color: #6a737d; } /* RegionMarker */
-    code span.sc { color: #005cc5; } /* SpecialChar */
-    code span.ss { color: #032f62; } /* SpecialString */
-    code span.st { color: #032f62; } /* String */
-    code span.va { color: #e36209; } /* Variable */
-    code span.vs { color: #032f62; } /* VerbatimString */
-    code span.wa { color: #ff5555; } /* Warning */
   </style>
   <link rel="stylesheet" href="_libs/revealjs/dist/theme/quarto.css" id="theme">
   <link href="_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -394,196 +330,195 @@
   <div class="title-rule"></div>
   <p class="author">פרופ׳ ניצן שחר · יסודות התכנות במדע אמפירי · תשפ״ז</p>
 </section>
-<section id="מתחילים-לעבוד-עם-סוכן" class="slide level2">
-<h2>מתחילים לעבוד עם סוכן</h2>
+<section id="חמישה-נושאים" class="slide level2">
+<h2>חמישה נושאים</h2>
 <div class="nbox big">
-<p class="nh">
-שבוע 10 · חומר הלימוד
-</p>
-<p>השבוע <bdi>GitHub Copilot</bdi> כותב את הקוד, בתוך <bdi>VS Code</bdi>.</p>
-<p>אתם מחליטים מה הוא יודע, מה מותר לו, ואם התוצאה נכונה.</p>
-<p>אין פקודות חדשות ב-<bdi>R</bdi> או בפייתון.</p>
+<ol type="1">
+<li>צ’אט חיצוני או סוכן ב-<bdi>VS Code</bdi></li>
+<li>איך מדברים עם הסוכן</li>
+<li>קובצי <bdi>Markdown</bdi></li>
+<li>הקובץ <code>AGENTS.md</code></li>
+<li><bdi>commit</bdi> ו-<bdi>push</bdi> דרך הסוכן</li>
+</ol>
 </div>
 </section>
-<section id="מה-ההבדל-בין-צאט-לסוכן" class="slide level2">
-<h2>מה ההבדל בין צ’אט לסוכן?</h2>
+<section id="צאט-חיצוני-או-סוכן-פנימי" class="slide level2">
+<h2>צ’אט חיצוני או סוכן פנימי?</h2>
 <div class="cards big">
 <div class="card">
 <h3>
-צ’אט
+צ’אט חיצוני, בדפדפן
 </h3>
 <ul>
 <li>רואה רק מה שהדבקנו</li>
-<li>עונה בטקסט</li>
-<li>אנחנו מעתיקים את הקוד</li>
+<li><strong>יתרון:</strong> לא נוגע בקבצים שלנו</li>
+<li><strong>חיסרון:</strong> מעתיקים הלוך ושוב</li>
 </ul>
 </div>
 <div class="card ok">
 <h3>
-סוכן
+סוכן, בתוך <bdi>VS Code</bdi>
 </h3>
 <ul>
-<li>קורא את הקבצים בתיקייה</li>
+<li>קורא וכותב קבצים, ומריץ קוד</li>
+<li><strong>יתרון:</strong> מכיר את הפרויקט</li>
+<li><strong>חיסרון:</strong> קל לקבל קוד שלא הבנו</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="איך-מדברים-עם-הסוכן-ask-או-agent" class="slide level2">
+<h2>איך מדברים עם הסוכן: <bdi>Ask</bdi> או <bdi>Agent</bdi></h2>
+<div class="cards big">
+<div class="card">
+<h3>
+<bdi>Ask</bdi>
+</h3>
+<ul>
+<li>עונה על שאלות</li>
+<li>לא משנה קבצים</li>
+<li>„מה השורה הזו עושה?״</li>
+</ul>
+</div>
+<div class="card ok">
+<h3>
+<bdi>Agent</bdi>
+</h3>
+<ul>
 <li>כותב ומשנה קבצים</li>
-<li>מריץ פקודות בטרמינל</li>
+<li>מריץ קוד</li>
+<li>„תוסיף כותרת לגרף״</li>
 </ul>
 </div>
 </div>
 <p class="take big">
-לפני שהסוכן מתחיל: <bdi>commit</bdi>. כך תמיד יש לאן לחזור
+בוחרים בתפריט שליד תיבת הצ’אט של <bdi>Copilot</bdi>
 </p>
 </section>
-<section id="בקשה-טובה-היא-קטנה-וברורה" class="slide level2">
-<h2>בקשה טובה היא קטנה וברורה</h2>
+<section id="איך-מדברים-עם-הסוכן-תיוג" class="slide level2">
+<h2>איך מדברים עם הסוכן: תיוג</h2>
+<div class="nbox big">
+<p>מתייגים כדי שהסוכן ידע על איזה קוד מדברים:</p>
+<ul>
+<li><strong>קובץ:</strong> מקלידים <code>#</code> ואת שם הקובץ, למשל <code>#first.R</code></li>
+<li><strong>שורות:</strong> מסמנים, לחיצה ימנית, <bdi>Add Selection to Chat</bdi></li>
+</ul>
+</div>
+</section>
+<section id="מה-זה-קובץ-markdown" class="slide level2">
+<h2>מה זה קובץ <bdi>Markdown</bdi>?</h2>
+<div class="nbox big">
+<ul>
+<li>קובץ טקסט רגיל, עם סיומת <code>.md</code></li>
+<li>סימנים פשוטים קובעים את העיצוב</li>
+<li><code>README.md</code> משבוע 9 הוא קובץ כזה</li>
+</ul>
+</div>
+</section>
+<section id="כך-כותבים-markdown" class="slide level2">
+<h2>כך כותבים <bdi>Markdown</bdi></h2>
 <div class="vs big">
-<div class="bad">
+<div class="good">
 <p class="lbl">
-קשה לבדוק
+מה כותבים
 </p>
-<pre class="text"><code>Analyze the titanic data</code></pre>
+<pre class="text"><code># My notes
+## What I learned
+- R
+- Python
+
+This is **important**.</code></pre>
 </div>
 <div class="good">
 <p class="lbl">
-קל לבדוק
+מה רואים
 </p>
-<pre class="text"><code>In analysis.R, print
-the mean of Fare
-for each Pclass.
-Nothing else.</code></pre>
-</div>
-</div>
-<p class="take big">
-באיזה קובץ, מה לעשות, ומתי לעצור
+<div class="mdview" dir="ltr">
+<p class="h1">
+My notes
 </p>
-</section>
-<section id="הקשר-מה-הסוכן-יודע-עכשיו" class="slide level2">
-<h2>הקשר: מה הסוכן יודע עכשיו</h2>
-<div class="flow f3 ctx">
-<div class="step">
-<b>השיחה</b>ההודעות שכתבנו מאז שפתחנו אותה
-</div>
-<div class="step">
-<b>הקבצים</b>מה שהסוכן קרא, או שצירפנו עם <code>#</code>
-</div>
-<div class="step">
-<b>ההנחיות</b>הקובץ <code>AGENTS.md</code>
-</div>
-</div>
-<p class="take big">
-שיחה חדשה שוכחת את השיחה הקודמת, אבל מקבלת שוב את <code>AGENTS.md</code>. משימה חדשה = שיחה חדשה
+<p class="h2">
+What I learned
 </p>
-</section>
-<section id="agents.md-ההנחיות-הקבועות" class="slide level2">
-<h2><bdi>AGENTS.md</bdi>: ההנחיות הקבועות</h2>
-<div class="board big">
-<pre class="text"><code># Instructions for the agent
-- Write simple code, for students who are just starting.
-- Use only the commands in the list below.
-  If a command is missing, stop and ask me.
-- Do only the step I asked for.
-- Never change titanic.csv.
-
-## Commands I know in R
-...</code></pre>
-<p class="bnote">
-את הרשימה מורידים מעמוד „רשימת פקודות״ באתר ומדביקים בסוף הקובץ
-</p>
-</div>
-<p class="take big">
-ההנחיות מכוונות את הסוכן, אבל לא חוסמות אותו. לכן תמיד בודקים
-</p>
-</section>
-<section id="הרשאות-מה-מותר-לסוכן" class="slide level2">
-<h2>הרשאות: מה מותר לסוכן</h2>
-<div class="cards big">
-<div class="card ok">
-<h3>
-<bdi>Allow Once</bdi>
-</h3>
-<p>קראתי את הפקודה, ואני מבין/ה מה היא עושה.</p>
 <p>
-<code>Rscript analysis.R</code>
+• R
 </p>
-</div>
-<div class="card warn">
-<h3>
-<bdi>Skip</bdi>
-</h3>
-<p>לא ברור לי, או שהפקודה מוחקת משהו.</p>
 <p>
-<code>rm titanic.csv</code>
+• Python
 </p>
+<p>
+This is <b>important</b>.
+</p>
+</div>
 </div>
 </div>
 <p class="take big">
-בקורס עובדים תמיד ב-<bdi>Manual permissions</bdi>, ולא נותנים לסוכן מידע מזהה על נבדקים
+כדי לראות את הקובץ מעוצב: <bdi>Ctrl+Shift+V</bdi>, וב-<bdi>Mac</bdi>: <bdi>Cmd+Shift+V</bdi>
 </p>
 </section>
-<section id="סבב-העבודה" class="slide level2">
-<h2>סבב העבודה</h2>
-<div class="flow roomy">
-<div class="step">
-<span class="num">1</span><b>מבקשים</b>צעד אחד קטן
-</div>
-<div class="step">
-<span class="num">2</span><b>קוראים</b>האם כל פקודה נמצאת ברשימה?
-</div>
-<div class="step">
-<span class="num">3</span><b>מריצים</b>בעצמנו, ובודקים שהתוצאה הגיונית
-</div>
-<div class="step res">
-<span class="num">4</span><b><bdi>commit</bdi></b>ורק אז הצעד הבא
-</div>
+<section id="למה-סוכנים-משתמשים-ב-markdown" class="slide level2">
+<h2>למה סוכנים משתמשים ב-<bdi>Markdown</bdi>?</h2>
+<div class="nbox big">
+<ul>
+<li><strong>טקסט פשוט:</strong> המודל קורא וכותב טקסט</li>
+<li><strong>סדר:</strong> כותרות ורשימות מראות מה שייך למה</li>
+<li><strong>לכולם:</strong> גם אנחנו וגם הסוכן קוראים את אותו קובץ</li>
+<li><strong><bdi>Git</bdi>:</strong> רואים בדיוק איזו שורה השתנתה</li>
+</ul>
 </div>
 <p class="take big">
-קוד יכול לרוץ בלי שגיאה ועדיין לחשב דבר לא נכון
+לכן גם ההנחיות לסוכן כתובות ב-<bdi>Markdown</bdi>
 </p>
 </section>
-<section id="שתי-שפות-בדיקה-אחת" class="slide level2">
-<h2>שתי שפות, בדיקה אחת</h2>
-<div class="board big">
-<div class="duo">
-<div class="r">
-<p class="lang">
-R
-</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df_summary <span class="ot">=</span> df <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Pclass) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_fare =</span> <span class="fu">mean</span>(Fare))</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(df_summary)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1   84.2</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2   20.7</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 3   13.7</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="הקובץ-agents.md" class="slide level2">
+<h2>הקובץ <bdi>AGENTS.md</bdi></h2>
+<div class="nbox big">
+<ul>
+<li><strong>איפה:</strong> ישירות בתיקיית הפרויקט, בדיוק בשם הזה</li>
+<li><strong>מה יש בו:</strong> מי אנחנו, איך לעבוד איתנו, ואילו פקודות למדנו</li>
+<li><strong>מה הוא עושה:</strong> הסוכן קורא אותו בתחילת כל שיחה</li>
+</ul>
 </div>
-<div class="py">
-<p class="lang">
-Python
+<p class="take big">
+קובץ מוכן מחכה לכם להורדה באתר הקורס
 </p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.groupby(<span class="st">"Pclass"</span>)[<span class="st">"Fare"</span>].mean())</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1   84.154687</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2   20.662183</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 3   13.675550</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="משנים-את-agents.md-ורואים-מה-קורה" class="slide level2">
+<h2>משנים את <bdi>AGENTS.md</bdi>, ורואים מה קורה</h2>
+<div class="nbox big">
+<ol type="1">
+<li>מוסיפים שורה לקובץ ושומרים:</li>
+</ol>
+<pre class="text"><code>- Start every answer with the words: Hello, Dana!</code></pre>
+<ol start="2" type="1">
+<li>פותחים שיחה חדשה (<bdi>New Chat</bdi>)</li>
+<li>שואלים משהו. האם הסוכן אמר שלום?</li>
+</ol>
 </div>
-</div>
-<p class="bnote">
-אותה בקשה לסוכן בשתי השפות · אחרי עיגול, המספרים צריכים להיות זהים
-</p>
+</section>
+<section id="commit-ו-push-דרך-הסוכן" class="slide level2">
+<h2><bdi>commit</bdi> ו-<bdi>push</bdi> דרך הסוכן</h2>
+<div class="nbox big">
+<ol type="1">
+<li>מריצים את הקוד ובודקים שהוא עובד</li>
+<li>מבקשים מהסוכן (<bdi>Agent</bdi>):</li>
+</ol>
+<pre class="text"><code>Commit these changes with a short message,
+and push to GitHub.</code></pre>
+<ol start="3" type="1">
+<li>בודקים באתר <bdi>GitHub</bdi> שהשינוי הגיע</li>
+</ol>
 </div>
 </section>
 <section id="מטלה-שבועית" class="slide level2">
 <h2>מטלה שבועית</h2>
 <div class="hwbox big">
 <p><strong>המטלה השבועית (שבוע 10)</strong> — שני מאגרים: קודם <code>titanic-agent-r</code>, ואחריו <code>titanic-agent-py</code>.</p>
+<p>הסוכן כותב שלושה קבצים שרצים אחד אחרי השני:</p>
 <ol type="1">
-<li>כותבים <code>AGENTS.md</code>: ארבעה כללים ורשימת הפקודות.</li>
-<li>הסוכן כותב בשלושה צעדים: טעינה, ממוצע <code>Fare</code> לכל מחלקה, גרף.</li>
-<li>אחרי כל צעד: קוראים, מריצים ועושים <bdi>commit</bdi>.</li>
-<li>כותבים <code>README.md</code> בעצמנו, בלי הסוכן.</li>
+<li><code>1_filter</code> שומר את <code>third_class.csv</code></li>
+<li><code>2_summary</code> שומר את <code>survival.csv</code></li>
+<li><code>3_plot</code> שומר את <code>survival.png</code></li>
 </ol>
 <p class="due">
 להגשה עד יום ראשון, <bdi>3.1.2027</bdi>, בשעה <bdi>12:00</bdi>

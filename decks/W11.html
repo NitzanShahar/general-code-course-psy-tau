@@ -394,234 +394,162 @@
   <div class="title-rule"></div>
   <p class="author">פרופ׳ ניצן שחר · יסודות התכנות במדע אמפירי · תשפ״ז</p>
 </section>
-<section id="vibe-coding-בצורה-אחראית" class="slide level2">
-<h2>vibe coding, בצורה אחראית</h2>
-<div class="nbox">
+<section id="מהנחיה-לקוד-בדוק" class="slide level2">
+<h2>מהנחיה לקוד בדוק</h2>
+<div class="nbox big">
 <p class="nh">
 שבוע 11 · חומר הלימוד
 </p>
-<p>בשבועיים האחרונים של החומר נלמד לעבוד עם כלי בינה מלאכותית שכותבים קוד — vibe coding. בעבודה האמיתית שלכם במחקר תשתמשו בכלים כאלה, ועכשיו, כשאתם יודעים לקרוא ולכתוב קוד בעצמכם, אפשר ללמוד לעבוד איתם נכון.</p>
-<p>השבוע: איך מודל שפה מייצר קוד, מצ’אט לסוכן (Cursor), מפרט לפני קוד, צעדים קטנים, הנחיות קבועות לפרויקט, traceback ושורש הבעיה, ובדיקה של כל קוד לפני שסומכים עליו.</p>
-<p>השבוע, ובשבוע הבא, המטלה נעשית עם AI — בכוונה. מה שנבדק הוא העבודה שלכם איתו: המפרט, הצעדים והבדיקה.</p>
+<p>בשבוע 10 הסוכן כתב לנו קוד. השבוע לומדים מתי אפשר לסמוך עליו.</p>
+<p>כותבים מפרט, מבינים שגיאות, ותופסים טעויות שקטות.</p>
+<p>אין פקודות חדשות ב-<bdi>R</bdi> או בפייתון.</p>
 </div>
 </section>
-<section id="מה-זה-vibe-coding" class="slide level2">
-<h2>מה זה vibe coding</h2>
-<div class="cards">
+<section id="למה-הסוכן-נשמע-בטוח-גם-כשהוא-טועה" class="slide level2">
+<h2>למה הסוכן נשמע בטוח גם כשהוא טועה?</h2>
+<div class="nbox big">
+<p>מודל שפה כותב את ההמשך <strong>הסביר</strong> ביותר.</p>
+<p>קוד סביר הוא לא תמיד קוד <strong>נכון</strong>.</p>
+<p>לפעמים הוא ממציא פקודה שלא קיימת. לזה קוראים <strong>הזיה</strong>.</p>
+</div>
+<p class="take big">
+הביטחון של הסוכן הוא לא הוכחה. רק בדיקה היא הוכחה
+</p>
+</section>
+<section id="מפרט-מחליטים-לפני-שמבקשים" class="slide level2">
+<h2>מפרט: מחליטים לפני שמבקשים</h2>
+<div class="board big">
+<pre class="text"><code>Input:       titanic.csv, one row per passenger
+Columns:     Sex, Fare
+Rules:       use all the passengers
+Output:      print the mean Fare for each Sex
+Constraints: use only the commands in AGENTS.md;
+             do not change titanic.csv</code></pre>
+<p class="bnote">
+שומרים בקובץ <code>spec.txt</code> ומבקשים: <bdi>Read spec.txt. Is anything unclear?</bdi>
+</p>
+</div>
+<p class="take big">
+מה שלא כתבנו במפרט, הסוכן מנחש
+</p>
+</section>
+<section id="שני-סוגי-טעויות" class="slide level2">
+<h2>שני סוגי טעויות</h2>
+<div class="cards big">
 <div class="card ok">
 <h3>
-מה הוא נותן
+טעות שעוצרת
 </h3>
 <ul>
-<li>מתארים במילים מה הקוד צריך לעשות, והמודל כותב</li>
-<li>מהירות במשימות שגרתיות: קריאת קבצים, ניקוי, גרפים</li>
-<li>היכרות עם פונקציות וחבילות שלא הכרנו</li>
+<li>הקוד נעצר</li>
+<li>יש הודעת שגיאה</li>
+<li>קל לגלות אותה</li>
 </ul>
 </div>
 <div class="card warn">
 <h3>
-מה המחיר
+טעות שקטה
 </h3>
 <ul>
-<li>קוד שרץ בלי שגיאה — ומחשב דבר לא נכון</li>
-<li>נבדקים שנמחקים בשקט, ערכים חסרים שמטופלים לא נכון</li>
-<li>המודל לא מריץ את הקוד בראש: הוא מייצר קוד שנראה סביר</li>
+<li>הקוד רץ עד הסוף</li>
+<li>אין הודעת שגיאה</li>
+<li>התוצאה לא נכונה</li>
 </ul>
 </div>
 </div>
-<p class="take">
-Human-in-the-Loop: הבינה המלאכותית היא עוזרת, ואתם האחראים. כל שורה נקראת ונבדקת לפני שסומכים עליה
-</p>
 </section>
-<section id="מצאט-לסוכן" class="slide level2">
-<h2>מצ’אט לסוכן</h2>
-<div class="tb">
-<div class="tbox">
-<p class="th">
-שלוש רמות עבודה
-</p>
-<p>
-<b>צ’אט</b> — מעתיקים קוד לחלון ובחזרה; המודל לא רואה את הקבצים
-</p>
-<p>
-<b>השלמה אוטומטית</b> — הצעה להמשך השורה בעורך, מאשרים ב-Tab
-</p>
-<p>
-<b>סוכן</b> — קורא קבצים, עורך אותם ומריץ פקודות בעצמו
-</p>
-<p>
-Cursor: עורך שבנוי על VS Code, עם סוכן מובנה
-</p>
-</div>
-<div class="board">
-<p class="lang">
-AGENTS.md · הנחיות קבועות לפרויקט
-</p>
-<pre class="text"><code>This is a psychology research project.
-Analysis in Python with pandas and matplotlib.
-Never modify or delete files in the data folder.
-Use full, readable variable names in English.
-Use #### TITLE #### headers, as in the course.
-Make one small change at a time and explain it.</code></pre>
-</div>
-</div>
-</section>
-<section id="הנחיה-טובה-מפרט-spec" class="slide level2">
-<h2>הנחיה טובה = מפרט (spec)</h2>
-<div class="vs">
-<div class="bad">
-<p class="lbl">
-הנחיה עמומה
-</p>
-<pre class="text"><code>Clean my data and make a plot.</code></pre>
-</div>
-<div class="good">
-<p class="lbl">
-מפרט: קלט · מבנה · כללים · פלט · אילוצים
-</p>
-<pre class="text"><code>Input: data/stroop.csv, one row per trial
-Columns: id (integer), condition
-  (congruent / incongruent), rt (ms)
-Rules: drop trials with rt &lt; 200 or rt &gt; 2000
-Output: mean rt per participant and
-  condition; a plot of the condition means
-Constraints: R with dplyr and ggplot2;
-  do not change the raw file</code></pre>
-</div>
-</div>
-<p class="take">
-ומתקדמים בצעדים קטנים: בקשה קצרה ← קריאת ה-diff ← אישור ← הרצה ← בדיקה ← commit, ורק אז הצעד הבא
-</p>
-</section>
-<section id="כשהקוד-נופל-traceback" class="slide level2">
-<h2>כשהקוד נופל: traceback</h2>
-<div class="tb duo-tb">
-<div class="tbox">
-<p class="th">
-לקרוא את הודעת השגיאה
-</p>
-<p>
-השורה האחרונה: סוג השגיאה וההודעה
-</p>
-<p>
-השורות שמעליה: איפה זה קרה
-</p>
-<p>
-לסוכן נותנים את ההודעה המלאה — לא „זה לא עובד״
-</p>
-<p>
-מבקשים להסביר את שורש הבעיה, לפני שמשנים קוד
-</p>
-</div>
-<div class="board">
+<section id="אותה-טעות-שתי-תגובות" class="slide level2">
+<h2>אותה טעות, שתי תגובות</h2>
+<div class="board big">
 <div class="duo">
 <div class="r">
 <p class="lang">
 R
 </p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">'stroop.csv'</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(df<span class="sc">$</span>RT)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p class="out">
-NA · Warning: argument is not numeric or logical
-</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">"titanic.csv"</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">mean</span>(df<span class="sc">$</span>age))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># NA</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Warning message: ...</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="py">
 <p class="lang">
 Python
 </p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'stroop.csv'</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'RT'</span>].mean()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p class="out">
-KeyError: ‘RT’
-</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"titanic.csv"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"age"</span>].mean())</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># KeyError: 'age'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <p class="bnote">
-שורש הבעיה: העמודה נקראת rt, לא RT. ב-R זו טעות „שקטה״ — רק אזהרה, והתוצאה NA
+שורש הבעיה: העמודה נקראת <code>Age</code>, לא <code>age</code>
 </p>
 </div>
-</div>
+<p class="take big">
+מדביקים לסוכן את ההודעה המלאה, ומבקשים הסבר לפני תיקון
+</p>
 </section>
-<section id="לבדוק-קוד-שכתב-מודל" class="slide level2">
-<h2>לבדוק קוד שכתב מודל</h2>
-<div class="tb duo-tb">
-<div class="tbox">
-<p class="th">
-לבדוק לפני שסומכים
-</p>
-<p>
-להריץ, ולקרוא כל שורה: האם אני מבין מה היא עושה?
-</p>
-<p>
-הזיות: פונקציה או ארגומנט שלא קיימים — בודקים בתיעוד
-</p>
-<p>
-לבדוק על נתונים זעירים שאני יודע את התשובה שלהם
-</p>
-<p>
-„רץ בלי שגיאות״ ≠ „נכון״
-</p>
-</div>
-<div class="board">
+<section id="טעות-שקטה-כמה-נוסעים-הוסרו" class="slide level2">
+<h2>טעות שקטה: כמה נוסעים הוסרו?</h2>
+<div class="board big">
 <div class="duo">
 <div class="r">
 <p class="lang">
 R
 </p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="do">#### CHECK THE AI'S CODE ####</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. A tiny example I can solve</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>rt <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">400</span>, <span class="dv">600</span>, <span class="cn">NA</span>)</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(rt)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(rt, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Did the filter do what I asked?</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(df)</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(df_clean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p class="out">
-NA · 500
-</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df_clean <span class="ot">=</span> <span class="fu">na.omit</span>(df)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">nrow</span>(df) <span class="sc">-</span> <span class="fu">nrow</span>(df_clean))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 177</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="py">
 <p class="lang">
 Python
 </p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#### CHECK THE AI'S CODE ####</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. A tiny example I can solve</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>rt <span class="op">=</span> pd.Series([<span class="dv">400</span>, <span class="dv">600</span>, np.nan])</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>rt.mean()</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>np.mean(rt.to_numpy())</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Did the filter do what I asked?</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(df)</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="bu">len</span>(df_clean)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p class="out">
-500.0 · nan
-</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df_clean <span class="op">=</span> df.dropna()</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(df) <span class="op">-</span> <span class="bu">len</span>(df_clean))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 708</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
 <p class="bnote">
-אותה שאלה, תשובות שונות: מודל שמתרגם קוד בין השפות עלול „להעלים״ ערכים חסרים בשקט
+בפייתון גם תא ריק ב-<code>Cabin</code> נחשב חסר · התיקון: <code>df.dropna(subset=["Age"])</code>
 </p>
 </div>
+<p class="take big">
+אחרי כל סינון מדפיסים כמה שורות הוסרו
+</p>
+</section>
+<section id="שלוש-בדיקות" class="slide level2">
+<h2>שלוש בדיקות</h2>
+<div class="flow f3 ctx">
+<div class="step">
+<b>כמה הוסרו?</b>האם המספר הגיוני?
 </div>
+<div class="step">
+<b>קובץ זעיר</b>שש שורות, ותשובה שחישבנו ביד
+</div>
+<div class="step">
+<b>שפה שנייה</b>האם <bdi>R</bdi> ופייתון מסכימים?
+</div>
+</div>
+<p class="take big">
+את התשובה הנכונה מחשבים בעצמנו, ולא מבקשים מהסוכן
+</p>
 </section>
 <section id="מטלה-שבועית" class="slide level2">
 <h2>מטלה שבועית</h2>
-<div class="hwbox">
-<p><strong>המטלה השבועית (שבוע 11)</strong> — עם AI, על heart.csv משבוע 10. נבדקים המפרט, הצעדים והבדיקה.</p>
-<p><strong>חלק א – בלי AI:</strong> מפרט בחמשת החלקים (כפילויות; לכל target ו-sex: מספר נבדקים, גיל וכולסטרול ממוצעים; גרף עמודות), וטבלת בדיקה זעירה עם שורה כפולה וערך חסר — והתוצאה הצפויה, מחושבת ביד.</p>
-<p><strong>חלק ב – עם AI:</strong> צעד אחר צעד: טעינה, כפילויות, טבלה מסכמת, גרף; הרצה ובדיקה אחרי כל צעד; ההנחיות נשמרות להגשה. <strong>חלק ג:</strong> הרצה על הטבלה הזעירה והשוואה; הטיפול בערך החסר; הערה במילים שלכם מעל כל שורה; פונקציה אחת שנבדקה בתיעוד.</p>
-<p><strong>חלק ד:</strong> chol ← Chol, ההודעה המלאה, ושורש הבעיה במילים שלכם. <strong>בונוס:</strong> קובץ הנחיות קבוע לפרויקט.</p>
-<p><strong>שפה:</strong> R או פייתון · <strong>הגשה:</strong> PDF עם המפרט, ההנחיות, הקוד וההערות.</p>
+<div class="hwbox big">
+<p><strong>המטלה השבועית (שבוע 11)</strong> — שני מאגרים: קודם <code>titanic-spec-r</code>, ואחריו <code>titanic-spec-py</code>.</p>
+<ol type="1">
+<li>כותבים <code>spec.txt</code> בעצמנו: גיל ממוצע לפי <code>Survived</code>.</li>
+<li>הסוכן כותב את הקוד לפי המפרט, צעד אחר צעד.</li>
+<li>בודקים על <code>tiny.csv</code>, ומשווים בין השפות.</li>
+<li>כותבים <code>README.md</code> בעצמנו, בלי הסוכן.</li>
+</ol>
 <p class="due">
-להגשה עד יום ראשון, 10.1.2027, בשעה 12:00
+להגשה עד יום ראשון, <bdi>10.1.2027</bdi>, בשעה <bdi>12:00</bdi>
 </p>
 </div>
 </section>

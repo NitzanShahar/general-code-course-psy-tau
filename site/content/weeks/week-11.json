@@ -1,6 +1,6 @@
 {
  "_הסבר": "תוכן שבוע 11. units: הספר הפנימי (r / py / code), מספר הפרק באותו ספר, והיחידות מתוכו (בשמן המדויק בספר). videos: סרטונים (book = הספר שאליו שייך הסרטון). hw.lines: שורות המטלה (\"1. \" ממוספר, \"- \" תבליט, שני רווחים לכל רמה). hw.files: קובצי נתונים (מזהי Notion, ראו files.json, או נתיב בריפו). solution: פתרון ב-sh (טרמינל), r ו-py — מוצג רק באתר המתרגלים.",
- "intro": "בשבועיים האחרונים של החומר נלמד לעבוד עם כלי בינה מלאכותית שכותבים קוד — vibe coding. בעבודה האמיתית שלכם במחקר תשתמשו בכלים כאלה, ועכשיו, כשאתם יודעים לקרוא ולכתוב קוד בעצמכם, אפשר ללמוד לעבוד איתם נכון.\n\nהשבוע נבין איך מודל שפה מייצר קוד ולמה הוא נשמע בטוח גם כשהוא טועה, נכיר את המעבר מצ'אט לסוכן (Cursor), ונלמד את הרגלי העבודה שהופכים את הכלי לעוזר אמין: לכתוב מפרט (spec) לפני שמבקשים קוד, להתקדם בצעדים קטנים, לתת לסוכן הנחיות קבועות לפרויקט, לקרוא traceback ולחפש את שורש הבעיה, ולבדוק כל קוד לפני שסומכים עליו.\n\nהשבוע, ובשבוע הבא, המטלה נעשית עם AI — בכוונה. מה שנבדק הוא לא הקוד שהמודל כתב, אלא העבודה שלכם איתו: המפרט, הצעדים והבדיקה.",
+ "intro": "בשבוע 10 התחלנו לעבוד עם סוכן. השבוע לומדים לסמוך על הקוד שלו רק אחרי שבדקנו אותו.\n\nנלמד ארבעה דברים: למה הסוכן נשמע בטוח גם כשהוא טועה, איך כותבים מפרט (spec) לפני שמבקשים קוד, איך מוצאים את שורש הבעיה כשיש שגיאה, ואיך תופסים טעות שקטה, כלומר קוד שרץ ונותן תוצאה לא נכונה.\n\nגם השבוע אין פקודות חדשות ב-R או בפייתון, והמטלה נעשית עם GitHub Copilot ב-VS Code.",
  "deck": {
   "title": "מצגת שבוע 11",
   "note": "9 שקפים · נפתחת בדפדפן",
@@ -12,12 +12,8 @@
    "book": "code",
    "ch": 7,
    "secs": [
-    "מה זה vibe coding",
     "איך מודל שפה כותב קוד",
-    "מצ'אט לסוכן: Cursor",
     "לכתוב מפרט לפני שמבקשים קוד",
-    "צעדים קטנים",
-    "הנחיות קבועות לפרויקט",
     "כשהקוד נופל: traceback ושורש הבעיה",
     "הזיות ובדיקת קוד"
    ]
@@ -25,55 +21,50 @@
  ],
  "hw": {
   "title": "המטלה השבועית (שבוע 11)",
-  "context": [
-   "השבוע המטלה נעשית בעזרת כלי AI: צ'אט (ChatGPT, Claude, Gemini) או סוכן ב-Cursor. המטרה היא לא שהמודל יפתור במקומכם, אלא לתרגל עבודה נכונה איתו: מפרט, צעדים קטנים, ובדיקה של כל שורה.",
-   "נחזור לקובץ מחלת הלב משבוע 10 (heart.csv): age (גיל), sex (מין, 0/1), restbps (לחץ דם במנוחה), chol (כולסטרול), bs (רמת סוכר בדם), maxhr (דופק מרבי), ו-target (אירוע לבבי, 0/1)."
-  ],
+  "context": [],
   "lines": [
-   "חלק א - מפרט ונתוני בדיקה (בלי AI)",
-   "1. כתבו מפרט (spec) למשימה הבאה, בחמשת החלקים שלמדנו — קלט, מבנה, כללים, פלט ואילוצים: לטעון את heart.csv, להסיר שורות כפולות (זהות בכל העמודות) ולדווח כמה הוסרו, ולחשב לכל צירוף של target ו-sex את מספר הנבדקים, את הגיל הממוצע ואת הכולסטרול הממוצע; ולבסוף גרף עמודות של הכולסטרול הממוצע לפי target ו-sex.",
-   "1. בנו בקוד טבלת בדיקה זעירה (6–8 שורות) עם אותן עמודות, שבה יש לפחות שורה כפולה אחת וערך חסר אחד ב-chol. חשבו ביד את התוצאה הצפויה לכל קבוצה, וכתבו אותה בהערה בקוד.",
-   "חלק ב - קוד בצעדים קטנים (עם AI)",
-   "1. תנו למודל את המפרט, ובקשו רק את הצעד הראשון: טעינת הקובץ והדפסה של המימדים ושל שמות העמודות. הריצו ובדקו.",
-   "1. המשיכו צעד אחר צעד: הסרת הכפילויות, הטבלה המסכמת, והגרף. אחרי כל צעד הריצו ובדקו לפני שממשיכים.",
-   "1. העתיקו לקובץ ההגשה את ההנחיות ששלחתם למודל, לפי הסדר.",
-   "חלק ג - בדיקה",
-   "1. הריצו את הקוד הסופי על טבלת הבדיקה הזעירה, והשוו לתוצאה שחישבתם ביד. אם משהו לא תואם — מצאו למה.",
-   "1. איך הקוד מטפל בערך החסר: האם הממוצע חושב בלעדיו, או שהתקבל NA / NaN? האם זה מה שכתבתם במפרט? כתבו את התשובה בהערה.",
-   "1. כתבו מעל כל שורה בקוד הסופי הערה במילים שלכם, שמסבירה מה היא עושה. שורה שאינכם מבינים — בדקו בתיעוד (?mean ב-R, help() בפייתון) לפני שאתם כותבים את ההערה.",
-   "1. בחרו פונקציה או ארגומנט אחד בקוד שלא הכרתם, ובדקו בתיעוד שהם קיימים ועושים מה שהמודל טען. כתבו מה מצאתם.",
-   "חלק ד - שגיאה ושורש הבעיה",
-   "1. שנו ביד את שם העמודה chol ל-Chol במקום אחד בקוד, והריצו. העתיקו את הודעת השגיאה המלאה (ב-R ייתכן שתקבלו רק אזהרה).",
-   "1. תנו למודל את ההודעה המלאה ובקשו ממנו להסביר את הסיבה, בלי לשנות קוד. כתבו בהערה במילים שלכם: מה שורש הבעיה, ולמה „תיקון״ שרק מעלים את ההודעה עלול להסתיר טעות?",
-   "בונוס (רשות):",
-   "1. כתבו קובץ הנחיות קבוע לפרויקט (AGENTS.md או Cursor Rules) עם 4–6 כללים בסגנון הקוד של הקורס, ובקשו מהסוכן לכתוב את הקוד מחדש לפיו. מה השתנה?"
+   "השבוע אתם כותבים את המפרט ובודקים, והסוכן כותב את הקוד. מגישים **שני מאגרים ציבוריים ב-GitHub** על `titanic.csv`: קודם R, ורק אחריו פייתון. השאלה: האם הגיל הממוצע (`Age`) שונה בין מי ששרדו למי שלא (`Survived`)?",
+   "חלק א - R",
+   "1. צרו תיקייה בשם `titanic-spec-r`, ובתוכה `titanic.csv`, `tiny.csv` (הקישורים בראש המטלה) וקובץ `AGENTS.md` מהמטלה של שבוע 10. הפכו אותה למאגר Git ועשו commit.",
+   "1. כתבו בעצמכם, בלי הסוכן, קובץ `spec.txt` בחמש השורות שלמדנו (Input, Columns, Rules, Output, Constraints). הסקריפט צריך להסיר את הנוסעים שהגיל שלהם חסר ולהדפיס כמה הוסרו; להדפיס את הגיל הממוצע לכל `Survived`; ולשמור boxplot של הגיל לפי `Survived` לקובץ `age_by_survival.png`.",
+   "1. בקשו מהסוכן לכתוב את `analysis.R` לפי `spec.txt`, צעד אחד בכל פעם. אחרי כל צעד קראו, הריצו ועשו commit.",
+   "1. בדקו על `tiny.csv`: חשבו ביד כמה שורות יוסרו ומה הממוצעים, החליפו בסקריפט את שם הקובץ ל-`tiny.csv`, הריצו והשוו. בסוף החזירו את השם ל-`titanic.csv`.",
+   "1. שנו פעם אחת בקוד את `Age` ל-`age` במקום שבו מסירים את הערכים החסרים, והריצו. בקשו מהסוכן להסביר את הסיבה בלי לשנות קוד, ואז תקנו בעצמכם.",
+   "1. כתבו בעצמכם `README.md` עם כותרת וארבע שורות: התשובה לשאלה; כמה נוסעים הוסרו, ומה יצא על `tiny.csv`; מה היה שורש הבעיה בסעיף 5; והסבר במילים שלכם לשורה אחת בקוד. עשו commit ופרסמו כמאגר ציבורי.",
+   "חלק ב - פייתון",
+   "1. חזרו על חלק א בתיקייה `titanic-spec-py`, עם אותם `spec.txt` ו-`AGENTS.md`, ועם `analysis.py`.",
+   "1. השוו לתוצאות של R: מספר הנוסעים שהוסרו והממוצעים צריכים להיות זהים (אחרי עיגול). אם הם שונים, מצאו למה. הוסיפו שורה על ההשוואה ל-`README.md` של פייתון.",
+   "1. מגישים כל קישור בכפתור ההגשה של השפה שלו, בתחתית המטלה: `github.com/<user-name>/titanic-spec-r` ו-`github.com/<user-name>/titanic-spec-py`."
   ],
   "files": [
-   "255dccfe-d059-80a0-9fdc-cdb2f147b5d9"
+   "2c9dccfe-d059-8085-b7f5-db6a1ef2c0b7",
+   "files/data/tiny.csv"
   ],
-  "submit": [
-   "שפה: אפשר להגיש ב-R או בפייתון, לבחירתכם.",
-   "כותרות הקוד: השתמשו בפורמט הכותרות של הקורס, וכתבו בתחילת הקובץ את שם הקורס, השבוע, מספר תעודת הזהות שלכם ושמכם.",
-   "פורמט ההגשה: קובץ PDF עם המפרט, ההנחיות ששלחתם למודל, הקוד הסופי עם ההערות שלכם, והתשובות. השבוע השימוש ב-AI הוא חלק מהמטלה; המפרט, הבדיקה וההערות — שלכם."
-  ],
+  "submit": [],
   "due": "יום ראשון, 10.1.2027, בשעה 12:00"
  },
  "solution": {
-  "r": [
+  "sh": [
    {
-    "text": "פתרון לדוגמה: כך נראה קוד סופי טוב אחרי העבודה עם המודל. בבדיקה חשובים בעיקר המפרט, טבלת הבדיקה עם התשובה שחושבה ביד, וההערות במילים של הסטודנט/ית."
+    "text": "הקוד של כל סטודנט ייצא מעט אחר. התוצאות הנכונות: 177 נוסעים הוסרו; הגיל הממוצע 30.63 למי שלא שרדו ו-28.34 לשורדים. על tiny.csv: שורה אחת הוסרה, והממוצעים 30 ו-20. הטעות הנפוצה בפייתון: dropna() בלי subset מסיר 708 נוסעים, כי גם Cabin חסר. על tiny.csv היא לא מתגלה, כי אין שם עמודות אחרות, ולכן חשובה ההשוואה ל-R. דוגמאות ל-spec.txt ול-README:"
    },
    {
-    "code": "# Foundations of programming for empirical science\n# Week 11\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n#### PART A: THE SPEC (written before asking the AI) ####\n\n# Input: heart.csv, one row per patient\n# Columns: age, sex (0/1), restbps, chol, bs, maxhr, target (0/1), all numbers\n# Rules: drop rows that are exact duplicates; means ignore missing values\n# Output: for each target and sex: n, mean age and mean chol; a bar plot of mean chol\n# Constraints: R with dplyr and ggplot2; = for assignment; do not change heart.csv\n\n\n#### PART A: A TINY FILE WITH A KNOWN ANSWER ####\n\n# 8 rows: rows 3 and 4 are duplicates, row 5 has a missing chol\ntiny = data.frame(age     = c(40, 50, 60, 60, 30, 70, 50, 40),\n                  sex     = c(1, 1, 0, 0, 1, 0, 1, 1),\n                  restbps = 120,\n                  chol    = c(200, 300, 250, 250, NA, 150, 100, 220),\n                  bs      = 1,\n                  maxhr   = 150,\n                  target  = c(0, 0, 1, 1, 1, 1, 0, 1))\n\n# Expected, by hand (7 rows after removing the duplicate):\n# target 0, sex 1: n = 3, mean age 46.7, mean chol 200\n# target 1, sex 0: n = 2, mean age 65,   mean chol 200\n# target 1, sex 1: n = 2, mean age 35,   mean chol 220 (the NA is ignored)\n\n\n#### PART B: THE ANALYSIS (with the AI, one step at a time) ####\n\nsummarise_heart = function(df) {\n  # remove rows that are identical in all columns, and report how many\n  n_before = nrow(df)\n  df = distinct(df)\n  print(paste('duplicates removed:', n_before - nrow(df)))\n\n  # one row per target x sex; na.rm = TRUE so a missing chol does not turn the mean into NA\n  df %>%\n    group_by(target, sex) %>%\n    summarise(n = n(),\n              mean_age = mean(age, na.rm = TRUE),\n              mean_chol = mean(chol, na.rm = TRUE),\n              .groups = 'drop')\n}\n\n\n#### PART C: CHECK ON THE TINY FILE ####\n\nprint(summarise_heart(tiny))\n# matches the answer by hand, including the group with the missing value\n\n\n#### PART B: RUN ON THE REAL DATA ####\n\ndf = read.csv('heart.csv')\nprint(dim(df))\nprint(names(df))\n\nsummary_table = summarise_heart(df)\nprint(summary_table)\n\np = ggplot(summary_table, aes(x = factor(target), y = mean_chol, fill = factor(sex))) +\n  geom_col(position = 'dodge') +\n  labs(x = 'target (heart event: 0 = no, 1 = yes)', y = 'mean cholesterol', fill = 'sex',\n       title = 'Mean cholesterol by heart event and sex')\nprint(p)\n\n\n#### PART D: THE ERROR AND ITS ROOT CAUSE ####\n\n# With Chol instead of chol inside summarise():\n#   Error in `summarise()`: ... object 'Chol' not found\n# Root cause: there is no column Chol, R is case sensitive. Outside dplyr the same\n# typo is silent: mean(df$Chol) gives NA with a warning, not an error.\n# A \"fix\" that only makes the message go away (for example deleting the line)\n# would hide that the cholesterol mean is missing from the output.\n"
+    "code": "Input: titanic.csv, one row per passenger\nColumns: Survived (0 = no, 1 = yes), Age (years, some values are missing)\nRules: remove only the passengers whose Age is missing; print how many were removed\nOutput: print the mean Age for each Survived; save a boxplot of Age by Survived to age_by_survival.png\nConstraints: use only the commands in AGENTS.md; do not change titanic.csv\n"
+   },
+   {
+    "code": "# titanic-spec-r\n- Survivors were slightly younger: a mean age of 28.3, compared with 30.6 among those who did not survive.\n- 177 passengers with a missing age were removed. On tiny.csv one row was removed and the means were 30 and 20, as I calculated by hand.\n- The root cause of the error: there is no column called age. R and Python distinguish between age and Age.\n- filter(!is.na(Age)) keeps only the rows in which the age is not missing.\n"
+   }
+  ],
+  "r": [
+   {
+    "code": "# Foundations of programming for empirical science\n# Week 11\n# assignment by < First Name > < Last Name >, id < 123456789 >\n# written with GitHub Copilot, from spec.txt\n\nlibrary(dplyr)\nlibrary(ggplot2)\n\n\n#### STEP 1: LOAD AND CLEAN ####\n\n# Load the data (for the test, change the file name to tiny.csv)\ndf = read.csv(\"titanic.csv\")\n\n# Remove passengers with a missing age, and print how many were removed\ndf_clean = df |> filter(!is.na(Age))\nprint(nrow(df) - nrow(df_clean))\n\n\n#### STEP 2: DESCRIBE ####\n\n# Mean age of each group (0 = died, 1 = survived)\ndf_summary = df_clean |>\n  group_by(Survived) |>\n  summarise(mean_age = mean(Age))\nprint(df_summary)\n\n\n#### STEP 3: PLOT ####\n\n# Boxplot of age in each group, saved to a file\np = ggplot(df_clean, aes(x = factor(Survived), y = Age)) +\n  geom_boxplot() +\n  labs(title = \"Age by survival\", x = \"Survived\", y = \"Age\")\nggsave(\"age_by_survival.png\", plot = p, width = 6, height = 4)\n"
    }
   ],
   "py": [
    {
-    "text": "פתרון לדוגמה: כך נראה קוד סופי טוב אחרי העבודה עם המודל. בבדיקה חשובים בעיקר המפרט, טבלת הבדיקה עם התשובה שחושבה ביד, וההערות במילים של הסטודנט/ית."
-   },
-   {
-    "code": "# Foundations of programming for empirical science\n# Week 11\n# assignment by < First Name > < Last Name >, id < 123456789 >\n\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n\n#### PART A: THE SPEC (written before asking the AI) ####\n\n# Input: heart.csv, one row per patient\n# Columns: age, sex (0/1), restbps, chol, bs, maxhr, target (0/1), all numbers\n# Rules: drop rows that are exact duplicates; means ignore missing values\n# Output: for each target and sex: n, mean age and mean chol; a bar plot of mean chol\n# Constraints: Python with pandas and matplotlib; do not change heart.csv\n\n\n#### PART A: A TINY FILE WITH A KNOWN ANSWER ####\n\n# 8 rows: rows 3 and 4 are duplicates, row 5 has a missing chol\ntiny = pd.DataFrame({'age':     [40, 50, 60, 60, 30, 70, 50, 40],\n                     'sex':     [1, 1, 0, 0, 1, 0, 1, 1],\n                     'restbps': 120,\n                     'chol':    [200, 300, 250, 250, np.nan, 150, 100, 220],\n                     'bs':      1,\n                     'maxhr':   150,\n                     'target':  [0, 0, 1, 1, 1, 1, 0, 1]})\n\n# Expected, by hand (7 rows after removing the duplicate):\n# target 0, sex 1: n = 3, mean age 46.7, mean chol 200\n# target 1, sex 0: n = 2, mean age 65,   mean chol 200\n# target 1, sex 1: n = 2, mean age 35,   mean chol 220 (the NaN is ignored)\n\n\n#### PART B: THE ANALYSIS (with the AI, one step at a time) ####\n\ndef summarise_heart(df):\n    # remove rows that are identical in all columns, and report how many\n    n_before = len(df)\n    df = df.drop_duplicates()\n    print('duplicates removed:', n_before - len(df))\n\n    # one row per target x sex; pandas' mean() skips NaN by default\n    return (df.groupby(['target', 'sex'])\n              .agg(n=('age', 'size'), mean_age=('age', 'mean'), mean_chol=('chol', 'mean'))\n              .reset_index())\n\n\n#### PART C: CHECK ON THE TINY FILE ####\n\nprint(summarise_heart(tiny).round(1))\n# matches the answer by hand, including the group with the missing value\n# note: 'size' counts rows; 'count' would skip the NaN and give n = 1 for chol\n\n\n#### PART B: RUN ON THE REAL DATA ####\n\ndf = pd.read_csv('heart.csv')\nprint(df.shape)\nprint(list(df.columns))\n\nsummary_table = summarise_heart(df)\nprint(summary_table.round(1))\n\ntable = summary_table.pivot(index='target', columns='sex', values='mean_chol')\ntable.plot(kind='bar')\nplt.xlabel('target (heart event: 0 = no, 1 = yes)')\nplt.ylabel('mean cholesterol')\nplt.title('Mean cholesterol by heart event and sex')\nplt.legend(title='sex')\nplt.savefig('week11_chol.png')\n\n\n#### PART D: THE ERROR AND ITS ROOT CAUSE ####\n\n# With 'Chol' instead of 'chol' in agg():\n#   KeyError: \"Label(s) ['Chol'] do not exist\"\n# Root cause: there is no column Chol, column names are case sensitive.\n# A \"fix\" that only makes the message go away (for example deleting mean_chol)\n# would hide that the cholesterol mean is missing from the output.\n"
+    "code": "# Foundations of programming for empirical science\n# Week 11\n# assignment by < First Name > < Last Name >, id < 123456789 >\n# written with GitHub Copilot, from spec.txt\n\nimport pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n\n#### STEP 1: LOAD AND CLEAN ####\n\n# Load the data (for the test, change the file name to tiny.csv)\ndf = pd.read_csv(\"titanic.csv\")\n\n# Remove passengers with a missing age, and print how many were removed\ndf_clean = df.dropna(subset=[\"Age\"])\nprint(len(df) - len(df_clean))\n\n\n#### STEP 2: DESCRIBE ####\n\n# Mean age of each group (0 = died, 1 = survived)\nprint(df_clean.groupby(\"Survived\")[\"Age\"].mean())\n\n\n#### STEP 3: PLOT ####\n\n# Boxplot of age in each group, saved to a file\nsns.boxplot(data=df_clean, x=\"Survived\", y=\"Age\")\nplt.title(\"Age by survival\")\nplt.xlabel(\"Survived\")\nplt.ylabel(\"Age\")\nplt.savefig(\"age_by_survival.png\", dpi=300)\n"
    }
   ]
- }
+ },
+ "os_choice": true
 }

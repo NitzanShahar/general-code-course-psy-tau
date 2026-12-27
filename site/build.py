@@ -759,22 +759,22 @@ def commands_page(depth=0):
             f'<div class="bchips"><a class="bchip b-r" href="#cmd-r"><span class="btag">R</span><span>R</span></a>'
             f'<a class="bchip b-py" href="#cmd-py"><span class="btag">Py</span><span>פייתון</span></a></div></section>')
     up = "../" * depth
-    hero = hero.replace("</section>", f'<p class="intro">להורדה, כדי להדביק ב-AGENTS.md: <a href="{up}files/commands/commands_r.md" download>commands_r.md</a> · '
-                        f'<a href="{up}files/commands/commands_py.md" download>commands_py.md</a></p></section>')
+    hero = hero.replace("</section>", f'<p class="intro">הרשימה כלולה בקובץ ההנחיות לסוכן, להורדה: <a href="{up}files/commands/AGENTS.md" download>AGENTS.md</a></p></section>')
     return f'<style>{COMMANDS_CSS}</style><div class="layout one"><main class="card">{hero}{"".join(secs)}</main></div>'
 
 
-def write_command_files():
-    """files/commands/commands_<lang>.md: the same lists as plain text, for the students' AGENTS.md (week 10)."""
+def write_agents_file():
+    """files/commands/AGENTS.md, ready for download (week 10): who the students are (content/agents_intro.md) and the command lists."""
     c = json.loads((SRC / "content" / "commands.json").read_text(encoding="utf-8"))
+    out = [(SRC / "content" / "agents_intro.md").read_text(encoding="utf-8").strip()]
     for k, name in (("r", "R"), ("py", "Python")):
-        out = [f"## Commands I know in {name} (weeks 1-{c['upto']})", "All the arguments of these commands are allowed."]
+        out += ["", f"## Commands I know in {name} (weeks 1-{c['upto']})", "All the arguments of these commands are allowed."]
         for g in c["lists"][k]:
             if g["pkg"] == "Colab":  # these run only in a Colab cell, not in a script
                 continue
-            pkg = re.sub(r"\s*\([֐-׿ ]+\)", "", g["pkg"])
+            pkg = re.sub(r"\s*\([\u0590-\u05ff ]+\)", "", g["pkg"])
             out += ["", f"### {pkg}"] + ([f"`{g['load']}`", ""] if g.get("load") else []) + [", ".join(f"`{x}`" for x in g["cmds"])]
-        write(f"files/commands/commands_{k}.md", "\n".join(out) + "\n")
+    write("files/commands/AGENTS.md", "\n".join(out) + "\n")
 
 
 PLAYER_JS = """// the site's player: a local video, no download button, no right-click menu (makes saving harder, not impossible)
@@ -857,7 +857,7 @@ def main():
             if f.exists():
                 f.unlink()
 
-    write_command_files()
+    write_agents_file()
     print("staff site:")
     build_site(f"{staff}/", True, sorted(weeks), weeks, book)
     print("public site:")

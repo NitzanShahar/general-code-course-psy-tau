@@ -3,205 +3,151 @@ title: "עבודה עם AI א: מהנחיה לקוד בדוק"
 course-week: "שבוע 11"
 ---
 
-## vibe coding, בצורה אחראית
+## מהנחיה לקוד בדוק
 
-::: {.nbox}
+::: {.nbox .big}
 <p class="nh">שבוע 11 · חומר הלימוד</p>
 
-בשבועיים האחרונים של החומר נלמד לעבוד עם כלי בינה מלאכותית שכותבים קוד — vibe coding. בעבודה האמיתית שלכם במחקר תשתמשו בכלים כאלה, ועכשיו, כשאתם יודעים לקרוא ולכתוב קוד בעצמכם, אפשר ללמוד לעבוד איתם נכון.
+בשבוע 10 הסוכן כתב לנו קוד. השבוע לומדים מתי אפשר לסמוך עליו.
 
-השבוע: איך מודל שפה מייצר קוד, מצ'אט לסוכן (Cursor), מפרט לפני קוד, צעדים קטנים, הנחיות קבועות לפרויקט, traceback ושורש הבעיה, ובדיקה של כל קוד לפני שסומכים עליו.
+כותבים מפרט, מבינים שגיאות, ותופסים טעויות שקטות.
 
-השבוע, ובשבוע הבא, המטלה נעשית עם AI — בכוונה. מה שנבדק הוא העבודה שלכם איתו: המפרט, הצעדים והבדיקה.
+אין פקודות חדשות ב-<bdi>R</bdi> או בפייתון.
 :::
 
-## מה זה vibe coding
+## למה הסוכן נשמע בטוח גם כשהוא טועה?
 
-::: {.cards}
+::: {.nbox .big}
+מודל שפה כותב את ההמשך **הסביר** ביותר.
+
+קוד סביר הוא לא תמיד קוד **נכון**.
+
+לפעמים הוא ממציא פקודה שלא קיימת. לזה קוראים **הזיה**.
+:::
+
+<p class="take big">הביטחון של הסוכן הוא לא הוכחה. רק בדיקה היא הוכחה</p>
+
+## מפרט: מחליטים לפני שמבקשים
+
+::: {.board .big}
+```text
+Input:       titanic.csv, one row per passenger
+Columns:     Sex, Fare
+Rules:       use all the passengers
+Output:      print the mean Fare for each Sex
+Constraints: use only the commands in AGENTS.md;
+             do not change titanic.csv
+```
+
+<p class="bnote">שומרים בקובץ <code>spec.txt</code> ומבקשים: <bdi>Read spec.txt. Is anything unclear?</bdi></p>
+:::
+
+<p class="take big">מה שלא כתבנו במפרט, הסוכן מנחש</p>
+
+## שני סוגי טעויות
+
+::: {.cards .big}
 ::: {.card .ok}
-<h3>מה הוא נותן</h3>
+<h3>טעות שעוצרת</h3>
 
-- מתארים במילים מה הקוד צריך לעשות, והמודל כותב
-- מהירות במשימות שגרתיות: קריאת קבצים, ניקוי, גרפים
-- היכרות עם פונקציות וחבילות שלא הכרנו
+- הקוד נעצר
+- יש הודעת שגיאה
+- קל לגלות אותה
 :::
 
 ::: {.card .warn}
-<h3>מה המחיר</h3>
+<h3>טעות שקטה</h3>
 
-- קוד שרץ בלי שגיאה — ומחשב דבר לא נכון
-- נבדקים שנמחקים בשקט, ערכים חסרים שמטופלים לא נכון
-- המודל לא מריץ את הקוד בראש: הוא מייצר קוד שנראה סביר
+- הקוד רץ עד הסוף
+- אין הודעת שגיאה
+- התוצאה לא נכונה
 :::
 :::
 
-<p class="take">Human-in-the-Loop: הבינה המלאכותית היא עוזרת, ואתם האחראים. כל שורה נקראת ונבדקת לפני שסומכים עליה</p>
+## אותה טעות, שתי תגובות
 
-## מצ'אט לסוכן
-
-::: {.tb}
-::: {.tbox}
-<p class="th">שלוש רמות עבודה</p>
-<p><b>צ'אט</b> — מעתיקים קוד לחלון ובחזרה; המודל לא רואה את הקבצים</p>
-<p><b>השלמה אוטומטית</b> — הצעה להמשך השורה בעורך, מאשרים ב-Tab</p>
-<p><b>סוכן</b> — קורא קבצים, עורך אותם ומריץ פקודות בעצמו</p>
-<p>Cursor: עורך שבנוי על VS Code, עם סוכן מובנה</p>
-:::
-
-::: {.board}
-<p class="lang">AGENTS.md · הנחיות קבועות לפרויקט</p>
-
-```text
-This is a psychology research project.
-Analysis in Python with pandas and matplotlib.
-Never modify or delete files in the data folder.
-Use full, readable variable names in English.
-Use #### TITLE #### headers, as in the course.
-Make one small change at a time and explain it.
-```
-:::
-:::
-
-## הנחיה טובה = מפרט (spec)
-
-::: {.vs}
-::: {.bad}
-<p class="lbl">הנחיה עמומה</p>
-
-```text
-Clean my data and make a plot.
-```
-:::
-
-::: {.good}
-<p class="lbl">מפרט: קלט · מבנה · כללים · פלט · אילוצים</p>
-
-```text
-Input: data/stroop.csv, one row per trial
-Columns: id (integer), condition
-  (congruent / incongruent), rt (ms)
-Rules: drop trials with rt < 200 or rt > 2000
-Output: mean rt per participant and
-  condition; a plot of the condition means
-Constraints: R with dplyr and ggplot2;
-  do not change the raw file
-```
-:::
-:::
-
-<p class="take">ומתקדמים בצעדים קטנים: בקשה קצרה ← קריאת ה-diff ← אישור ← הרצה ← בדיקה ← commit, ורק אז הצעד הבא</p>
-
-## כשהקוד נופל: traceback
-
-::: {.tb .duo-tb}
-::: {.tbox}
-<p class="th">לקרוא את הודעת השגיאה</p>
-<p>השורה האחרונה: סוג השגיאה וההודעה</p>
-<p>השורות שמעליה: איפה זה קרה</p>
-<p>לסוכן נותנים את ההודעה המלאה — לא „זה לא עובד״</p>
-<p>מבקשים להסביר את שורש הבעיה, לפני שמשנים קוד</p>
-:::
-
-::: {.board}
+::: {.board .big}
 ::: {.duo}
 ::: {.r}
 <p class="lang">R</p>
 
 ```r
-df = read.csv('stroop.csv')
-mean(df$RT)
+df = read.csv("titanic.csv")
+print(mean(df$age))
+
+# NA
+# Warning message: ...
 ```
-<p class="out">NA · Warning: argument is not numeric or logical</p>
 :::
 
 ::: {.py}
 <p class="lang">Python</p>
 
 ```python
-import pandas as pd
+df = pd.read_csv("titanic.csv")
+print(df["age"].mean())
 
-df = pd.read_csv('stroop.csv')
-df['RT'].mean()
+# KeyError: 'age'
 ```
-<p class="out">KeyError: 'RT'</p>
 :::
 :::
-
-<p class="bnote">שורש הבעיה: העמודה נקראת rt, לא RT. ב-R זו טעות „שקטה״ — רק אזהרה, והתוצאה NA</p>
-:::
+<p class="bnote">שורש הבעיה: העמודה נקראת <code>Age</code>, לא <code>age</code></p>
 :::
 
-## לבדוק קוד שכתב מודל
+<p class="take big">מדביקים לסוכן את ההודעה המלאה, ומבקשים הסבר לפני תיקון</p>
 
-::: {.tb .duo-tb}
-::: {.tbox}
-<p class="th">לבדוק לפני שסומכים</p>
-<p>להריץ, ולקרוא כל שורה: האם אני מבין מה היא עושה?</p>
-<p>הזיות: פונקציה או ארגומנט שלא קיימים — בודקים בתיעוד</p>
-<p>לבדוק על נתונים זעירים שאני יודע את התשובה שלהם</p>
-<p>„רץ בלי שגיאות״ ≠ „נכון״</p>
-:::
+## טעות שקטה: כמה נוסעים הוסרו?
 
-::: {.board}
+::: {.board .big}
 ::: {.duo}
 ::: {.r}
 <p class="lang">R</p>
 
 ```r
-#### CHECK THE AI'S CODE ####
+df_clean = na.omit(df)
+print(nrow(df) - nrow(df_clean))
 
-# 1. A tiny example I can solve
-rt = c(400, 600, NA)
-mean(rt)
-mean(rt, na.rm = TRUE)
-
-# 2. Did the filter do what I asked?
-nrow(df)
-nrow(df_clean)
+# 177
 ```
-<p class="out">NA · 500</p>
 :::
 
 ::: {.py}
 <p class="lang">Python</p>
 
 ```python
-import numpy as np
-import pandas as pd
+df_clean = df.dropna()
+print(len(df) - len(df_clean))
 
-#### CHECK THE AI'S CODE ####
-
-# 1. A tiny example I can solve
-rt = pd.Series([400, 600, np.nan])
-rt.mean()
-np.mean(rt.to_numpy())
-
-# 2. Did the filter do what I asked?
-len(df)
-len(df_clean)
+# 708
 ```
-<p class="out">500.0 · nan</p>
 :::
+:::
+<p class="bnote">בפייתון גם תא ריק ב-<code>Cabin</code> נחשב חסר · התיקון: <code>df.dropna(subset=[&quot;Age&quot;])</code></p>
 :::
 
-<p class="bnote">אותה שאלה, תשובות שונות: מודל שמתרגם קוד בין השפות עלול „להעלים״ ערכים חסרים בשקט</p>
-:::
-:::
+<p class="take big">אחרי כל סינון מדפיסים כמה שורות הוסרו</p>
+
+## שלוש בדיקות
+
+<div class="flow f3 ctx">
+<div class="step"><b>כמה הוסרו?</b>האם המספר הגיוני?</div>
+<div class="step"><b>קובץ זעיר</b>שש שורות, ותשובה שחישבנו ביד</div>
+<div class="step"><b>שפה שנייה</b>האם <bdi>R</bdi> ופייתון מסכימים?</div>
+</div>
+
+<p class="take big">את התשובה הנכונה מחשבים בעצמנו, ולא מבקשים מהסוכן</p>
 
 ## מטלה שבועית
 
-::: {.hwbox}
-**המטלה השבועית (שבוע 11)** — עם AI, על heart.csv משבוע 10. נבדקים המפרט, הצעדים והבדיקה.
+::: {.hwbox .big}
+**המטלה השבועית (שבוע 11)** — שני מאגרים: קודם <code>titanic-spec-r</code>, ואחריו <code>titanic-spec-py</code>.
 
-**חלק א – בלי AI:** מפרט בחמשת החלקים (כפילויות; לכל target ו-sex: מספר נבדקים, גיל וכולסטרול ממוצעים; גרף עמודות), וטבלת בדיקה זעירה עם שורה כפולה וערך חסר — והתוצאה הצפויה, מחושבת ביד.
+1. כותבים <code>spec.txt</code> בעצמנו: גיל ממוצע לפי <code>Survived</code>.
+2. הסוכן כותב את הקוד לפי המפרט, צעד אחר צעד.
+3. בודקים על <code>tiny.csv</code>, ומשווים בין השפות.
+4. כותבים <code>README.md</code> בעצמנו, בלי הסוכן.
 
-**חלק ב – עם AI:** צעד אחר צעד: טעינה, כפילויות, טבלה מסכמת, גרף; הרצה ובדיקה אחרי כל צעד; ההנחיות נשמרות להגשה. **חלק ג:** הרצה על הטבלה הזעירה והשוואה; הטיפול בערך החסר; הערה במילים שלכם מעל כל שורה; פונקציה אחת שנבדקה בתיעוד.
-
-**חלק ד:** chol ← Chol, ההודעה המלאה, ושורש הבעיה במילים שלכם. **בונוס:** קובץ הנחיות קבוע לפרויקט.
-
-**שפה:** R או פייתון · **הגשה:** PDF עם המפרט, ההנחיות, הקוד וההערות.
-
-<p class="due">להגשה עד יום ראשון, 10.1.2027, בשעה 12:00</p>
+<p class="due">להגשה עד יום ראשון, <bdi>10.1.2027</bdi>, בשעה <bdi>12:00</bdi></p>
 :::
 
 ## בהצלחה! {.closing}

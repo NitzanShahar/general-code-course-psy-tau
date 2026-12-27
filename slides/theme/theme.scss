@@ -265,3 +265,13 @@ $presentation-font-size-root: 34px;
 // week 10: two short requests side by side, in large text
 .reveal .vs.big .lbl { font-size: 1em; }
 .reveal .vs.big pre, .reveal .vs.big pre code { font-size: 1em !important; line-height: 1.6; }
+
+// lists and a short code block inside a big text box (week 10)
+.reveal .nbox.big li { margin-bottom: .35em; }
+.reveal .nbox.big pre, .reveal .nbox.big pre code { font-size: 1em !important; line-height: 1.5; }
+
+// how a Markdown file looks when rendered (week 10)
+.reveal .mdview { direction: ltr; text-align: left; background: #fff; border: 1px solid #cfe0d8; border-radius: 10px; padding: .5em .9em; font-size: .85em; }
+.reveal .mdview p { margin: .2em 0; text-align: left; }
+.reveal .mdview .h1 { font-size: 1.5em; font-weight: 700; }
+.reveal .mdview .h2 { font-size: 1.2em; font-weight: 700; }

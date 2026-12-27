@@ -3,163 +3,146 @@ title: "מתחילים לעבוד עם סוכן"
 course-week: "שבוע 10"
 ---
 
-## מתחילים לעבוד עם סוכן
+## חמישה נושאים
 
 ::: {.nbox .big}
-<p class="nh">שבוע 10 · חומר הלימוד</p>
-
-השבוע <bdi>GitHub Copilot</bdi> כותב את הקוד, בתוך <bdi>VS Code</bdi>.
-
-אתם מחליטים מה הוא יודע, מה מותר לו, ואם התוצאה נכונה.
-
-אין פקודות חדשות ב-<bdi>R</bdi> או בפייתון.
+1. צ'אט חיצוני או סוכן ב-<bdi>VS Code</bdi>
+2. איך מדברים עם הסוכן
+3. קובצי <bdi>Markdown</bdi>
+4. הקובץ <code>AGENTS.md</code>
+5. <bdi>commit</bdi> ו-<bdi>push</bdi> דרך הסוכן
 :::
 
-## מה ההבדל בין צ'אט לסוכן?
+## צ'אט חיצוני או סוכן פנימי?
 
 ::: {.cards .big}
 ::: {.card}
-<h3>צ'אט</h3>
+<h3>צ'אט חיצוני, בדפדפן</h3>
 
 - רואה רק מה שהדבקנו
-- עונה בטקסט
-- אנחנו מעתיקים את הקוד
+- **יתרון:** לא נוגע בקבצים שלנו
+- **חיסרון:** מעתיקים הלוך ושוב
 :::
 
 ::: {.card .ok}
-<h3>סוכן</h3>
+<h3>סוכן, בתוך <bdi>VS Code</bdi></h3>
 
-- קורא את הקבצים בתיקייה
+- קורא וכותב קבצים, ומריץ קוד
+- **יתרון:** מכיר את הפרויקט
+- **חיסרון:** קל לקבל קוד שלא הבנו
+:::
+:::
+
+## איך מדברים עם הסוכן: <bdi>Ask</bdi> או <bdi>Agent</bdi>
+
+::: {.cards .big}
+::: {.card}
+<h3><bdi>Ask</bdi></h3>
+
+- עונה על שאלות
+- לא משנה קבצים
+- „מה השורה הזו עושה?״
+:::
+
+::: {.card .ok}
+<h3><bdi>Agent</bdi></h3>
+
 - כותב ומשנה קבצים
-- מריץ פקודות בטרמינל
+- מריץ קוד
+- „תוסיף כותרת לגרף״
 :::
 :::
 
-<p class="take big">לפני שהסוכן מתחיל: <bdi>commit</bdi>. כך תמיד יש לאן לחזור</p>
+<p class="take big">בוחרים בתפריט שליד תיבת הצ'אט של <bdi>Copilot</bdi></p>
 
-## בקשה טובה היא קטנה וברורה
+## איך מדברים עם הסוכן: תיוג
+
+::: {.nbox .big}
+מתייגים כדי שהסוכן ידע על איזה קוד מדברים:
+
+- **קובץ:** מקלידים <code>#</code> ואת שם הקובץ, למשל <code>#first.R</code>
+- **שורות:** מסמנים, לחיצה ימנית, <bdi>Add Selection to Chat</bdi>
+:::
+
+## מה זה קובץ <bdi>Markdown</bdi>?
+
+::: {.nbox .big}
+- קובץ טקסט רגיל, עם סיומת <code>.md</code>
+- סימנים פשוטים קובעים את העיצוב
+- <code>README.md</code> משבוע 9 הוא קובץ כזה
+:::
+
+## כך כותבים <bdi>Markdown</bdi>
 
 ::: {.vs .big}
-::: {.bad}
-<p class="lbl">קשה לבדוק</p>
+::: {.good}
+<p class="lbl">מה כותבים</p>
 
 ```text
-Analyze the titanic data
+# My notes
+## What I learned
+- R
+- Python
+
+This is **important**.
 ```
 :::
 
 ::: {.good}
-<p class="lbl">קל לבדוק</p>
+<p class="lbl">מה רואים</p>
+
+<div class="mdview" dir="ltr"><p class="h1">My notes</p><p class="h2">What I learned</p><p>• R</p><p>• Python</p><p>This is <b>important</b>.</p></div>
+:::
+:::
+
+<p class="take big">כדי לראות את הקובץ מעוצב: <bdi>Ctrl+Shift+V</bdi>, וב-<bdi>Mac</bdi>: <bdi>Cmd+Shift+V</bdi></p>
+
+## למה סוכנים משתמשים ב-<bdi>Markdown</bdi>?
+
+::: {.nbox .big}
+- **טקסט פשוט:** המודל קורא וכותב טקסט
+- **סדר:** כותרות ורשימות מראות מה שייך למה
+- **לכולם:** גם אנחנו וגם הסוכן קוראים את אותו קובץ
+- **<bdi>Git</bdi>:** רואים בדיוק איזו שורה השתנתה
+:::
+
+<p class="take big">לכן גם ההנחיות לסוכן כתובות ב-<bdi>Markdown</bdi></p>
+
+## הקובץ <bdi>AGENTS.md</bdi>
+
+::: {.nbox .big}
+- **איפה:** ישירות בתיקיית הפרויקט, בדיוק בשם הזה
+- **מה יש בו:** מי אנחנו, איך לעבוד איתנו, ואילו פקודות למדנו
+- **מה הוא עושה:** הסוכן קורא אותו בתחילת כל שיחה
+:::
+
+<p class="take big">קובץ מוכן מחכה לכם להורדה באתר הקורס</p>
+
+## משנים את <bdi>AGENTS.md</bdi>, ורואים מה קורה
+
+::: {.nbox .big}
+1. מוסיפים שורה לקובץ ושומרים:
 
 ```text
-In analysis.R, print
-the mean of Fare
-for each Pclass.
-Nothing else.
+- Start every answer with the words: Hello, Dana!
 ```
+
+2. פותחים שיחה חדשה (<bdi>New Chat</bdi>)
+3. שואלים משהו. האם הסוכן אמר שלום?
 :::
-:::
 
-<p class="take big">באיזה קובץ, מה לעשות, ומתי לעצור</p>
+## <bdi>commit</bdi> ו-<bdi>push</bdi> דרך הסוכן
 
-## הקשר: מה הסוכן יודע עכשיו
+::: {.nbox .big}
+1. מריצים את הקוד ובודקים שהוא עובד
+2. מבקשים מהסוכן (<bdi>Agent</bdi>):
 
-<div class="flow f3 ctx">
-<div class="step"><b>השיחה</b>ההודעות שכתבנו מאז שפתחנו אותה</div>
-<div class="step"><b>הקבצים</b>מה שהסוכן קרא, או שצירפנו עם <code>#</code></div>
-<div class="step"><b>ההנחיות</b>הקובץ <code>AGENTS.md</code></div>
-</div>
-
-<p class="take big">שיחה חדשה שוכחת את השיחה הקודמת, אבל מקבלת שוב את <code>AGENTS.md</code>. משימה חדשה = שיחה חדשה</p>
-
-## <bdi>AGENTS.md</bdi>: ההנחיות הקבועות
-
-::: {.board .big}
 ```text
-# Instructions for the agent
-- Write simple code, for students who are just starting.
-- Use only the commands in the list below.
-  If a command is missing, stop and ask me.
-- Do only the step I asked for.
-- Never change titanic.csv.
-
-## Commands I know in R
-...
+Commit these changes with a short message,
+and push to GitHub.
 ```
 
-<p class="bnote">את הרשימה מורידים מעמוד „רשימת פקודות״ באתר ומדביקים בסוף הקובץ</p>
-:::
-
-<p class="take big">ההנחיות מכוונות את הסוכן, אבל לא חוסמות אותו. לכן תמיד בודקים</p>
-
-## הרשאות: מה מותר לסוכן
-
-::: {.cards .big}
-::: {.card .ok}
-<h3><bdi>Allow Once</bdi></h3>
-
-קראתי את הפקודה, ואני מבין/ה מה היא עושה.
-
-<p><code>Rscript analysis.R</code></p>
-:::
-
-::: {.card .warn}
-<h3><bdi>Skip</bdi></h3>
-
-לא ברור לי, או שהפקודה מוחקת משהו.
-
-<p><code>rm titanic.csv</code></p>
-:::
-:::
-
-<p class="take big">בקורס עובדים תמיד ב-<bdi>Manual permissions</bdi>, ולא נותנים לסוכן מידע מזהה על נבדקים</p>
-
-## סבב העבודה
-
-<div class="flow roomy">
-<div class="step"><span class="num">1</span><b>מבקשים</b>צעד אחד קטן</div>
-<div class="step"><span class="num">2</span><b>קוראים</b>האם כל פקודה נמצאת ברשימה?</div>
-<div class="step"><span class="num">3</span><b>מריצים</b>בעצמנו, ובודקים שהתוצאה הגיונית</div>
-<div class="step res"><span class="num">4</span><b><bdi>commit</bdi></b>ורק אז הצעד הבא</div>
-</div>
-
-<p class="take big">קוד יכול לרוץ בלי שגיאה ועדיין לחשב דבר לא נכון</p>
-
-## שתי שפות, בדיקה אחת
-
-::: {.board .big}
-::: {.duo}
-::: {.r}
-<p class="lang">R</p>
-
-```r
-df_summary = df |>
-  group_by(Pclass) |>
-  summarise(mean_fare = mean(Fare))
-print(df_summary)
-
-# 1   84.2
-# 2   20.7
-# 3   13.7
-```
-:::
-
-::: {.py}
-<p class="lang">Python</p>
-
-```python
-print(df.groupby("Pclass")["Fare"].mean())
-
-
-
-
-# 1   84.154687
-# 2   20.662183
-# 3   13.675550
-```
-:::
-:::
-<p class="bnote">אותה בקשה לסוכן בשתי השפות · אחרי עיגול, המספרים צריכים להיות זהים</p>
+3. בודקים באתר <bdi>GitHub</bdi> שהשינוי הגיע
 :::
 
 ## מטלה שבועית
@@ -167,10 +150,11 @@ print(df.groupby("Pclass")["Fare"].mean())
 ::: {.hwbox .big}
 **המטלה השבועית (שבוע 10)** — שני מאגרים: קודם <code>titanic-agent-r</code>, ואחריו <code>titanic-agent-py</code>.
 
-1. כותבים <code>AGENTS.md</code>: ארבעה כללים ורשימת הפקודות.
-2. הסוכן כותב בשלושה צעדים: טעינה, ממוצע <code>Fare</code> לכל מחלקה, גרף.
-3. אחרי כל צעד: קוראים, מריצים ועושים <bdi>commit</bdi>.
-4. כותבים <code>README.md</code> בעצמנו, בלי הסוכן.
+הסוכן כותב שלושה קבצים שרצים אחד אחרי השני:
+
+1. <code>1_filter</code> שומר את <code>third_class.csv</code>
+2. <code>2_summary</code> שומר את <code>survival.csv</code>
+3. <code>3_plot</code> שומר את <code>survival.png</code>
 
 <p class="due">להגשה עד יום ראשון, <bdi>3.1.2027</bdi>, בשעה <bdi>12:00</bdi></p>
 :::
