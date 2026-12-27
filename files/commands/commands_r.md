@@ -2,7 +2,7 @@
 All the arguments of these commands are allowed.
 
 ### base
-`R.version.string`, `getwd()`, `print()`, `class()`, `c()`, `seq()`, `rep()`, `sample()`, `length()`, `unique()`, `names()`, `dim()`, `nrow()`, `ncol()`, `data.frame()`, `factor()`, `levels()`, `as.numeric()`, `is.na()`, `na.omit()`, `sum()`, `mean()`, `sqrt()`, `min()`, `max()`, `range()`, `summary()`, `rowSums()`, `rowMeans()`, `colSums()`, `colMeans()`, `cbind()`, `rbind()`, `as.data.frame()`, `ifelse()`, `for (x in v) { }`, `if ( ) { } else { }`, `function( ) { }`, `return()`, `scale()`, `save()`, `load()`, `library()`, `=`, `<-`, `+  -  *  /`, `>  <  ==  !=`, `&  |  !`, `:`, `$`, `[ ]`, `|>`, `NA`, `NULL`, `TRUE  FALSE`
+`R.version.string`, `getwd()`, `print()`, `class()`, `c()`, `seq()`, `rep()`, `sample()`, `set.seed()`, `length()`, `unique()`, `names()`, `dim()`, `nrow()`, `ncol()`, `data.frame()`, `factor()`, `levels()`, `as.numeric()`, `is.na()`, `na.omit()`, `sum()`, `mean()`, `sqrt()`, `min()`, `max()`, `range()`, `summary()`, `rowSums()`, `rowMeans()`, `colSums()`, `colMeans()`, `cbind()`, `rbind()`, `as.data.frame()`, `ifelse()`, `for (x in v) { }`, `if ( ) { } else { }`, `function( ) { }`, `return()`, `scale()`, `save()`, `load()`, `library()`, `=`, `<-`, `+  -  *  /`, `>  <  ==  !=`, `&  |  !`, `:`, `$`, `[ ]`, `|>`, `NA`, `NULL`, `TRUE  FALSE`
 
 ### utils
 `head()`, `tail()`, `read.csv()`, `write.csv()`, `install.packages()`, `packageVersion()`
