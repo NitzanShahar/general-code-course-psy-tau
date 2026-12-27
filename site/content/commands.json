@@ -181,14 +181,6 @@
     ]
    },
    {
-    "pkg": "Colab",
-    "cmds": [
-     "!pwd",
-     "!ls",
-     "%pip install"
-    ]
-   },
-   {
     "pkg": "numpy",
     "load": "import numpy as np",
     "cmds": [
@@ -203,10 +195,14 @@
      "np.random.binomial()",
      "np.random.choice()",
      "np.random.seed()",
+     "np.hstack()",
+     "np.vstack()",
+     "np.concatenate()",
      "np.column_stack()",
      "np.where()",
      "np.nan",
      ".shape",
+     ".reshape()",
      "axis=0  axis=1"
     ]
    },

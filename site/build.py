@@ -770,8 +770,6 @@ def write_agents_file():
     for k, name in (("r", "R"), ("py", "Python")):
         out += ["", f"## Commands I know in {name} (weeks 1-{c['upto']})", "All the arguments of these commands are allowed."]
         for g in c["lists"][k]:
-            if g["pkg"] == "Colab":  # these run only in a Colab cell, not in a script
-                continue
             pkg = re.sub(r"\s*\([\u0590-\u05ff ]+\)", "", g["pkg"])
             out += ["", f"### {pkg}"] + ([f"`{g['load']}`", ""] if g.get("load") else []) + [", ".join(f"`{x}`" for x in g["cmds"])]
     write("files/commands/AGENTS.md", "\n".join(out) + "\n")

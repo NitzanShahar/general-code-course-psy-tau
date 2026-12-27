@@ -62,7 +62,7 @@ All the arguments of these commands are allowed.
 ### numpy
 `import numpy as np`
 
-`np.array()`, `np.arange()`, `np.linspace()`, `np.zeros()`, `np.ones()`, `np.repeat()`, `np.random.normal()`, `np.random.uniform()`, `np.random.binomial()`, `np.random.choice()`, `np.random.seed()`, `np.column_stack()`, `np.where()`, `np.nan`, `.shape`, `axis=0  axis=1`
+`np.array()`, `np.arange()`, `np.linspace()`, `np.zeros()`, `np.ones()`, `np.repeat()`, `np.random.normal()`, `np.random.uniform()`, `np.random.binomial()`, `np.random.choice()`, `np.random.seed()`, `np.hstack()`, `np.vstack()`, `np.concatenate()`, `np.column_stack()`, `np.where()`, `np.nan`, `.shape`, `.reshape()`, `axis=0  axis=1`
 
 ### pandas
 `import pandas as pd`
