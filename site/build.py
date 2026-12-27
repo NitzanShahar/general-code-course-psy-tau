@@ -623,6 +623,9 @@ def book_section(ch, k, s, wks, in_week=False):
                 return ""
             label = (ICON["play"] + "סרטונים") if kind == "video" else (ICON["link"] + "להעמקה")
             return f'<p class="lbl">{label}</p><ul class="links">{"".join(f"<li>{i}</li>" for i in items)}</ul>'
+        if kind == "file":  # a file of the site to download: its path in the repo
+            return (f'<p class="lbl">{ICON["link"]}קובץ להורדה</p><ul class="links"><li><a href="{"../" * DEPTH[0]}{esc(t.strip())}" download class="ltr">'
+                    f'{esc(t.strip().split("/")[-1])}</a></li></ul>')
         if kind == "code":
             return f'<div class="prompt ltr" style="padding:14px 16px;font-family:JetBrains Mono,monospace;font-size:13.5px;text-align:left">{esc(t.strip("`").strip())}</div>'
         return f'<div class="prompt" style="padding:14px 16px">{lines_html(t)}</div>'

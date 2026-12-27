@@ -275,3 +275,18 @@ $presentation-font-size-root: 34px;
 .reveal .mdview p { margin: .2em 0; text-align: left; }
 .reveal .mdview .h1 { font-size: 1.5em; font-weight: 700; }
 .reveal .mdview .h2 { font-size: 1.2em; font-weight: 700; }
+
+// plain text slides (from week 10): title, a short paragraph, then a small heading with bullets; no boxes
+.reveal .slides section.prose > h2 { font-size: 1.3em; }
+.reveal .slides section.prose p { font-size: .98em; line-height: 1.55; margin: 0 0 .7em; }
+.reveal .slides section.prose h3 { font-size: 1.12em; margin: .9em 0 .35em; }
+.reveal .slides section.prose ul, .reveal .slides section.prose ol { font-size: .98em; margin: 0 1.2em .3em 0; }
+.reveal .slides section.prose li p { font-size: 1em; margin: 0; }
+.reveal .slides section.prose pre, .reveal .slides section.prose pre code { font-size: .92em !important; line-height: 1.55; }
+.reveal .slides section.prose .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; }
+.reveal .slides section.prose .mdview { background: none; border: none; padding: 0; font-size: .85em; }
+.reveal .slides section.prose .mdview p { font-size: 1em; margin: .15em 0; }
+.reveal .slides section.prose .mdview p.h1 { font-size: 1.5em; }
+.reveal .slides section.prose .mdview p.h2 { font-size: 1.2em; }
+.reveal .slides section.prose.toc ol { font-size: .92em; }
+.reveal .slides section.prose.toc li { margin-bottom: .3em; }

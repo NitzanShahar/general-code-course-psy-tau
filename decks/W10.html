@@ -330,24 +330,27 @@
   <div class="title-rule"></div>
   <p class="author">פרופ׳ ניצן שחר · יסודות התכנות במדע אמפירי · תשפ״ז</p>
 </section>
-<section id="חמישה-נושאים" class="slide level2">
-<h2>חמישה נושאים</h2>
-<div class="nbox big">
+<section id="הנושאים-של-השבוע" class="slide level2 prose toc">
+<h2>הנושאים של השבוע</h2>
+<p>השבוע מתחילים לכתוב קוד עם סוכן: <bdi>GitHub Copilot</bdi>, בתוך <bdi>VS Code</bdi>.</p>
 <ol type="1">
-<li>צ’אט חיצוני או סוכן ב-<bdi>VS Code</bdi></li>
-<li>איך מדברים עם הסוכן</li>
-<li>קובצי <bdi>Markdown</bdi></li>
-<li>הקובץ <code>AGENTS.md</code></li>
+<li>צ’אט חיצוני מול עבודה עם סוכן ב-<bdi>VS Code</bdi></li>
+<li>איך מדברים עם הסוכן: <bdi>Ask</bdi> ו-<bdi>Agent</bdi></li>
+<li>איך מדברים עם הסוכן: תיוג</li>
+<li>קובץ בפורמט <bdi>Markdown</bdi>: מעבר ל-<bdi>Preview</bdi></li>
+<li>קובץ בפורמט <bdi>Markdown</bdi>: כתיבה עצמאית</li>
+<li>שליטה כללית על הסוכן באמצעות קובץ <bdi>AGENTS.md</bdi>: היכרות</li>
+<li>שליטה כללית על הסוכן באמצעות קובץ <bdi>AGENTS.md</bdi>: שינוי</li>
 <li><bdi>commit</bdi> ו-<bdi>push</bdi> דרך הסוכן</li>
 </ol>
-</div>
 </section>
-<section id="צאט-חיצוני-או-סוכן-פנימי" class="slide level2">
-<h2>צ’אט חיצוני או סוכן פנימי?</h2>
-<div class="cards big">
-<div class="card">
+<section id="צאט-חיצוני-מול-עבודה-עם-סוכן-ב-vs-code" class="slide level2 prose">
+<h2>צ’אט חיצוני מול עבודה עם סוכן ב-<bdi>VS Code</bdi></h2>
+<p>עד היום שאלנו שאלות בצ’אט בדפדפן, והעתקנו משם את התשובות. סוכן הוא מודל שפה שעובד בתוך <bdi>VS Code</bdi>: הוא רואה את הקבצים בתיקייה שלנו, ויכול לכתוב ולהריץ קוד בעצמו.</p>
+<div class="cols">
+<div>
 <h3>
-צ’אט חיצוני, בדפדפן
+צ’אט חיצוני
 </h3>
 <ul>
 <li>רואה רק מה שהדבקנו</li>
@@ -355,9 +358,9 @@
 <li><strong>חיסרון:</strong> מעתיקים הלוך ושוב</li>
 </ul>
 </div>
-<div class="card ok">
+<div>
 <h3>
-סוכן, בתוך <bdi>VS Code</bdi>
+סוכן ב-<bdi>VS Code</bdi>
 </h3>
 <ul>
 <li>קורא וכותב קבצים, ומריץ קוד</li>
@@ -367,61 +370,51 @@
 </div>
 </div>
 </section>
-<section id="איך-מדברים-עם-הסוכן-ask-או-agent" class="slide level2">
-<h2>איך מדברים עם הסוכן: <bdi>Ask</bdi> או <bdi>Agent</bdi></h2>
-<div class="cards big">
-<div class="card">
+<section id="איך-מדברים-עם-הסוכן-ask-ו-agent" class="slide level2 prose">
+<h2>איך מדברים עם הסוכן: <bdi>Ask</bdi> ו-<bdi>Agent</bdi></h2>
+<p>ל-<bdi>Copilot</bdi> יש שני מצבי עבודה עיקריים. בוחרים ביניהם בתפריט שליד תיבת הצ’אט, לפי מה שרוצים לקבל: תשובה לשאלה, או שינוי בקבצים.</p>
+<div class="cols">
+<div>
 <h3>
-<bdi>Ask</bdi>
+<bdi>Ask</bdi>: שואלים
 </h3>
 <ul>
-<li>עונה על שאלות</li>
+<li>עונה על שאלות על הקוד</li>
 <li>לא משנה קבצים</li>
-<li>„מה השורה הזו עושה?״</li>
+<li>לדוגמה: “מה השורה הזו עושה?”</li>
 </ul>
 </div>
-<div class="card ok">
+<div>
 <h3>
-<bdi>Agent</bdi>
+<bdi>Agent</bdi>: מבקשים שיעשה
 </h3>
 <ul>
 <li>כותב ומשנה קבצים</li>
 <li>מריץ קוד</li>
-<li>„תוסיף כותרת לגרף״</li>
+<li>לדוגמה: “תוסיף כותרת לגרף”</li>
 </ul>
 </div>
 </div>
-<p class="take big">
-בוחרים בתפריט שליד תיבת הצ’אט של <bdi>Copilot</bdi>
-</p>
 </section>
-<section id="איך-מדברים-עם-הסוכן-תיוג" class="slide level2">
+<section id="איך-מדברים-עם-הסוכן-תיוג" class="slide level2 prose">
 <h2>איך מדברים עם הסוכן: תיוג</h2>
-<div class="nbox big">
-<p>מתייגים כדי שהסוכן ידע על איזה קוד מדברים:</p>
+<p>כדי לענות טוב, הסוכן צריך לדעת על איזה קוד אנחנו מדברים. במקום להעתיק את הקוד לצ’אט, מתייגים אותו: מצביעים על קובץ שלם, או רק על כמה שורות.</p>
+<h3>
+איך מתייגים
+</h3>
 <ul>
-<li><strong>קובץ:</strong> מקלידים <code>#</code> ואת שם הקובץ, למשל <code>#first.R</code></li>
-<li><strong>שורות:</strong> מסמנים, לחיצה ימנית, <bdi>Add Selection to Chat</bdi></li>
+<li><strong>קובץ:</strong> כותבים בצ’אט <code>#</code> ואת שם הקובץ, למשל <code>#first.R</code></li>
+<li><strong>שורות:</strong> מסמנים אותן בקובץ, לחיצה ימנית, <bdi>Add Selection to Chat</bdi></li>
 </ul>
-</div>
 </section>
-<section id="מה-זה-קובץ-markdown" class="slide level2">
-<h2>מה זה קובץ <bdi>Markdown</bdi>?</h2>
-<div class="nbox big">
-<ul>
-<li>קובץ טקסט רגיל, עם סיומת <code>.md</code></li>
-<li>סימנים פשוטים קובעים את העיצוב</li>
-<li><code>README.md</code> משבוע 9 הוא קובץ כזה</li>
-</ul>
-</div>
-</section>
-<section id="כך-כותבים-markdown" class="slide level2">
-<h2>כך כותבים <bdi>Markdown</bdi></h2>
-<div class="vs big">
-<div class="good">
-<p class="lbl">
-מה כותבים
-</p>
+<section id="קובץ-בפורמט-markdown-מעבר-ל-preview" class="slide level2 prose">
+<h2>קובץ בפורמט <bdi>Markdown</bdi>: מעבר ל-<bdi>Preview</bdi></h2>
+<p>קובץ <bdi>Markdown</bdi> הוא קובץ טקסט עם סיומת <code>.md</code>. ב-<bdi>VS Code</bdi> רואים אותו בשתי צורות, ועוברים ביניהן בתפריט שבצד ימין למעלה, מעל הקובץ.</p>
+<div class="cols">
+<div>
+<h3>
+<bdi>Text Editor</bdi>
+</h3>
 <pre class="text"><code># My notes
 ## What I learned
 - R
@@ -429,10 +422,10 @@
 
 This is **important**.</code></pre>
 </div>
-<div class="good">
-<p class="lbl">
-מה רואים
-</p>
+<div>
+<h3>
+<bdi>Markdown Preview</bdi>
+</h3>
 <div class="mdview" dir="ltr">
 <p class="h1">
 My notes
@@ -452,78 +445,99 @@ This is <b>important</b>.
 </div>
 </div>
 </div>
-<p class="take big">
-כדי לראות את הקובץ מעוצב: <bdi>Ctrl+Shift+V</bdi>, וב-<bdi>Mac</bdi>: <bdi>Cmd+Shift+V</bdi>
-</p>
 </section>
-<section id="למה-סוכנים-משתמשים-ב-markdown" class="slide level2">
-<h2>למה סוכנים משתמשים ב-<bdi>Markdown</bdi>?</h2>
-<div class="nbox big">
+<section id="קובץ-בפורמט-markdown-מעבר-ל-preview-1" class="slide level2 prose">
+<h2>קובץ בפורמט <bdi>Markdown</bdi>: מעבר ל-<bdi>Preview</bdi></h2>
+<p>זה אותו קובץ בדיוק, בשתי צורות: אחת נוחה למכונה, והשנייה נוחה לנו. לכן משתמשים ב-<bdi>Markdown</bdi> הרבה כל כך בתקשורת עם סוכנים.</p>
+<div class="cols">
+<div>
+<h3>
+למכונה: הטקסט
+</h3>
 <ul>
-<li><strong>טקסט פשוט:</strong> המודל קורא וכותב טקסט</li>
-<li><strong>סדר:</strong> כותרות ורשימות מראות מה שייך למה</li>
-<li><strong>לכולם:</strong> גם אנחנו וגם הסוכן קוראים את אותו קובץ</li>
-<li><strong><bdi>Git</bdi>:</strong> רואים בדיוק איזו שורה השתנתה</li>
+<li>טקסט פשוט, בלי עיצוב נסתר</li>
+<li>הסימנים אומרים לה מה כותרת ומה רשימה</li>
 </ul>
 </div>
-<p class="take big">
-לכן גם ההנחיות לסוכן כתובות ב-<bdi>Markdown</bdi>
-</p>
+<div>
+<h3>
+לבני אדם: <bdi>Preview</bdi>
+</h3>
+<ul>
+<li>כותרות, רשימות והדגשות</li>
+<li>קל לקרוא ולמצוא מה חשוב</li>
+</ul>
+</div>
+</div>
 </section>
-<section id="הקובץ-agents.md" class="slide level2">
-<h2>הקובץ <bdi>AGENTS.md</bdi></h2>
-<div class="nbox big">
+<section id="קובץ-בפורמט-markdown-כתיבה-עצמאית" class="slide level2 prose">
+<h2>קובץ בפורמט <bdi>Markdown</bdi>: כתיבה עצמאית</h2>
+<p>כדי לכתוב קובץ כזה לבד מספיקים ארבעה סימנים. כותבים ב-<bdi>Text Editor</bdi>, ועוברים ל-<bdi>Preview</bdi> כדי לבדוק.</p>
+<h3>
+הסימנים
+</h3>
+<ul>
+<li><strong>כותרת:</strong> <code># My notes</code></li>
+<li><strong>כותרת משנה:</strong> <code>## What I learned</code></li>
+<li><strong>פריט ברשימה:</strong> <code>- Python</code></li>
+<li><strong>הדגשה:</strong> <code>**important**</code></li>
+</ul>
+<p>אחרי <code>#</code> ואחרי <code>-</code> חייב לבוא רווח.</p>
+</section>
+<section id="שליטה-כללית-על-הסוכן-באמצעות-קובץ-agents.md-היכרות" class="slide level2 prose">
+<h2>שליטה כללית על הסוכן באמצעות קובץ <bdi>AGENTS.md</bdi>: היכרות</h2>
+<p>במקום להסביר לסוכן בכל שיחה מי אנחנו ואיך לעבוד איתנו, כותבים את זה פעם אחת בקובץ <bdi>Markdown</bdi> בשם <code>AGENTS.md</code>. הסוכן קורא אותו בתחילת כל שיחה.</p>
+<h3>
+מה חשוב לדעת על הקובץ
+</h3>
 <ul>
 <li><strong>איפה:</strong> ישירות בתיקיית הפרויקט, בדיוק בשם הזה</li>
 <li><strong>מה יש בו:</strong> מי אנחנו, איך לעבוד איתנו, ואילו פקודות למדנו</li>
-<li><strong>מה הוא עושה:</strong> הסוכן קורא אותו בתחילת כל שיחה</li>
+<li><strong>מאיפה:</strong> קובץ מוכן מחכה לכם להורדה באתר הקורס</li>
 </ul>
-</div>
-<p class="take big">
-קובץ מוכן מחכה לכם להורדה באתר הקורס
-</p>
 </section>
-<section id="משנים-את-agents.md-ורואים-מה-קורה" class="slide level2">
-<h2>משנים את <bdi>AGENTS.md</bdi>, ורואים מה קורה</h2>
-<div class="nbox big">
+<section id="שליטה-כללית-על-הסוכן-באמצעות-קובץ-agents.md-שינוי" class="slide level2 prose">
+<h2>שליטה כללית על הסוכן באמצעות קובץ <bdi>AGENTS.md</bdi>: שינוי</h2>
+<p>הקובץ שהורדתם הוא רק התחלה: אפשר להוסיף לו כללים משלכם. נוסיף כלל אחד קטן, ונראה שהסוכן באמת מתנהג אחרת.</p>
+<h3>
+מנסים
+</h3>
 <ol type="1">
-<li>מוסיפים שורה לקובץ ושומרים:</li>
+<li>מוסיפים לקובץ את השורה הזו, ושומרים:</li>
 </ol>
 <pre class="text"><code>- Start every answer with the words: Hello, Dana!</code></pre>
 <ol start="2" type="1">
 <li>פותחים שיחה חדשה (<bdi>New Chat</bdi>)</li>
 <li>שואלים משהו. האם הסוכן אמר שלום?</li>
 </ol>
-</div>
 </section>
-<section id="commit-ו-push-דרך-הסוכן" class="slide level2">
+<section id="commit-ו-push-דרך-הסוכן" class="slide level2 prose">
 <h2><bdi>commit</bdi> ו-<bdi>push</bdi> דרך הסוכן</h2>
-<div class="nbox big">
+<p><bdi>commit</bdi> שומר גרסה של הקוד במחשב, ו-<bdi>push</bdi> מעלה אותה ל-<bdi>GitHub</bdi>. בשבוע 9 עשינו את זה בכפתורים, ועכשיו נבקש מהסוכן.</p>
+<h3>
+שלושה צעדים
+</h3>
 <ol type="1">
 <li>מריצים את הקוד ובודקים שהוא עובד</li>
-<li>מבקשים מהסוכן (<bdi>Agent</bdi>):</li>
+<li>מבקשים מהסוכן, במצב <bdi>Agent</bdi>:</li>
 </ol>
-<pre class="text"><code>Commit these changes with a short message,
-and push to GitHub.</code></pre>
+<pre class="text"><code>Commit these changes with a short message, and push to GitHub.</code></pre>
 <ol start="3" type="1">
 <li>בודקים באתר <bdi>GitHub</bdi> שהשינוי הגיע</li>
 </ol>
-</div>
 </section>
-<section id="מטלה-שבועית" class="slide level2">
+<section id="מטלה-שבועית" class="slide level2 prose">
 <h2>מטלה שבועית</h2>
-<div class="hwbox big">
-<p><strong>המטלה השבועית (שבוע 10)</strong> — שני מאגרים: קודם <code>titanic-agent-r</code>, ואחריו <code>titanic-agent-py</code>.</p>
-<p>הסוכן כותב שלושה קבצים שרצים אחד אחרי השני:</p>
+<p>השבוע הסוכן כותב את הקוד, ואתם מבקשים, קוראים ובודקים. מגישים שני מאגרים: קודם <code>titanic-agent-r</code>, ואחריו <code>titanic-agent-py</code>.</p>
+<h3>
+בכל מאגר שלושה קבצים, שרצים אחד אחרי השני
+</h3>
 <ol type="1">
 <li><code>1_filter</code> שומר את <code>third_class.csv</code></li>
 <li><code>2_summary</code> שומר את <code>survival.csv</code></li>
 <li><code>3_plot</code> שומר את <code>survival.png</code></li>
 </ol>
-<p class="due">
-להגשה עד יום ראשון, <bdi>3.1.2027</bdi>, בשעה <bdi>12:00</bdi>
-</p>
-</div>
+<p><strong>להגשה עד יום ראשון, <bdi>3.1.2027</bdi>, בשעה <bdi>12:00</bdi></strong></p>
 </section>
 <section id="בהצלחה" class="slide level2 closing">
 <h2>בהצלחה!</h2>
