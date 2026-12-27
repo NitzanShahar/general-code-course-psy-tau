@@ -1,6 +1,6 @@
 {
- "_הסבר": "עמוד 'רשימת פקודות' (אתר המתרגלים בלבד): הפקודות שנלמדו בשבועות 1–7, לפי חבילות, בלי הסברים. lists = שתי הרשימות (r ו-py); בכל אחת groups, וכל group הוא חבילה (pkg), שורת הטעינה שלה (load, לא חובה) והפקודות (cmds). בעת הוספת שבוע מוסיפים פקודות ל-groups ומעדכנים את upto.",
- "upto": 7,
+ "_הסבר": "עמוד 'רשימת פקודות' (שני האתרים): הפקודות שנלמדו בשבועות 1 עד upto, לפי חבילות, בלי הסברים. lists = שתי הרשימות (r ו-py); בכל אחת groups, וכל group הוא חבילה (pkg), שורת הטעינה שלה (load, לא חובה) והפקודות (cmds). בעת הוספת שבוע מוסיפים פקודות ל-groups ומעדכנים את upto. build.py מייצר מהרשימה גם קובץ להורדה לכל שפה, files/commands/commands_r.md ו-commands_py.md, שהסטודנטים מדביקים ב-AGENTS.md (שבוע 10).",
+ "upto": 9,
  "lists": {
   "r": [
    {
@@ -259,6 +259,7 @@
      "plt.xlim()",
      "plt.ylim()",
      "plt.text()",
+     "plt.savefig()",
      "plt.show()",
      "ax.set_xlabel()",
      "plt.subplots()",
@@ -289,6 +290,15 @@
      "sns.regplot()",
      "sns.barplot()",
      "sns.boxplot()"
+    ]
+   },
+   {
+    "pkg": "statsmodels",
+    "load": "import statsmodels.formula.api as smf",
+    "cmds": [
+     "smf.ols()",
+     ".fit()",
+     ".summary()"
     ]
    }
   ]

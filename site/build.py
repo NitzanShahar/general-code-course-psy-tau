@@ -741,7 +741,7 @@ COMMANDS_CSS = """.layout.one{grid-template-columns:minmax(0,1fr)}
 @media(max-width:700px){.cgrps{grid-template-columns:1fr}}"""
 
 
-def commands_page():
+def commands_page(depth=0):
     """"רשימת פקודות" (content/commands.json): the commands of the weeks so far, per package, no explanations."""
     c = json.loads((SRC / "content" / "commands.json").read_text(encoding="utf-8"))
     names = {"r": ("R", "R"), "py": ("Python", "פייתון")}
@@ -758,7 +758,23 @@ def commands_page():
             f'<p class="intro">הפקודות שנלמדו בשבועות 1 עד {c["upto"]}, לפי חבילות. ב-R ובפייתון.</p>'
             f'<div class="bchips"><a class="bchip b-r" href="#cmd-r"><span class="btag">R</span><span>R</span></a>'
             f'<a class="bchip b-py" href="#cmd-py"><span class="btag">Py</span><span>פייתון</span></a></div></section>')
+    up = "../" * depth
+    hero = hero.replace("</section>", f'<p class="intro">להורדה, כדי להדביק ב-AGENTS.md: <a href="{up}files/commands/commands_r.md" download>commands_r.md</a> · '
+                        f'<a href="{up}files/commands/commands_py.md" download>commands_py.md</a></p></section>')
     return f'<style>{COMMANDS_CSS}</style><div class="layout one"><main class="card">{hero}{"".join(secs)}</main></div>'
+
+
+def write_command_files():
+    """files/commands/commands_<lang>.md: the same lists as plain text, for the students' AGENTS.md (week 10)."""
+    c = json.loads((SRC / "content" / "commands.json").read_text(encoding="utf-8"))
+    for k, name in (("r", "R"), ("py", "Python")):
+        out = [f"## Commands I know in {name} (weeks 1-{c['upto']})", "All the arguments of these commands are allowed."]
+        for g in c["lists"][k]:
+            if g["pkg"] == "Colab":  # these run only in a Colab cell, not in a script
+                continue
+            pkg = re.sub(r"\s*\([֐-׿ ]+\)", "", g["pkg"])
+            out += ["", f"### {pkg}"] + ([f"`{g['load']}`", ""] if g.get("load") else []) + [", ".join(f"`{x}`" for x in g["cmds"])]
+        write(f"files/commands/commands_{k}.md", "\n".join(out) + "\n")
 
 
 PLAYER_JS = """// the site's player: a local video, no download button, no right-click menu (makes saving harder, not impossible)
@@ -805,7 +821,7 @@ def build_site(prefix, staff, avail, weeks, book):
     body = header(depth, staff, "book") + book_page(book, {n: weeks[n] for n in avail}, only_used=not staff) + footer(depth, staff)
     write(f"{prefix}book.html", page(f"ספר היחידות · {CFG['title']}", body, depth, staff, BOOK_JS + "\n" + OS_JS + "\n" + GATE_JS))
     if True:
-        body = header(depth, staff, "commands") + commands_page() + footer(depth, staff)
+        body = header(depth, staff, "commands") + commands_page(depth) + footer(depth, staff)
         write(f"{prefix}commands.html", page(f"רשימת פקודות · {CFG['title']}", body, depth, staff, GATE_JS))
     body = header(depth, staff, "admin") + admin_page(prefix, avail, depth, staff) + footer(depth, staff)
     write(f"{prefix}admin.html", page(f"מנהלות הקורס · {CFG['title']}", body, depth, staff, GATE_JS))
@@ -841,6 +857,7 @@ def main():
             if f.exists():
                 f.unlink()
 
+    write_command_files()
     print("staff site:")
     build_site(f"{staff}/", True, sorted(weeks), weeks, book)
     print("public site:")

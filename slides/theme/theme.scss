@@ -256,3 +256,12 @@ $presentation-font-size-root: 34px;
 .board.big > .lang, .board.big .duo .lang { font-size: .56em; }
 .tb.big .tbox { font-size: .78em; padding: .7em 1em; }
 .hwbox.big { font-size: .8em; max-width: 86%; padding: .8em 1.3em; margin-top: .5em; }
+
+// week 10: three parts side by side, with no arrows between them (what the agent knows)
+.flow.f3.ctx { margin-top: .8em; }
+.flow.f3.ctx .step { font-size: .84em; }
+.flow.f3.ctx .step::after { content: none !important; }
+
+// week 10: two short requests side by side, in large text
+.reveal .vs.big .lbl { font-size: 1em; }
+.reveal .vs.big pre, .reveal .vs.big pre code { font-size: 1em !important; line-height: 1.6; }
