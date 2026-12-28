@@ -394,49 +394,22 @@
   <div class="title-rule"></div>
   <p class="author">פרופ׳ ניצן שחר · יסודות התכנות במדע אמפירי · תשפ״ז</p>
 </section>
-<section id="מהנחיה-לקוד-בדוק" class="slide level2">
-<h2>מהנחיה לקוד בדוק</h2>
-<div class="nbox big">
-<p class="nh">
-שבוע 11 · חומר הלימוד
-</p>
-<p>בשבוע 10 הסוכן כתב לנו קוד. השבוע לומדים מתי אפשר לסמוך עליו.</p>
-<p>כותבים מפרט, מבינים שגיאות, ותופסים טעויות שקטות.</p>
-<p>אין פקודות חדשות ב-<bdi>R</bdi> או בפייתון.</p>
-</div>
+<section id="הנושאים-של-השבוע" class="slide level2 prose">
+<h2>הנושאים של השבוע</h2>
+<p>בשבוע 10 הסוכן כתב לנו קוד. השבוע לומדים לסמוך על הקוד הזה רק אחרי שבדקנו אותו. אין פקודות חדשות ב-<bdi>R</bdi> או בפייתון.</p>
+<ol type="1">
+<li>איך מודל שפה כותב קוד</li>
+<li>לכתוב מפרט לפני שמבקשים קוד</li>
+<li>כשהקוד נופל: <bdi>traceback</bdi> ושורש הבעיה</li>
+<li>הזיות ובדיקת קוד: כמה שורות הוסרו</li>
+<li>הזיות ובדיקת קוד: קובץ זעיר</li>
+</ol>
 </section>
-<section id="למה-הסוכן-נשמע-בטוח-גם-כשהוא-טועה" class="slide level2">
-<h2>למה הסוכן נשמע בטוח גם כשהוא טועה?</h2>
-<div class="nbox big">
-<p>מודל שפה כותב את ההמשך <strong>הסביר</strong> ביותר.</p>
-<p>קוד סביר הוא לא תמיד קוד <strong>נכון</strong>.</p>
-<p>לפעמים הוא ממציא פקודה שלא קיימת. לזה קוראים <strong>הזיה</strong>.</p>
-</div>
-<p class="take big">
-הביטחון של הסוכן הוא לא הוכחה. רק בדיקה היא הוכחה
-</p>
-</section>
-<section id="מפרט-מחליטים-לפני-שמבקשים" class="slide level2">
-<h2>מפרט: מחליטים לפני שמבקשים</h2>
-<div class="board big">
-<pre class="text"><code>Input:       titanic.csv, one row per passenger
-Columns:     Sex, Fare
-Rules:       use all the passengers
-Output:      print the mean Fare for each Sex
-Constraints: use only the commands in AGENTS.md;
-             do not change titanic.csv</code></pre>
-<p class="bnote">
-שומרים בקובץ <code>spec.txt</code> ומבקשים: <bdi>Read spec.txt. Is anything unclear?</bdi>
-</p>
-</div>
-<p class="take big">
-מה שלא כתבנו במפרט, הסוכן מנחש
-</p>
-</section>
-<section id="שני-סוגי-טעויות" class="slide level2">
-<h2>שני סוגי טעויות</h2>
-<div class="cards big">
-<div class="card ok">
+<section id="איך-מודל-שפה-כותב-קוד" class="slide level2 prose">
+<h2>איך מודל שפה כותב קוד</h2>
+<p>מאחורי הסוכן עומד מודל שפה. הוא כותב בכל פעם את ההמשך <strong>הסביר</strong> ביותר, אבל קוד סביר הוא לא תמיד קוד <strong>נכון</strong>. לפעמים המודל אפילו ממציא פקודה שלא קיימת, ולזה קוראים <strong>הזיה</strong>.</p>
+<div class="cols">
+<div>
 <h3>
 טעות שעוצרת
 </h3>
@@ -446,7 +419,7 @@ Constraints: use only the commands in AGENTS.md;
 <li>קל לגלות אותה</li>
 </ul>
 </div>
-<div class="card warn">
+<div>
 <h3>
 טעות שקטה
 </h3>
@@ -458,100 +431,99 @@ Constraints: use only the commands in AGENTS.md;
 </div>
 </div>
 </section>
-<section id="אותה-טעות-שתי-תגובות" class="slide level2">
-<h2>אותה טעות, שתי תגובות</h2>
-<div class="board big">
-<div class="duo">
-<div class="r">
-<p class="lang">
-R
-</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">"titanic.csv"</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">mean</span>(df<span class="sc">$</span>age))</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># NA</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Warning message: ...</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div class="py">
-<p class="lang">
-Python
-</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"titanic.csv"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"age"</span>].mean())</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># KeyError: 'age'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-</div>
-<p class="bnote">
-שורש הבעיה: העמודה נקראת <code>Age</code>, לא <code>age</code>
-</p>
-</div>
-<p class="take big">
-מדביקים לסוכן את ההודעה המלאה, ומבקשים הסבר לפני תיקון
-</p>
+<section id="לכתוב-מפרט-לפני-שמבקשים-קוד" class="slide level2 prose">
+<h2>לכתוב מפרט לפני שמבקשים קוד</h2>
+<p>מפרט (<bdi>spec</bdi>) הוא כמה שורות שאומרות לסוכן בדיוק מה אנחנו רוצים. מה שלא כתבנו בו, הסוכן מנחש. שומרים אותו בקובץ <code>spec.txt</code>.</p>
+<h3>
+חמש שורות
+</h3>
+<pre class="text"><code>Input:       titanic.csv, one row per passenger
+Columns:     Sex, Fare
+Rules:       use all the passengers
+Output:      print the mean Fare for each Sex
+Constraints: use only the commands in AGENTS.md;
+             do not change titanic.csv</code></pre>
 </section>
-<section id="טעות-שקטה-כמה-נוסעים-הוסרו" class="slide level2">
-<h2>טעות שקטה: כמה נוסעים הוסרו?</h2>
-<div class="board big">
-<div class="duo">
-<div class="r">
-<p class="lang">
-R
-</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df_clean <span class="ot">=</span> <span class="fu">na.omit</span>(df)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">nrow</span>(df) <span class="sc">-</span> <span class="fu">nrow</span>(df_clean))</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 177</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="כשהקוד-נופל-traceback-ושורש-הבעיה" class="slide level2 prose">
+<h2>כשהקוד נופל: <bdi>traceback</bdi> ושורש הבעיה</h2>
+<p><bdi>traceback</bdi> הוא הודעת השגיאה של פייתון. קוראים אותה מהשורה האחרונה. כאן אותה טעות בשתי השפות: פייתון נעצר, ו-<bdi>R</bdi> רק מזהיר.</p>
+<div class="cols">
+<div>
+<h3>
+<bdi>R</bdi>
+</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">mean</span>(df<span class="sc">$</span>age))</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># NA</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Warning message: ...</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="py">
-<p class="lang">
-Python
-</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df_clean <span class="op">=</span> df.dropna()</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(df) <span class="op">-</span> <span class="bu">len</span>(df_clean))</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 708</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div>
+<h3>
+פייתון
+</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">"age"</span>].mean())</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># KeyError: 'age'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
-<p class="bnote">
-בפייתון גם תא ריק ב-<code>Cabin</code> נחשב חסר · התיקון: <code>df.dropna(subset=["Age"])</code>
-</p>
-</div>
-<p class="take big">
-אחרי כל סינון מדפיסים כמה שורות הוסרו
-</p>
+<h3>
+מה עושים
+</h3>
+<ul>
+<li>מדביקים לסוכן את ההודעה המלאה, ומבקשים הסבר לפני תיקון</li>
+<li>מתקנים את שורש הבעיה: העמודה נקראת <code>Age</code>, לא <code>age</code></li>
+</ul>
 </section>
-<section id="שלוש-בדיקות" class="slide level2">
-<h2>שלוש בדיקות</h2>
-<div class="flow f3 ctx">
-<div class="step">
-<b>כמה הוסרו?</b>האם המספר הגיוני?
+<section id="הזיות-ובדיקת-קוד-כמה-שורות-הוסרו" class="slide level2 prose">
+<h2>הזיות ובדיקת קוד: כמה שורות הוסרו</h2>
+<p>שתי השורות האלה אמורות לעשות אותו דבר: להסיר נוסעים עם ערכים חסרים. שתיהן רצות בלי שגיאה, אבל המספרים שונים מאוד.</p>
+<div class="cols">
+<div>
+<h3>
+<bdi>R</bdi>: הוסרו <bdi>177</bdi>
+</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>df_clean <span class="ot">=</span> <span class="fu">na.omit</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="step">
-<b>קובץ זעיר</b>שש שורות, ותשובה שחישבנו ביד
+<div>
+<h3>
+פייתון: הוסרו <bdi>708</bdi>
+</h3>
+<div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df_clean <span class="op">=</span> df.dropna()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="step">
-<b>שפה שנייה</b>האם <bdi>R</bdi> ופייתון מסכימים?
 </div>
-</div>
-<p class="take big">
-את התשובה הנכונה מחשבים בעצמנו, ולא מבקשים מהסוכן
-</p>
+<h3>
+מה קרה, ומה עושים
+</h3>
+<ul>
+<li>בפייתון גם תא ריק ב-<code>Cabin</code> נחשב חסר</li>
+<li>התיקון: <code>df.dropna(subset=["Age"])</code></li>
+<li>אחרי כל סינון מדפיסים כמה שורות הוסרו</li>
+</ul>
 </section>
-<section id="מטלה-שבועית" class="slide level2">
-<h2>מטלה שבועית</h2>
-<div class="hwbox big">
-<p><strong>המטלה השבועית (שבוע 11)</strong> — שני מאגרים: קודם <code>titanic-spec-r</code>, ואחריו <code>titanic-spec-py</code>.</p>
+<section id="הזיות-ובדיקת-קוד-קובץ-זעיר" class="slide level2 prose">
+<h2>הזיות ובדיקת קוד: קובץ זעיר</h2>
+<p>קובץ זעיר הוא קובץ של כמה שורות, שאפשר לחשב את התשובה שלו ביד. אם הקוד טועה בו, הוא יטעה גם בקובץ הגדול.</p>
+<h3>
+איך בודקים
+</h3>
 <ol type="1">
-<li>כותבים <code>spec.txt</code> בעצמנו: גיל ממוצע לפי <code>Survived</code>.</li>
-<li>הסוכן כותב את הקוד לפי המפרט, צעד אחר צעד.</li>
-<li>בודקים על <code>tiny.csv</code>, ומשווים בין השפות.</li>
-<li>כותבים <code>README.md</code> בעצמנו, בלי הסוכן.</li>
+<li>יוצרים קובץ של שש שורות, ואחת מהן עם גיל חסר</li>
+<li>מחשבים את התשובה ביד, בלי הסוכן</li>
+<li>מריצים את הקוד על הקובץ הזעיר, ומשווים</li>
+<li>אם יש הבדל, מחפשים למה</li>
 </ol>
-<p class="due">
-להגשה עד יום ראשון, <bdi>10.1.2027</bdi>, בשעה <bdi>12:00</bdi>
-</p>
-</div>
+</section>
+<section id="מטלה-שבועית" class="slide level2 prose">
+<h2>מטלה שבועית</h2>
+<p>השבוע אתם כותבים את המפרט ובודקים, והסוכן כותב את הקוד. מגישים שני מאגרים: קודם <code>titanic-spec-r</code>, ואחריו <code>titanic-spec-py</code>.</p>
+<h3>
+מה עושים בכל מאגר
+</h3>
+<ol type="1">
+<li>כותבים <code>spec.txt</code> בעצמנו: גיל ממוצע לפי <code>Survived</code></li>
+<li>הסוכן כותב את הקוד לפי המפרט, צעד אחר צעד</li>
+<li>בודקים על <code>tiny.csv</code>, ומשווים בין השפות</li>
+<li>כותבים <code>README.md</code> בעצמנו, בלי הסוכן</li>
+</ol>
+<p><strong>להגשה עד יום ראשון, <bdi>10.1.2027</bdi>, בשעה <bdi>12:00</bdi></strong></p>
 </section>
 <section id="בהצלחה" class="slide level2 closing">
 <h2>בהצלחה!</h2>
