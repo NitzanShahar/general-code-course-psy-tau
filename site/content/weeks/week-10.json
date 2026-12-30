@@ -46,7 +46,11 @@
    "files/commands/AGENTS.md"
   ],
   "submit": [],
-  "due": "יום ראשון, 3.1.2027, בשעה 12:00"
+  "due": "יום ראשון, 3.1.2027, בשעה 12:00",
+  "submit_urls": {
+    "r": "https://socialtau.qualtrics.com/jfe/form/SV_9ZDdVlPsUa2KZKK",
+    "py": "https://socialtau.qualtrics.com/jfe/form/SV_4YHWnSfKDLKqMJw"
+  }
  },
  "solution": {
   "sh": [
